@@ -8,7 +8,7 @@ La fuente es [la consigna ajustada conservada en texto](fuentes/consigna-entrega
 
 Los cambios de los commits `3731609` a `49eadaf` se hicieron para una versión anterior de Tarea 3. Nunca fueron evaluados ni necesarios para la consigna verdadera de esa tarea. Se conservaron por utilidad futura. No presentarlos como una Tarea 3 aprobada ni como evidencia ya obtenida de esta entrega.
 
-Base .NET inspeccionada: `49eadaf` en `main`. EF01 quedó registrado en `2793198`; EF02 trasladó Express a `servidor-js/` y quedó verificada después de corregir los dos nombres de índice de una preparación de prueba, con aprobación de Daniel. .NET sigue teniendo dos GET públicos; autenticación y CRUD completos todavía NO están implementados. Las pruebas históricas no constituyen resultados actuales de la entrega final.
+Base .NET inspeccionada: `49eadaf` en `main`. EF01 quedó registrado en `2793198`; EF02 trasladó Express a `servidor-js/` y quedó verificada después de corregir los dos nombres de índice de una preparación de prueba, con aprobación de Daniel. .NET conserva dos GET de dominio y añade health por controlador/servicio y la infraestructura HTTP verificada en EF03; autenticación y CRUD completos todavía NO están implementados. Las pruebas históricas no constituyen resultados actuales de la entrega final.
 
 Selección aprobada:
 
@@ -77,7 +77,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | --- | --- | --- | --- |
 | EF01 Alcance y trazabilidad | Daniel | Plan aprobado | Documentación registrada en 2793198; referencia histórica por confirmar |
 | EF02 Estructura Express | Daniel | EF01 | Implementada y verificada; alertas de dependencias registradas sin modificar |
-| EF03 Capas y contrato transversal | Daniel | EF02 | Pendiente |
+| EF03 Capas y contrato transversal | Daniel | EF02 | Implementada y verificada: 39 + 18 comprobaciones; sin SQL |
 | EF04 Base reproducible y cuentas | Daniel | EF03 | Pendiente |
 | EF05 Autenticación | Daniel | EF04 | Pendiente |
 | EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Pendiente |
@@ -154,14 +154,16 @@ Cambios: Controllers, Dtos y Servicios; constructor DI; resultados tipados; reco
 
 Pruebas y checklist:
 
-- [ ] Compilar sin advertencias con dependencias bloqueadas.
-- [ ] Controladores sin DbContext, new de servicios ni reglas de negocio.
-- [ ] Cuerpo inválido y query desconocida/repetida producen códigos contractuales; fields siempre es objeto.
-- [ ] Verificar 204 sin cuerpo y 201 con Location cuando se usen.
-- [ ] Preflight de origen permitido admite Content-Type/Authorization; origen ajeno no recibe permiso.
-- [ ] Inducir fallo mediante dependencia controlada de prueba; esperar 500 genérico, sin endpoint público de fallos.
+- [x] Compilar sin advertencias con dependencias bloqueadas.
+- [x] Controladores sin DbContext, new de servicios ni reglas de negocio.
+- [x] Cuerpo inválido y query desconocida/repetida producen códigos contractuales; fields siempre es objeto.
+- [x] Verificar 204 sin cuerpo y 201 con Location cuando se usen.
+- [x] Preflight de origen permitido admite Content-Type/Authorization; origen ajeno no recibe permiso.
+- [x] Inducir fallo mediante dependencia controlada de prueba; esperar 500 genérico, sin endpoint público de fallos.
 
 README: capas, decisiones transversales y origen del cliente. No afirmar que ya existen los CRUD.
+
+Resultado ejecutado: servidor y verificador compilados sin advertencias. 39 comprobaciones de infraestructura y 18 del host principal aprobadas. Se corrigió la traducción de cuerpo ausente y un literal de prueba solo después de aprobación explícita; se conserva la evidencia inicial. No se consultó SQL ni se modificaron modelo, migraciones, Express, cliente o contrato. Las lecturas transitorias se refactorizan en EF06/EF07. Ver [evidencia EF03](evidencias/entrega-final/ef03-verificacion.md).
 
 ### EF04 — SQL reproducible y cuentas de demostración
 

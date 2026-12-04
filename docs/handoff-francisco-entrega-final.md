@@ -22,7 +22,7 @@ Daniel: EF01–EF11. Francisco: EF12–EF17. Dependencias permitidas. Un autor r
 - Autenticación/iniciativas finales: pendientes de implementar.
 - Respuestas/capturas: pendientes de producir con código real.
 - EF02 trasladó Express a `servidor-js/` y quedó verificada: 91 pruebas generales; después de la corrección autorizada de dos nombres de índice, API07 aislada aprobó 12 resultados y la suite completa 19 contando subpruebas, sin omisiones. Lógica y dependencias intactas; cinco alertas audit pendientes de decisión separada. Ver [evidencia EF02](evidencias/entrega-final/ef02-verificacion.md).
-- Actualmente .NET tiene dos GET públicos y verificadores; no intentar los futuros flujos completos como si ya existieran.
+- EF03 añadió health por controlador/servicio, records y base HTTP compartida; 39 + 18 comprobaciones aprobadas sin SQL. Se conservan los dos GET anteriores, que se refactorizan en EF06/EF07. Autenticación y CRUD siguen pendientes. Ver [evidencia EF03](evidencias/entrega-final/ef03-verificacion.md).
 
 ## 2. Lectura y organización de documentación
 
@@ -44,7 +44,8 @@ Documentos futuros: `docs/respuestas.md` y `docs/capturas/entrega-final/` se cre
 
 | Ruta actual | Uso |
 | --- | --- |
-| servidor-net/Program.cs | Configuración, DbContext, modos de terminal y dos GET actuales; EF03/05 lo amplían |
+| servidor-net/Program.cs | Configuración, DbContext y modos de terminal conservados; EF03 configura el HTTP compartido y mapea health y dos GET transitorios |
+| servidor-net/Controllers/, Servicios/, Dtos/, Infraestructura/ | Base EF03 y health implementados; reutilizar resultados y errores, no crear formatos paralelos |
 | servidor-net/Modelos/ | 14 clases entidad; no convertirlas a records |
 | servidor-net/Datos/InnovationHubContext.cs | DbSets y configuración del modelo |
 | servidor-net/Datos/Configuraciones/ | FK, CHECK, índices, nulabilidad, revisión |

@@ -1,0 +1,24 @@
+PASS health: controller, servicio DI y record sin conexión SQL
+PASS ruta desconocida usa 404 contractual
+PASS verbo sin ruta devuelve 404 como Express
+PASS origen permitido conserva CORS y expone request ID
+PASS preflight permitido: 204 vacío y headers explícitos
+PASS origen ajeno GET: 403 contractual
+PASS origen ajeno OPTIONS: 403 contractual
+PASS JSON mal formado antes del routing: /__verification/probe
+PASS JSON mal formado antes del routing: /api/no-existe
+PASS JSON escalar rechazado antes del binding
+PASS body supera 100kb: error JSON contractual
+PASS campo desconocido no se ignora y no devuelve ProblemDetails
+PASS números como texto rechazados por binding estricto
+Unhandled exception. System.InvalidOperationException: Código de error distinto.
+   at Program.<<Main>$>g__Check|0_1(Boolean condition, String message) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/pruebas/servidor-net-http/Program.cs:line 31
+   at Program.<>c__DisplayClass0_0.<<<Main>$>g__Error|3>d.MoveNext() in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/pruebas/servidor-net-http/Program.cs:line 48
+--- End of stack trace from previous location ---
+   at Program.<>c__DisplayClass0_0.<<<Main>$>b__13>d.MoveNext() in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/pruebas/servidor-net-http/Program.cs:line 146
+--- End of stack trace from previous location ---
+   at Program.<>c__DisplayClass0_0.<<<Main>$>g__Case|0>d.MoveNext() in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/pruebas/servidor-net-http/Program.cs:line 25
+--- End of stack trace from previous location ---
+   at Program.<Main>$(String[] args) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/pruebas/servidor-net-http/Program.cs:line 143
+   at Program.<Main>$(String[] args) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/pruebas/servidor-net-http/Program.cs:line 217
+   at Program.<Main>(String[] args)

@@ -20,7 +20,7 @@
 
 El 4 de diciembre de 2026 se aprobó migrar **registro/login, iniciativas (A) y solicitudes de participación (B)** a ASP.NET Core, EF Core y SQL Server, con autorización completa y el React del Avance 2 sin cambios de código. Se incluyen las rutas auxiliares que necesitan sus pantallas. La entrega es el **9 de diciembre de 2026, 23:55, Costa Rica**.
 
-**Estado actual:** .NET conserva el modelo relacional, dos migraciones y dos GET públicos. Todavía no están implementados los flujos finales completos. El trabajo conservado se hizo para una consigna anterior de Tarea 3 que no fue evaluada ni necesaria para la verdadera Tarea 3; se reutiliza por utilidad técnica.
+**Estado actual:** .NET conserva el modelo relacional, dos migraciones y dos GET de dominio. EF03 añadió health por controlador/servicio, records y compatibilidad HTTP compartida, con 39 + 18 comprobaciones aprobadas sin SQL. Autenticación y los CRUD finales siguen pendientes. El trabajo conservado se hizo para una consigna anterior de Tarea 3 que no fue evaluada ni necesaria para la verdadera Tarea 3; se reutiliza por utilidad técnica.
 
 Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la aclaración comunicada por Daniel, las respuestas y screenshots sustituyen presentación/defensa. El código debe comprobarse y la evidencia debe obtenerse realmente; no se consideran aprobadas las funciones por estar planificadas.
 
@@ -30,6 +30,7 @@ Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la ac
 | [Matriz de evaluación](docs/matriz-evaluacion-entrega-final.md) | 13 criterios, instrucciones adicionales y evidencias |
 | [Handoff para Francisco](docs/handoff-francisco-entrega-final.md) | Guía inicial, recepción y prompts; se completa al terminar Daniel |
 | [Consigna final conservada](docs/fuentes/consigna-entrega-final.md) | Texto por páginas, procedencia y aclaraciones separadas |
+| [Verificación EF03](docs/evidencias/entrega-final/ef03-verificacion.md) | Capas, JSON, errores, CORS y resultados HTTP realmente ejecutados |
 | [Contrato HTTP](docs/api-contract.md) | Referencia que permanece sin cambios |
 | [Modelo de datos](docs/modelo-datos.md) | Persistencia existente y sección relacional |
 

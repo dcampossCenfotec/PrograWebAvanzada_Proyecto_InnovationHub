@@ -1,4 +1,45 @@
-# Innovation Hub — servidor .NET de Tarea 3, parte B
+# Innovation Hub — servidor .NET
+
+## Estado vigente: EF03 verificada
+
+Se implementó la base de la entrega final: HealthController → IHealthService → HealthDto, resultados tipados, records de respuestas, errores JSON compartidos, X-Request-Id, parseo JSON y CORS explícito. Permanecen los dos GET de dominio anteriores; su refactor completo se realiza en EF06/EF07. Autenticación y CRUD todavía están pendientes.
+
+`Client:Origin` está en appsettings.json y usa por defecto `http://localhost:5173`. Para abrir React mediante `http://127.0.0.1:5173`, configurar ese origen exacto mediante `Client__Origin` o configuración local; no usar comodines. Sin Origin la API responde normalmente: CORS no sustituye autenticación.
+
+Las carpetas nuevas tienen estas responsabilidades:
+
+| Carpeta | Responsabilidad |
+| --- | --- |
+| Controllers | Recibir HTTP, obtener servicio por constructor y traducir el resultado |
+| Servicios | Resultados tipados, validaciones y operaciones; health no consulta la base |
+| Dtos | Records de data, listado, paginación, error y health |
+| Infraestructura | Configuración JSON, middleware de parseo/errores/CORS y binding |
+| Modelos / Datos / Migrations | Modelo SQL y migraciones conservados, sin cambios en EF03 |
+
+Los errores de sintaxis/tamaño son INVALID_JSON; un cuerpo requerido ausente/incompatible, un campo desconocido o tipo incorrecto produce VALIDATION_ERROR. Nunca se devuelve ProblemDetails, HTML de error ni detalles SQL. Fechas de salida UTC con milisegundos y Z; null se conserva.
+
+Desde servidor-net:
+
+```sh
+dotnet restore --locked-mode
+dotnet build --no-restore --warnaserror
+dotnet run --launch-profile http
+```
+
+Esperado: build sin advertencias; servidor en 127.0.0.1:5080. GET /api/health devuelve 200 y data.status=ok, sin comprobar la disponibilidad de SQL. Una ruta desconocida devuelve el error NOT_FOUND con fields:{}.
+
+Verificaciones ejecutables sin SQL:
+
+```sh
+dotnet restore ../pruebas/servidor-net-http/InnovationHub.VerificacionHttp.csproj --locked-mode
+dotnet build ../pruebas/servidor-net-http/InnovationHub.VerificacionHttp.csproj --no-restore --warnaserror
+dotnet run --project ../pruebas/servidor-net-http/InnovationHub.VerificacionHttp.csproj --no-build
+node scripts/verify-http-foundation.mjs
+```
+
+Esperado: 39 y 18 comprobaciones aprobadas. El comparador usa las dependencias de servidor-js. Detalle y evidencias: [EF03](../docs/evidencias/entrega-final/ef03-verificacion.md). No se necesita Swagger ni una instancia SQL para estas comprobaciones de infraestructura.
+
+## Antecedentes técnicos conservados
 
 > Contexto actualizado — 4 de diciembre de 2026: las verificaciones descritas aquí son antecedentes técnicos, no una Tarea 3 evaluada ni una validación funcional de la entrega final. .NET sigue siendo una API parcial de dos GET. El trabajo vigente está en el [plan final](../docs/plan-entrega-final.md), su [matriz](../docs/matriz-evaluacion-entrega-final.md) y el [handoff para Francisco](../docs/handoff-francisco-entrega-final.md). No ejecutar verificadores destructivos sobre bases con datos propios; el aislamiento se adapta en EF04.
 

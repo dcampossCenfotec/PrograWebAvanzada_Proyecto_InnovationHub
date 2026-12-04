@@ -1,5 +1,6 @@
 using System.Globalization;
 using InnovationHub.ServidorNet.Datos;
+using InnovationHub.ServidorNet.Infraestructura;
 using Microsoft.EntityFrameworkCore;
 
 namespace InnovationHub.ServidorNet.Lecturas;
@@ -112,5 +113,5 @@ internal static class PublicReadEndpoints
 
     private static IResult Error(int status, string code, string message,
         Dictionary<string, string>? fields = null) =>
-        Results.Json(new { error = new { code, message, fields = fields ?? [] } }, statusCode: status);
+        Results.Json(ApiErrors.Response(code, message, fields), statusCode: status);
 }

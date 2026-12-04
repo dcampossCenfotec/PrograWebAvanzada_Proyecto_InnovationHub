@@ -1,4 +1,5 @@
 using InnovationHub.ServidorNet.Lecturas;
+using InnovationHub.ServidorNet.Infraestructura;
 using Microsoft.Data.SqlClient;
 using InnovationHub.ServidorNet.Datos;
 using InnovationHub.ServidorNet.Verificacion;
@@ -31,6 +32,8 @@ if (builder.Configuration.GetValue<bool>("use-test-database"))
     connectionString = testConnection.ConnectionString;
 }
 builder.Services.AddDbContext<InnovationHubContext>(options => options.UseSqlServer(connectionString));
+
+builder.Services.AddContractApi(builder.Configuration);
 
 var app = builder.Build();
 
@@ -66,5 +69,7 @@ if (verifyCore || verifyDomain || compareDatabases || checkTarget || rebuildMode
     return;
 }
 
+app.UseContractApi();
+app.MapControllers();
 app.MapPublicReads();
 await app.RunAsync();

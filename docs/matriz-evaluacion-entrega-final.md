@@ -2,6 +2,8 @@
 
 Estado: criterios y casos funcionales de la entrega .NET planificados. EF02 ya tiene [verificaciones estructurales y regresiones de Express ejecutadas](evidencias/entrega-final/ef02-verificacion.md), incluidos el hallazgo inicial de preparación API07, su corrección autorizada y revalidación sin fallos; no equivale a aprobar los flujos finales .NET. Fuente: [consigna ajustada](fuentes/consigna-entrega-final.md). Plan y responsables: [EF01–EF17](plan-entrega-final.md).
 
+EF03 verifica la infraestructura con [39 + 18 comprobaciones sin SQL](evidencias/entrega-final/ef03-verificacion.md). Esto cubre la base de capas, DTO y errores; no marca completos los criterios de autenticación, CRUD, persistencia o respuestas escritas.
+
 ## 1. Rúbrica completa
 
 Cada criterio vale hasta 4 puntos. Producto: criterios 1–8, máximo 32 puntos y 80 %. Documento: criterios 9–13, máximo 20 puntos y 20 %. No sumar los 52 puntos con un mismo peso.
