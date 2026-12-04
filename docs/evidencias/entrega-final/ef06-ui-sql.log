@@ -1,0 +1,8 @@
+PASS Estado sintético válido.
+PASS Cuenta React persistida.
+PASS Escalares guardados desde React.
+PASS Intereses persistidos desde React.
+PASS Competencia guardada desde React.
+PASS Catálogo temporal mantiene 65 activas.
+PASS Sesiones de preparación y React cerradas.
+OK UI SQL: perfil, intereses, competencia y cierre persistidos.

@@ -6,7 +6,7 @@ Las cuatro rutas auth están implementadas con controlador/servicios/records, fi
 
 Configurar Token:Key solo si falta mediante `python3 scripts/configure-token-key.py`; genera y guarda una clave privada sin mostrarla. Ejecutarlo nuevamente rota la clave y deja de reconocer los tokens anteriores. Ver [guía auth](../docs/autenticacion-net.md) para arranque, pruebas y resultados esperados; [evidencia EF05](../docs/evidencias/entrega-final/ef05-verificacion.md) para logs/capturas.
 
-Registro/login ya inician sesión. La pantalla /perfil aún muestra error de carga por las rutas auxiliares pendientes de EF06; no confundirlo con un fallo de autenticación. En Inicio se verifica identidad, recarga y cierre sin cambiar el cliente.
+Registro/login ya inician sesión y /perfil carga y guarda mediante EF06. Catálogos públicos, directorio y perfiles propios/terceros están implementados; PUT reemplaza campos/listas de forma atómica y el correo de terceros no se expone. Ver [guía EF06](../docs/perfiles-catalogos-net.md) y [evidencia EF06](../docs/evidencias/entrega-final/ef06-verificacion.md): 87 HTTP/SQL, regresiones 51 + 39 + 18, seis capturas React y limpieza. Perfil/directorio heredados solo piden 50 competencias; el formulario de iniciativas sí carga todas.
 
 ## SQL y cuentas EF04 conservados
 
@@ -24,7 +24,7 @@ La [evidencia EF04](../docs/evidencias/entrega-final/ef04-verificacion.md) regis
 
 ## Infraestructura EF03 conservada
 
-Se implementó la base de la entrega final: HealthController → IHealthService → HealthDto, resultados tipados, records de respuestas, errores JSON compartidos, X-Request-Id, parseo JSON y CORS explícito. Permanecen los dos GET de dominio anteriores; su refactor completo se realiza en EF06/EF07. Auth se implementó en EF05; perfiles auxiliares y CRUD siguen pendientes.
+Se implementó la base de la entrega final: HealthController → IHealthService → HealthDto, resultados tipados, records de respuestas, errores JSON compartidos, X-Request-Id, parseo JSON y CORS explícito. Categorías se migró a CatalogsController en EF06; solo queda transitorio el GET de detalle de iniciativa hasta EF07. Auth se implementó en EF05 y perfiles/catálogos en EF06; CRUD siguen pendientes.
 
 `Client:Origin` está en appsettings.json y usa por defecto `http://localhost:5173`. Para abrir React mediante `http://127.0.0.1:5173`, configurar ese origen exacto mediante `Client__Origin` o configuración local; no usar comodines. Sin Origin la API responde normalmente: CORS no sustituye autenticación.
 
@@ -63,7 +63,7 @@ Esperado: 39 y 18 comprobaciones aprobadas. El comparador usa las dependencias d
 
 ## Antecedentes técnicos conservados
 
-> Contexto actualizado — 4 de diciembre de 2026: las verificaciones descritas aquí son antecedentes técnicos, no una Tarea 3 evaluada ni una validación funcional de la entrega final. .NET sigue siendo una API parcial de dos GET. El trabajo vigente está en el [plan final](../docs/plan-entrega-final.md), su [matriz](../docs/matriz-evaluacion-entrega-final.md) y el [handoff para Francisco](../docs/handoff-francisco-entrega-final.md). No ejecutar verificadores destructivos sobre bases con datos propios; el aislamiento se adapta en EF04.
+> Contexto actualizado — 4 de diciembre de 2026: las verificaciones descritas aquí son antecedentes técnicos, no una Tarea 3 evaluada ni una validación funcional de la entrega final. .NET continúa como una API parcial: auth y rutas auxiliares listas, CRUD finales pendientes. El trabajo vigente está en el [plan final](../docs/plan-entrega-final.md), su [matriz](../docs/matriz-evaluacion-entrega-final.md) y el [handoff para Francisco](../docs/handoff-francisco-entrega-final.md). No ejecutar verificadores destructivos sobre bases con datos propios; el aislamiento se adapta en EF04.
 
 Estado: **T3B-05 verificado en el equipo de Daniel; bloque listo para revisión y commit**. Modelo relacional completo, dos migraciones/HasData, dos GET públicos y reconstrucción comprobada en SQL Server. La recepción en el equipo de Francisco y sus tareas 06–08 siguen pendientes. Esta API parcial no sustituye Express ni cambia el cliente React. No incluye Swagger porque la consigna no lo exige.
 

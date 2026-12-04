@@ -1,0 +1,26 @@
+SELECT TOP(2) [s].[Id], [s].[UserId], [s].[RevokedAt], [s].[ExpiresAt], [u].[Active]
+FROM [Sessions] AS [s]
+INNER JOIN [Users] AS [u] ON [s].[UserId] = [u].[Id]
+WHERE [s].[TokenHash] = @hash
+
+SELECT COUNT_BIG(*)
+FROM [Users] AS [u]
+WHERE [u].[Active] = CAST(1 AS bit) AND ([u].[FirstName] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains ESCAPE N'\' OR [u].[LastName] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains0 ESCAPE N'\' OR ([u].[Career] IS NOT NULL AND [u].[Career] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains1 ESCAPE N'\') OR ([u].[Bio] IS NOT NULL AND [u].[Bio] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains2 ESCAPE N'\') OR EXISTS (
+    SELECT 1
+    FROM [UserInterests] AS [u0]
+    WHERE [u].[Id] = [u0].[UserId] AND [u0].[Value] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains3 ESCAPE N'\'))
+
+SELECT [u3].[Id], [u3].[FirstName], [u3].[LastName], [u3].[MemberType], [u3].[Career], [u3].[Bio], [u1].[Value], [u1].[UserId], [u1].[Position], [u3].[Availability], [u3].[PortfolioUrl], [u2].[SkillId], [u2].[Level], [u2].[UserId], [u3].[CreatedAt], [u3].[UpdatedAt]
+FROM (
+    SELECT [u].[Id], [u].[FirstName], [u].[LastName], [u].[MemberType], [u].[Career], [u].[Bio], [u].[Availability], [u].[PortfolioUrl], [u].[CreatedAt], [u].[UpdatedAt], [u].[LastName] COLLATE Latin1_General_100_BIN2 AS [c], CONVERT(varchar(36), [u].[Id]) AS [c0]
+    FROM [Users] AS [u]
+    WHERE [u].[Active] = CAST(1 AS bit) AND ([u].[FirstName] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains ESCAPE N'\' OR [u].[LastName] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains0 ESCAPE N'\' OR ([u].[Career] IS NOT NULL AND [u].[Career] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains1 ESCAPE N'\') OR ([u].[Bio] IS NOT NULL AND [u].[Bio] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains2 ESCAPE N'\') OR EXISTS (
+        SELECT 1
+        FROM [UserInterests] AS [u0]
+        WHERE [u].[Id] = [u0].[UserId] AND [u0].[Value] COLLATE Latin1_General_100_CI_AS_SC LIKE @q_contains3 ESCAPE N'\'))
+    ORDER BY [u].[LastName] COLLATE Latin1_General_100_BIN2, CONVERT(varchar(36), [u].[Id])
+    OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+) AS [u3]
+LEFT JOIN [UserInterests] AS [u1] ON [u3].[Id] = [u1].[UserId]
+LEFT JOIN [UserSkills] AS [u2] ON [u3].[Id] = [u2].[UserId]
+ORDER BY [u3].[c], [u3].[c0], [u3].[Id], [u1].[Position], [u1].[UserId], [u2].[Position], [u2].[UserId]

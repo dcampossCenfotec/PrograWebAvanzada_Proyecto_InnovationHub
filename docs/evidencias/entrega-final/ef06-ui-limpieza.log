@@ -1,0 +1,5 @@
+PASS Estado sintético válido.
+PASS No borrar una identidad ajena.
+PASS Eliminar solo las 55 competencias exactas del estado temporal.
+PASS Seed demo restaurado.
+CLEAN: cuenta, sesiones y 55 competencias efímeras eliminadas; seed original.

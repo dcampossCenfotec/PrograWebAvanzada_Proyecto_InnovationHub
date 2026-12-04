@@ -21,6 +21,8 @@ public static class ContractApi
         services.AddScoped<ISessionService, SessionService>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<CurrentActor>();
+        services.AddScoped<ICatalogService, CatalogService>();
+        services.AddScoped<IUsersService, UsersService>();
         services.AddControllers(options =>
             options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
             .AddApplicationPart(typeof(HealthController).Assembly)

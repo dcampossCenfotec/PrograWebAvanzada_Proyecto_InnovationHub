@@ -26,7 +26,7 @@ Daniel: EF01–EF11. Francisco: EF12–EF17. Dependencias permitidas. Un autor r
 
 - EF04 preparó las tres bases finales y credenciales demo privadas; SQL, reconstrucción e interoperabilidad scrypt verificados. El verificador integral funciona sin base histórica; `--verify-legacy` añade esa comparación en equipos que la conservan. Ambas variantes completas fueron verificadas después de la corrección aprobada. Ver [guía SQL](datos-sql-entrega-final.md) y [evidencia EF04](evidencias/entrega-final/ef04-verificacion.md).
 
-- EF05 implementó registro/login/me/logout, filtro reutilizable y actor scoped, con Token:Key privada usada en HMAC-SHA-256. 51 respuestas HTTP verificadas más aserciones SQL y regresión 39 + 18; React real con capturas, cuentas efímeras eliminadas y huellas SQL intactas. Ver [guía auth](autenticacion-net.md) y [evidencia EF05](evidencias/entrega-final/ef05-verificacion.md). Perfil sigue pendiente de EF06.
+- EF05 implementó registro/login/me/logout, filtro reutilizable y actor scoped, con Token:Key privada usada en HMAC-SHA-256. 51 respuestas HTTP verificadas más aserciones SQL y regresión 39 + 18; React real con capturas, cuentas efímeras eliminadas y huellas SQL intactas. Ver [guía auth](autenticacion-net.md) y [evidencia EF05](evidencias/entrega-final/ef05-verificacion.md). Perfil se completó posteriormente en EF06.
 
 ## 2. Lectura y organización de documentación
 
@@ -42,20 +42,22 @@ Leer en este orden:
 
 Documentos históricos: plan-avance2.md, bitacora-avance2.md, handoff-francisco.md, tarea3-parte-b.md y handoff-francisco-tarea3.md. Conservarlos como antecedentes; no usarlos como lista actual de pendientes. La afirmación histórica de un verificador aprobado no implica que una entrega académica fue evaluada.
 
+- EF06 completó catálogos, directorio y perfil propio/público con PUT atómico. 87 HTTP/SQL + regresiones 51/39/18 y React real con seis capturas; datos efímeros limpiados, huellas intactas. Ver [guía](perfiles-catalogos-net.md) y [evidencia](evidencias/entrega-final/ef06-verificacion.md). Perfil/directorio heredados cargan solo 50 skills; el formulario de iniciativas sí carga todas. No confundir selector de propietarios aprobado con listado de iniciativas aún pendiente de EF07.
+
 Documento futuro: `docs/respuestas.md` se desarrolla en EF10. `docs/capturas/entrega-final/` ya contiene capturas genuinas de auth recolectadas en EF05; EF10/16 completan y enlazan las evidencias finales.
 
 ## 3. Código disponible y responsabilidades
 
 | Ruta actual | Uso |
 | --- | --- |
-| servidor-net/Program.cs | Configuración, DbContext y modos de terminal conservados; EF03 configura el HTTP compartido y mapea health y dos GET transitorios |
+| servidor-net/Program.cs | Configuración, DbContext y modos de terminal conservados; EF03 configura el HTTP compartido y mapea controladores de health/auth/catálogos/usuarios y un GET transitorio de iniciativa |
 | servidor-net/Controllers/, Servicios/, Dtos/, Infraestructura/ | Base EF03 y health implementados; reutilizar resultados y errores, no crear formatos paralelos |
 | servidor-net/Modelos/ | 14 clases entidad; no convertirlas a records |
 | servidor-net/Datos/InnovationHubContext.cs | DbSets y configuración del modelo |
 | servidor-net/Datos/Configuraciones/ | FK, CHECK, índices, nulabilidad, revisión |
 | servidor-net/Datos/CoreSeed.cs y DomainSeed.cs | HasData sintético sin credenciales |
 | servidor-net/Migrations/ | Dos migraciones aplicadas; no reescribir |
-| servidor-net/Lecturas/PublicReadEndpoints.cs | Lecturas mínimas a sustituir por capas en EF06/07 |
+| servidor-net/Lecturas/PublicReadEndpoints.cs | Detalle mínimo de iniciativa a sustituir en EF07; categorías ya migradas a controlador |
 | servidor-net/Verificacion/ | Guardas y pruebas históricas de esquema/seed |
 | servidor-net/scripts/verify-read-contract.mjs | Comparación de lecturas que EF15 amplía |
 | servidor-net/scripts/verify-rebuild.mjs | Reconstrucción histórica; no usar para las bases finales |
@@ -67,7 +69,7 @@ Documento futuro: `docs/respuestas.md` se desarrolla en EF10. `docs/capturas/ent
 | cliente/src/features/ | Pantallas existentes de iniciativas, solicitudes y perfiles; no cambiarlas |
 | docs/api-contract.md | Contrato que no se edita para acomodar .NET |
 
-Interfaces auth ya disponibles: IAuthService y ISessionService en Servicios/AuthService.cs y SessionService.cs; CurrentActor/SessionActor scoped, RequireSessionAttribute/filtro y UserProjection.Own. Ver la guía auth para firmas y uso. El resto de interfaces definitivas se completa en EF11. No inventar nombres ni asumir que ya existen. Reutilizar sesión/actor, autorización de iniciativas, DTO públicos, tratamiento de errores y revisión común. Si falta una interfaz necesaria, describir el bloqueo y la propuesta antes de corregirlo.
+Interfaces auth ya disponibles: IAuthService y ISessionService en Servicios/AuthService.cs y SessionService.cs; CurrentActor/SessionActor scoped, RequireSessionAttribute/filtro y UserProjection.Own. Ver la guía auth para firmas y uso. ICatalogService/IUsersService, records ProfileDtos, ContractId/ContractQuery y UserProjection.Public/Detail están disponibles desde EF06; ver la guía de perfiles. El resto de interfaces definitivas se completa en EF11. No inventar nombres ni asumir que ya existen. Reutilizar sesión/actor, autorización de iniciativas, DTO públicos, tratamiento de errores y revisión común. Si falta una interfaz necesaria, describir el bloqueo y la propuesta antes de corregirlo.
 
 ## 4. Configuración y recepción reproducible
 

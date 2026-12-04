@@ -101,6 +101,8 @@ Estado EF04: DB01/DB03/DB04 y la idempotencia/verificación de hashes de DB02 se
 | UI03 | Flujo completo B y equipo | Enviar/editar/cancelar/decidir/retirar visibles y persistidos |
 | UI04 | Competencias >50 y propietario; reiniciar navegador/API | Rutas auxiliares completas y datos persistidos SQL |
 
+Estado EF06: DB05 (SELECT SQL paginado y actualización/rollback) y DT02 (privacidad propia/tercero) verificados con [87 HTTP/SQL y React real](evidencias/entrega-final/ef06-verificacion.md). AU06 parcial hasta formulario/envío de solicitud; UI04 parcial hasta completar iniciativas/reinicio final. Catálogo de 65 comprobado en formulario de iniciativas y selector de propietario verificado por separado. Perfil/directorio conservan el límite heredado de 50; no se alteró React. Los demás criterios siguen su estado anterior.
+
 ## 4. Cinco respuestas y capturas
 
 | Evidencia | Qué incluir | Validación |

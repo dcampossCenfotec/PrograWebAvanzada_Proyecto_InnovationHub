@@ -1,0 +1,5 @@
+PASS No sobrescribir una preparación pendiente.
+PASS Demo limpia antes de preparar.
+PASS Cuenta temporal registrada por API real.
+PASS Sesión de preparación revocada.
+PREPARED email=ef06.ui.8c3b26bf7ee4@example.test; lastSkill=ZZ EF06 8c3b26bf7ee4 055; activeSkills=65

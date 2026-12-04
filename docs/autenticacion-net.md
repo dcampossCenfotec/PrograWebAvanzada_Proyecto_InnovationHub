@@ -66,6 +66,8 @@ Abrir **http://localhost:5173** para coincidir con Client:Origin actual. Si se a
 
 **Límite previsto:** Login/registro redirigen a /perfil, cuya carga adicional necesita GET /users/{id} y GET /skills. Esas rutas se implementan en EF06. En EF05 el encabezado ya muestra la sesión válida, pero la pantalla de perfil muestra «No fue posible cargar el perfil / No se encontró el recurso solicitado». Esto no se presenta como perfil aprobado ni se oculta mediante mock; navegar a Inicio permite comprobar la sesión hasta completar EF06. Las lecturas transitorias de iniciativas todavía rechazan Authorization y se sustituyen en EF07.
 
+Actualización EF06: el límite de carga anterior se resolvió añadiendo GET /users/{id}, GET /skills y PUT /users/me. El perfil ya fue editado, guardado y recargado desde React contra SQL real; ver [guía EF06](perfiles-catalogos-net.md) y [evidencia](evidencias/entrega-final/ef06-verificacion.md). Se conserva el párrafo anterior como resultado de EF05.
+
 ## Capas e interfaces para las siguientes tareas
 
 | Archivo/interfaz | Responsabilidad |

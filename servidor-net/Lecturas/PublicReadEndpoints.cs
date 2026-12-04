@@ -5,25 +5,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InnovationHub.ServidorNet.Lecturas;
 
-// Solo las dos lecturas anónimas de Tarea 3. No serializa entidades EF ni simula sesión.
+// Lectura transitoria de iniciativas; los catálogos ya usan controlador/servicio. No serializa entidades EF ni simula sesión.
 internal static class PublicReadEndpoints
 {
     internal static void MapPublicReads(this WebApplication app)
     {
-        app.MapGet("/api/categories", CategoriesAsync);
         app.MapGet("/api/initiatives/{id}", InitiativeAsync);
-    }
-
-    private static async Task<IResult> CategoriesAsync(HttpRequest request,
-        InnovationHubContext context, CancellationToken cancellationToken)
-    {
-        if (InvalidQuery(request) is { } invalid) return invalid;
-        var data = await context.Categories.AsNoTracking()
-            .Where(category => category.Active)
-            .OrderBy(category => category.NameNormalized).ThenBy(category => category.Id)
-            .Select(category => new { id = category.Id, name = category.Name })
-            .ToListAsync(cancellationToken);
-        return Results.Ok(new { data });
     }
 
     private static async Task<IResult> InitiativeAsync(string id, HttpRequest request,

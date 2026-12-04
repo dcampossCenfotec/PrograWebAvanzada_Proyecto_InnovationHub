@@ -1,0 +1,115 @@
+PASS Destino exclusivo Test.
+PASS Dos migraciones aplicadas.
+PASS Test limpio; no se borra actividad ajena.
+PASS HTTP 200
+PASS Ocho categorías públicas sin paginación.
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 200
+PASS HTTP 200
+PASS Catálogo real de 65 competencias en dos páginas.
+PASS Páginas sin duplicados; competencia inactiva oculta.
+PASS HTTP 200
+PASS Búsqueda de competencias normaliza tildes y mayúsculas.
+PASS HTTP 200
+PASS Porcentaje y guion bajo se buscan literalmente.
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 200
+PASS Página muy posterior devuelve vacío con total real sin overflow SQL.
+PASS HTTP 201
+PASS HTTP 201
+PASS HTTP 201
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 404 NOT_FOUND
+PASS HTTP 404 NOT_FOUND
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS Detalle propio incluye email.
+PASS HTTP 200
+PASS Detalle de tercero omite email y conserva campos nulos.
+PASS HTTP 200
+PASS Directorio de activos omite todos los correos, incluso el propio.
+PASS HTTP 200
+PASS Empates se ordenan por UUID textual, no por uniqueidentifier SQL.
+PASS HTTP 200
+PASS Desempate descendente coherente.
+PASS HTTP 200
+PASS Paginación de usuarios se aplica después de filtros y antes de materializar.
+PASS HTTP 200
+PASS Filtros combinados por texto, carrera, competencia y disponibilidad.
+PASS HTTP 200
+PASS Búsqueda de usuarios conserva tildes a diferencia del catálogo normalizado.
+PASS HTTP 200
+PASS Competencia UUID inexistente produce listado vacío.
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 400 INVALID_QUERY
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 200
+PASS Página extrema de usuarios vacía sin cast a int.
+PASS HTTP 200
+PASS Reordenar competencias/intereses conserva posiciones y recorta valores.
+PASS Orden M:N persistido en SQL.
+PASS HTTP 200
+PASS Auth me refleja el perfil guardado y sus listas.
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 200
+PASS Todos los rechazos conservan perfil, fechas y listas sin cambios parciales.
+PASS HTTP 200
+PASS HTTP 200
+PASS PUT elimina listas previas y permite null reales.
+PASS HTTP 200
+PASS HTTP 200
+PASS HTTP 500 INTERNAL_ERROR
+PASS HTTP 200
+PASS Fallo SQL de segunda fase revierte escalares, fecha, competencias e intereses.
+PASS HTTP 200
+PASS SQL real aplica filtros/página/orden y proyección sin N+1 (sesión, count y consulta).
+OK EF06: 87 respuestas HTTP y aserciones SQL reales; catálogo >50, privacidad, filtros y actualización atómica.
+PASS Limpieza deja seed original y cero sesiones; sin catálogo temporal.

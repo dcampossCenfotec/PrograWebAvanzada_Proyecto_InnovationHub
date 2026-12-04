@@ -80,7 +80,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | EF03 Capas y contrato transversal | Daniel | EF02 | Implementada y verificada: 39 + 18 comprobaciones; sin SQL |
 | EF04 Base reproducible y cuentas | Daniel | EF03 | Implementada y verificada; comparación histórica opcional |
 | EF05 Autenticación | Daniel | EF04 | Implementada y verificada: HTTP/SQL, React y capturas reales |
-| EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Pendiente |
+| EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Implementada y verificada: 87 HTTP/SQL, regresiones y React real; límites heredados registrados |
 | EF07 Consultas de iniciativas | Daniel | EF06 | Pendiente |
 | EF08 Crear y editar iniciativas | Daniel | EF07 | Pendiente |
 | EF09 Archivar y eliminar | Daniel | EF08 | Pendiente |
@@ -213,15 +213,17 @@ Cambios: categorías, competencias paginadas, directorio/detalle de usuarios y a
 
 Pruebas y checklist:
 
-- [ ] Categorías públicas sin paginación; competencias paginadas con orden estable.
-- [ ] Dataset con más de 50 competencias demuestra que React carga todas sus páginas.
-- [ ] Directorio con filtros y propietario seleccionado funciona; sin sesión 401.
-- [ ] Perfil propio incluye email; otro perfil nunca lo incluye.
-- [ ] PUT reemplaza campos editables, persiste listas y rechaza email/id/fechas, referencias inválidas y duplicados.
-- [ ] Registro nuevo → edición del perfil → competencia disponible para futura solicitud.
-- [ ] Toda consulta filtra/pagina en SQL y devuelve records.
+- [x] Categorías públicas sin paginación; competencias paginadas con orden estable.
+- [x] Dataset con 65 competencias demuestra que el formulario de iniciativas carga ambas páginas; perfil/directorio conservan su límite heredado de 50.
+- [x] Directorio con filtros y selector de propietario funcionan; sin sesión 401. El listado de iniciativas queda para EF07.
+- [x] Perfil propio incluye email; otro perfil nunca lo incluye.
+- [x] PUT reemplaza campos editables, persiste listas y rechaza email/id/fechas, referencias inválidas y duplicados.
+- [x] Cuenta nueva preparada por API → edición desde React → competencia persistida para futura solicitud; el formulario/envío de solicitud sigue pendiente.
+- [x] Toda consulta filtra/pagina en SQL y devuelve records.
 
 README: rutas auxiliares, privacidad y motivo de incluir PUT de perfil.
+
+Resultado ejecutado: compilación estricta sin advertencias; 87 respuestas HTTP y aserciones SQL aprobadas, regresiones 51 + 39 + 18 y recorrido real React con seis capturas. Verificados privacidad, filtros, actualización/listas atómicas, rollback, catálogo de 65 y propietario conservado. Datos efímeros retirados y huellas Dev/Test/Baseline intactas. Dos correcciones del verificador/helper se aprobaron antes de aplicarse; evidencia inicial conservada. React/contrato/modelo/migraciones sin cambios. El límite de 50 en perfil/directorio continúa; no equivale al cierre de AU06/UI04 completos. Ver [guía](perfiles-catalogos-net.md) y [evidencia EF06](evidencias/entrega-final/ef06-verificacion.md).
 
 ### EF07 — Lecturas de iniciativas
 
