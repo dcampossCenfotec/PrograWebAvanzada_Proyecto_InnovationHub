@@ -14,7 +14,7 @@ MongoDB standalone permite lecturas y escrituras simples, pero no sirve para apr
 
 Desde la raíz del repositorio:
 
-Si ya hay una instancia nativa de MongoDB en replica set escuchando en el puerto configurado, continuar directamente con los comandos de `servidor/`; no es necesario instalar ni ejecutar Docker. El bloque siguiente es la alternativa para equipos con Docker.
+Si ya hay una instancia nativa de MongoDB en replica set escuchando en el puerto configurado, continuar directamente con los comandos de `servidor-js/`; no es necesario instalar ni ejecutar Docker. El bloque siguiente es la alternativa para equipos con Docker.
 
 ```bash
 docker compose up -d
@@ -28,7 +28,7 @@ docker compose logs mongo
 docker compose logs mongo-init
 ```
 
-Después, desde `servidor/`:
+Después, desde `servidor-js/`:
 
 ```bash
 cp .env.example .env

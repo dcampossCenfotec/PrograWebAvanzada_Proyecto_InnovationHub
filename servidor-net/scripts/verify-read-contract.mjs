@@ -6,13 +6,13 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
-import { createApp } from '../../servidor/src/app.js'
-import { createAuthModule } from '../../servidor/src/modules/auth.module.js'
-import { createUsersModule } from '../../servidor/src/modules/users.module.js'
-import { createInitiativesModule } from '../../servidor/src/modules/initiatives.module.js'
+import { createApp } from '../../servidor-js/src/app.js'
+import { createAuthModule } from '../../servidor-js/src/modules/auth.module.js'
+import { createUsersModule } from '../../servidor-js/src/modules/users.module.js'
+import { createInitiativesModule } from '../../servidor-js/src/modules/initiatives.module.js'
 
 // Las dependencias son las del servidor Express existente; no instala paquetes nuevos.
-const require = createRequire(new URL('../../servidor/package.json', import.meta.url))
+const require = createRequire(new URL('../../servidor-js/package.json', import.meta.url))
 const mongoose = require('mongoose')
 const run = promisify(execFile)
 const netDirectory = fileURLToPath(new URL('../', import.meta.url))

@@ -1,0 +1,42 @@
+npm notice run innovation-hub-servidor@0.0.0 test:integration
+npm notice run node --env-file-if-exists=.env.test scripts/require-integration-env.js && node --env-file-if-exists=.env.test --test --test-concurrency=1 test/integration/*.test.js
+✔ autenticación persiste hashes, protege carreras y revoca sesiones en MongoDB real (1063.634141ms)
+✔ API12: sesiones, autorización y carreras con HTTP y MongoDB reales (1698.641442ms)
+✔ API06 protege detalle y conteos, combina filtros y pagina en MongoDB sin revelar campos ocultos (2876.342456ms)
+✖ API07 separa borrado y archivo con atomicidad e invariantes concurrentes (471.459496ms)
+✔ API05 crea y modifica iniciativas de forma atómica y respeta propietario, referencias y estimados (1450.781667ms)
+✔ seed, índices, persistencia y rollback funcionan en replica set real (228.410421ms)
+✔ API13 carga solicitudes y proyectos una sola vez sin reabrir estados (937.907179ms)
+✔ perfiles, directorio y catálogos respetan filtros, privacidad y reemplazo completo (798.105378ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14088.039212
+
+✖ failing tests:
+
+test at test/integration/initiative-removal.integration.test.js:42:1
+✖ API07 separa borrado y archivo con atomicidad e invariantes concurrentes (471.459496ms)
+  Error [MongoServerError]: Index already exists with a different name: request_id_unique
+      at Connection.sendCommand (/Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-js/node_modules/mongodb/lib/cmap/connection.js:322:27)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Connection.command (/Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-js/node_modules/mongodb/lib/cmap/connection.js:349:26)
+      at async Server.command (/Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-js/node_modules/mongodb/lib/sdam/server.js:208:29)
+      at async executeOperationWithRetries (/Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-js/node_modules/mongodb/lib/operations/execute_operation.js:217:32)
+      at async executeOperation (/Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-js/node_modules/mongodb/lib/operations/execute_operation.js:85:16)
+      at async Collection.createIndex (/Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-js/node_modules/mongodb/lib/collection.js:373:25)
+      at async TestContext.<anonymous> (file:///Users/danielcampos/Documents/Universidad/Progra%20Web%20Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-js/test/integration/initiative-removal.integration.test.js:55:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errorLabelSet: Set(0) {},
+    errorResponse: { ok: 0, errmsg: 'Index already exists with a different name: request_id_unique', code: 85, codeName: 'IndexOptionsConflict', '$clusterTime': { clusterTime: [Object], signature: [Object] }, operationTime: { high: 1796416365, low: 6, unsigned: true } },
+    ok: 0,
+    code: 85,
+    codeName: 'IndexOptionsConflict',
+    '$clusterTime': { clusterTime: { high: 1796416365, low: 6, unsigned: true }, signature: { hash: [Object], keyId: 0 } },
+    operationTime: { high: 1796416365, low: 6, unsigned: true }
+  }

@@ -33,7 +33,7 @@ Primera lectura: este handoff → alcance → contrato de las operaciones de la 
 | [avance2-daniel.md](avance2-daniel.md) | Resumen entregado por Daniel: commits, pruebas, interfaces y límites. | Actualizar si Daniel corrige su módulo; no registrar como suyo trabajo futuro de Francisco. |
 | [plan-avance2.md](plan-avance2.md) | Plan maestro portable de los 34 commits/tareas, incluyendo las 19 terminadas. | IDs de tarea estables. Este handoff ordena y concreta las 15 restantes; no renumerarlas. |
 | [cliente/README.md](../cliente/README.md) | Vite, API real/mock, componentes, consultas y pruebas React/API. | Cambios del cliente y resultados esperados de comandos. |
-| [servidor/README.md](../servidor/README.md) | Express/Mongo, variables, seed, sesiones, scripts y recuperación. | Cambios de configuración, nuevos módulos y pruebas servidor. |
+| [servidor/README.md](../servidor-js/README.md) | Express/Mongo, variables, seed, sesiones, scripts y recuperación. | Cambios de configuración, nuevos módulos y pruebas servidor. |
 | [fixtures/README.md](../pruebas/fixtures/README.md) y [manifest.json](../pruebas/fixtures/manifest.json) | Actores, UUID, escenarios y JSON sintéticos compartidos. | Preservar IDs de referencia; aislar los datos destructivos. |
 | [fragmentos/README.md](../pruebas/fragmentos/README.md) | Fragmento Postman existente y cómo consolidarlo en UI14. | Agregar fragmentos nuevos sin secretos; exportación final única. |
 | [fuentes/README.md](fuentes/README.md) | Descripción general, consignas y evaluación ya extraídas a Markdown. | Son referencia documental; no corregir su contenido original para ocultar contradicciones. |
@@ -204,13 +204,13 @@ React no conecta a MongoDB. La URI privada solo la lee Express. Los DTO público
 | `features/initiatives/InitiativeNotice.jsx` | Patrón de aviso local que consume estado histórico; crear aviso de solicitudes/proyectos con sus propias operaciones, sin reutilizar nombres falsos de iniciativa. |
 | `features/initiatives/InitiativeDetails.jsx` y tarjetas | Consumir capacidades actuales, conectar enlaces nuevos y reconsultar tras mutaciones. No borrar indicadores de tipo/visibilidad/estado. |
 | `styles/_components.scss` | Tema actual; tipo grande, visibilidad esquina superior derecha y estados distinguibles. Preservar ancho 100 % de forms. |
-| [app.js](../servidor/src/app.js), [server.js](../servidor/src/server.js) | Componer nuevos módulos/rutas sin monolito; server inicializa módulos/índices y maneja shutdown. Registrar routers antes de notFound/error. |
+| [app.js](../servidor-js/src/app.js), [server.js](../servidor-js/src/server.js) | Componer nuevos módulos/rutas sin monolito; server inicializa módulos/índices y maneja shutdown. Registrar routers antes de notFound/error. |
 | `middleware/authentication.js`, `errors/http-error.js`, `middleware/error-handler.js` | Sesión obligatoria/opcional y formato de error uniforme. Bearer inválido no se degrada silenciosamente a visitante. |
-| [initiative.models.js](../servidor/src/models/initiative.models.js) | Reusar Initiative/Membership/MembershipEvent sobre la conexión explícita. No abrir otros modelos/colecciones paralelos. |
+| [initiative.models.js](../servidor-js/src/models/initiative.models.js) | Reusar Initiative/Membership/MembershipEvent sobre la conexión explícita. No abrir otros modelos/colecciones paralelos. |
 | `services/initiative-access.js`, `initiative-queries.service.js` | Permisos por visibilidad, propiedad, estado y membresía actual. No trasladar permisos del botón a autorización del servidor. |
-| [initiatives.repository.js](../servidor/src/repositories/initiatives.repository.js) | `findById(...includeInternal:true)`, conteo activo y `touchRevision`. Inyectar dependencias explícitas desde módulo. |
-| [initiative-revision.js](../servidor/src/services/initiative-revision.js) | Serializar todos los escritores de relaciones con archivo/borrado/edición/conversión. Ver regla transaccional siguiente. |
-| [transaction.js](../servidor/src/database/transaction.js) | `runInTransaction(connection, operation)` con sesión real y cierre. El callback puede repetirse por el driver. |
+| [initiatives.repository.js](../servidor-js/src/repositories/initiatives.repository.js) | `findById(...includeInternal:true)`, conteo activo y `touchRevision`. Inyectar dependencias explícitas desde módulo. |
+| [initiative-revision.js](../servidor-js/src/services/initiative-revision.js) | Serializar todos los escritores de relaciones con archivo/borrado/edición/conversión. Ver regla transaccional siguiente. |
+| [transaction.js](../servidor-js/src/database/transaction.js) | `runInTransaction(connection, operation)` con sesión real y cierre. El callback puede repetirse por el driver. |
 | `models/auth.models.js`, `repositories/users.repository.js`, `repositories/catalog.repository.js` | Reusar identidad, perfil y catálogos para validar la competencia ofrecida y actor activo. |
 | `repositories/initiative-removal.repository.js`, `initiative-queries.repository.js` | Ya consultan colecciones físicas `requests` y `projects`. Sus nombres y campos de referencia deben mantenerse. |
 

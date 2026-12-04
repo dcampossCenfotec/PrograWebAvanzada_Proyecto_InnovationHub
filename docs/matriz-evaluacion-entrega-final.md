@@ -1,6 +1,6 @@
 # Matriz de evaluación y evidencias — entrega final
 
-Estado: criterios y casos planificados; NO representa pruebas funcionales ejecutadas. Fuente: [consigna ajustada](fuentes/consigna-entrega-final.md). Plan y responsables: [EF01–EF17](plan-entrega-final.md).
+Estado: criterios y casos funcionales de la entrega .NET planificados. EF02 ya tiene [verificaciones estructurales y regresiones de Express ejecutadas](evidencias/entrega-final/ef02-verificacion.md), incluidos el hallazgo inicial de preparación API07, su corrección autorizada y revalidación sin fallos; no equivale a aprobar los flujos finales .NET. Fuente: [consigna ajustada](fuentes/consigna-entrega-final.md). Plan y responsables: [EF01–EF17](plan-entrega-final.md).
 
 ## 1. Rúbrica completa
 

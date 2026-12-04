@@ -8,7 +8,7 @@ La fuente es [la consigna ajustada conservada en texto](fuentes/consigna-entrega
 
 Los cambios de los commits `3731609` a `49eadaf` se hicieron para una versión anterior de Tarea 3. Nunca fueron evaluados ni necesarios para la consigna verdadera de esa tarea. Se conservaron por utilidad futura. No presentarlos como una Tarea 3 aprobada ni como evidencia ya obtenida de esta entrega.
 
-Base inspeccionada: `49eadaf` en `main`. En esta preparación solo se modifica documentación. .NET sigue teniendo dos GET públicos; autenticación y CRUD completos todavía NO están implementados. Las pruebas históricas no constituyen resultados actuales de la entrega final.
+Base .NET inspeccionada: `49eadaf` en `main`. EF01 quedó registrado en `2793198`; EF02 trasladó Express a `servidor-js/` y quedó verificada después de corregir los dos nombres de índice de una preparación de prueba, con aprobación de Daniel. .NET sigue teniendo dos GET públicos; autenticación y CRUD completos todavía NO están implementados. Las pruebas históricas no constituyen resultados actuales de la entrega final.
 
 Selección aprobada:
 
@@ -75,8 +75,8 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 
 | Tarea | Responsable | Dependencia | Estado |
 | --- | --- | --- | --- |
-| EF01 Alcance y trazabilidad | Daniel | Plan aprobado | Documentación preparada; referencia histórica por confirmar |
-| EF02 Estructura Express | Daniel | EF01 | Pendiente |
+| EF01 Alcance y trazabilidad | Daniel | Plan aprobado | Documentación registrada en 2793198; referencia histórica por confirmar |
+| EF02 Estructura Express | Daniel | EF01 | Implementada y verificada; alertas de dependencias registradas sin modificar |
 | EF03 Capas y contrato transversal | Daniel | EF02 | Pendiente |
 | EF04 Base reproducible y cuentas | Daniel | EF03 | Pendiente |
 | EF05 Autenticación | Daniel | EF04 | Pendiente |
@@ -135,14 +135,16 @@ Cambios: git mv de servidor a servidor-js; actualizar referencias operativas de 
 
 Pruebas y checklist:
 
-- [ ] Restaurar dependencias con `npm ci --cache /private/tmp/innovation-hub-npm-cache`.
-- [ ] Ejecutar las comprobaciones existentes que realmente dependan de las rutas trasladadas.
-- [ ] Iniciar Express en ambiente de prueba y consultar un endpoint conocido; esperar misma respuesta.
-- [ ] Inspeccionar diff con detección de renombres; no debe haber cambios de lógica.
-- [ ] Comprobar que los verificadores encuentran el servidor en su nueva ubicación.
-- [ ] Comparar cliente y contrato con el baseline conservado; sin diferencias.
+- [x] Restaurar dependencias con `npm ci --cache /private/tmp/innovation-hub-npm-cache`.
+- [x] Ejecutar las comprobaciones existentes que realmente dependan de las rutas trasladadas.
+- [x] Iniciar Express en ambiente de prueba y consultar un endpoint conocido; esperar misma respuesta.
+- [x] Inspeccionar diff con detección de renombres; no debe haber cambios de lógica.
+- [x] Comprobar que los verificadores encuentran el servidor en su nueva ubicación.
+- [x] Comparar cliente y contrato con el baseline conservado; sin diferencias.
 
 README: árbol y comandos actuales con servidor-js; distinguir documentos históricos.
+
+Resultado ejecutado: 91 pruebas generales aprobadas; tras corregir únicamente los nombres de índice de API07 con aprobación de Daniel, API07 aislada aprobó 12 resultados y la suite completa aprobó 19 contando subpruebas, sin fallos ni omisiones. ESLint, seed/arranque/HTTP e imports del comparador aprobados. Las alertas de dependencias siguen pendientes de decisión separada, sin modificar versiones. Ver [evidencia EF02](evidencias/entrega-final/ef02-verificacion.md).
 
 ### EF03 — Capas, records y compatibilidad transversal
 

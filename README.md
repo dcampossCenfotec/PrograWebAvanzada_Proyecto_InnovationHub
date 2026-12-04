@@ -33,9 +33,9 @@ Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la ac
 | [Contrato HTTP](docs/api-contract.md) | Referencia que permanece sin cambios |
 | [Modelo de datos](docs/modelo-datos.md) | Persistencia existente y sección relacional |
 
-Los documentos de Avance 2 y Tarea 3 de las secciones siguientes son antecedentes; sus listas de tareas no sustituyen el plan final. Express continúa actualmente en `servidor/`; EF02 lo trasladará a `servidor-js/` sin eliminarlo. Proyectos completos y el resto de la migración quedan fuera del alcance escogido.
+Los documentos de Avance 2 y Tarea 3 de las secciones siguientes son antecedentes; sus listas de tareas no sustituyen el plan final. Express se conserva en `servidor-js/` después del traslado estructural verificado de EF02. Una incompatibilidad de nombres de índice en la preparación de una prueba se corrigió con aprobación de Daniel y se revalidó sin fallos. Las rutas `servidor/` en documentos históricos identifican el nombre anterior; no cambian el contrato ni la lógica conservada. Proyectos completos y el resto de la migración quedan fuera del alcance escogido.
 
-En las instrucciones operativas usar `npm ci --cache /private/tmp/innovation-hub-npm-cache`. No copiar el ambiente mock para evaluar .NET: se parte del ambiente real del cliente anterior y se cambia su URL base. User Secrets y capturas se completan en sus tareas; no hay evidencias funcionales nuevas en este incremento documental.
+En las instrucciones operativas usar `npm ci --cache /private/tmp/innovation-hub-npm-cache`. No copiar el ambiente mock para evaluar .NET: se parte del ambiente real del cliente anterior y se cambia su URL base. User Secrets y capturas finales se completan en sus tareas. Las [verificaciones reales de EF02](docs/evidencias/entrega-final/ef02-verificacion.md) registran los resultados de Express, la corrección autorizada de la preparación de API07 y las alertas de dependencias pendientes; no constituyen todavía validación de los flujos finales .NET.
 
 ---
 
@@ -77,7 +77,7 @@ El proyecto se desarrolla de forma incremental.
 
 El directorio `avance1/` conserva la implementación original como parte de la evolución del proyecto.
 
-La aplicación funcional del Avance 2 se encuentra en `cliente/` y `servidor/`.
+La aplicación funcional del Avance 2 se encuentra en `cliente/` y `servidor-js/`.
 
 ---
 
@@ -134,7 +134,7 @@ Docker Desktop es una alternativa para ejecutar MongoDB. Si existe una instalaci
 
 El cliente requiere Node.js compatible con la versión declarada en `cliente/package.json`. El archivo `cliente/.nvmrc` permite consultar la versión de referencia del equipo.
 
-Se recomienda utilizar una versión LTS compatible y ejecutar `npm ci` para instalar las dependencias conforme a los archivos de bloqueo.
+Se recomienda utilizar una versión LTS compatible y ejecutar `npm ci --cache /private/tmp/innovation-hub-npm-cache` para instalar las dependencias conforme a los archivos de bloqueo.
 
 El proyecto no requiere actualizar manualmente todos los paquetes a sus últimas versiones para ejecutarse.
 
@@ -515,7 +515,7 @@ innovation-hub/
 |       |-- styles/
 |       `-- dev/
 |
-|-- servidor/
+|-- servidor-js/
 |   |-- package.json
 |   |-- package-lock.json
 |   |-- .env.example
@@ -668,7 +668,7 @@ No publicar archivos `.env` ni credenciales reales.
 
 ### 6.5 Validar y cargar datos iniciales
 
-Dentro de `servidor/`:
+Dentro de `servidor-js/`:
 
 ```powershell
 npm run fixtures:validate
@@ -703,7 +703,7 @@ La carga de solicitudes y proyectos utiliza inserciones no destructivas para con
 
 ### 6.6 Iniciar el backend
 
-Desde `servidor/`:
+Desde `servidor-js/`:
 
 ```powershell
 npm run dev
@@ -1050,7 +1050,7 @@ El proyecto combina pruebas unitarias, de integración, validaciones estáticas,
 
 ### 11.1 Pruebas del backend
 
-Desde `servidor/`:
+Desde `servidor-js/`:
 
 ```powershell
 npm run check
@@ -1074,7 +1074,7 @@ npm run fixtures:validate
 
 El proyecto dispone de un entorno de prueba separado.
 
-Crear `servidor/.env.test` a partir de `.env.test.example`:
+Crear `servidor-js/.env.test` a partir de `.env.test.example`:
 
 ```powershell
 if (!(Test-Path .env.test)) {
@@ -1090,7 +1090,7 @@ MONGODB_TEST_URI=mongodb://127.0.0.1:27017/?replicaSet=innovationHubRs&directCon
 MONGODB_TEST_DATABASE=innovation_hub_test
 ```
 
-Después ejecutar desde `servidor/`:
+Después ejecutar desde `servidor-js/`:
 
 ```powershell
 npm run test:integration
@@ -1644,7 +1644,7 @@ La conservación del prototipo permite consultar la evolución funcional y arqui
 | [`docs/defensa.md`](docs/defensa.md) | Preparación de defensa |
 | [`docs/cierre-avance2.md`](docs/cierre-avance2.md) | Procedimiento de cierre y publicación |
 | [`cliente/README.md`](cliente/README.md) | Documentación específica del frontend |
-| [`servidor/README.md`](servidor/README.md) | Documentación específica del backend |
+| [`servidor-js/README.md`](servidor-js/README.md) | Documentación específica del backend |
 | [`pruebas/fixtures/README.md`](pruebas/fixtures/README.md) | Datos sintéticos y escenarios |
 
 ---

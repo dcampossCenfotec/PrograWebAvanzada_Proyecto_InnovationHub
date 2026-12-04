@@ -1,0 +1,21 @@
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "data": {
+        "status": "ok",
+        "service": "innovation-hub-api"
+      }
+    }
+  },
+  "categories": {
+    "status": 200,
+    "count": 8
+  },
+  "initiative": {
+    "status": 200,
+    "id": "10000000-0000-4000-8000-000000000001"
+  },
+  "arranque": "npm start desde servidor-js",
+  "base": "temporal aislada, sin datos de desarrollo"
+}

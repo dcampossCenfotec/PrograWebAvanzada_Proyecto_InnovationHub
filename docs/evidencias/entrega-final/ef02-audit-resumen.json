@@ -1,0 +1,89 @@
+{
+  "resumen": {
+    "info": 0,
+    "low": 0,
+    "moderate": 3,
+    "high": 1,
+    "critical": 1,
+    "total": 5
+  },
+  "paquetes": [
+    {
+      "nombre": "@eslint/config-array",
+      "severidad": "moderate",
+      "directa": false,
+      "rango": "0.23.0 - 0.23.5",
+      "correccion_disponible": true,
+      "avisos": []
+    },
+    {
+      "nombre": "cross-spawn",
+      "severidad": "critical",
+      "directa": false,
+      "rango": "7.0.0 - 7.0.6",
+      "correccion_disponible": true,
+      "avisos": [
+        {
+          "titulo": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "rango": ">=7.0.0 <7.1.0"
+        },
+        {
+          "titulo": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "rango": ">=7.0.4 <7.1.0"
+        }
+      ]
+    },
+    {
+      "nombre": "eslint",
+      "severidad": "moderate",
+      "directa": true,
+      "rango": "10.0.0-alpha.0 - 10.14.0",
+      "correccion_disponible": true,
+      "avisos": []
+    },
+    {
+      "nombre": "minimatch",
+      "severidad": "moderate",
+      "directa": false,
+      "rango": "7.0.0 - 11.0.7",
+      "correccion_disponible": true,
+      "avisos": [
+        {
+          "titulo": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "rango": ">=7.0.0 <11.0.1"
+        },
+        {
+          "titulo": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "rango": ">=7.4.0 <=11.0.7"
+        }
+      ]
+    },
+    {
+      "nombre": "mongoose",
+      "severidad": "high",
+      "directa": true,
+      "rango": "9.0.0 - 9.12.1",
+      "correccion_disponible": {
+        "name": "mongoose",
+        "version": "9.13.2",
+        "isSemVerMajor": false
+      },
+      "avisos": [
+        {
+          "titulo": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+          "url": "https://github.com/advisories/GHSA-25v4-hrwm-qj9f",
+          "rango": ">=9.0.0 <9.12.2"
+        },
+        {
+          "titulo": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
+          "url": "https://github.com/advisories/GHSA-xfcm-rmv3-crmq",
+          "rango": ">=9.0.0 <9.12.2"
+        }
+      ]
+    }
+  ]
+}

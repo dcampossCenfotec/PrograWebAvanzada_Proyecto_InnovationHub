@@ -1,0 +1,29 @@
+{
+  "approval": "Dos nombres de índice en la preparación de API07; sin cambios en modelos o dependencias",
+  "steps": [
+    {
+      "name": "api07-aislada",
+      "exit_code": 0,
+      "totals": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "integraciones-completas",
+      "exit_code": 0,
+      "totals": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "result": "PASS",
+  "temporary_container_removed": true
+}

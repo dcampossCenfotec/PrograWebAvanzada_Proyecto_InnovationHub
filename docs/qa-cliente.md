@@ -24,7 +24,7 @@ Desde `cliente/`:
 npm test
 ```
 
-Desde `servidor/`:
+Desde `servidor-js/`:
 
 ```bash
 npm run check

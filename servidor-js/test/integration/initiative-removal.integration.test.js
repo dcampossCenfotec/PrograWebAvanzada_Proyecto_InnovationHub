@@ -52,8 +52,8 @@ test('API07 separa borrado y archivo con atomicidad e invariantes concurrentes',
     await seedCatalogs(connection, await loadCatalogFixtures())
     await seedUsers(connection, await loadUserFixtures(), 'DemoSegura2026')
     // Las colecciones de módulos posteriores existen antes de simular sus transacciones.
-    await connection.collection('requests').createIndex({ id: 1 }, { unique: true })
-    await connection.collection('projects').createIndex({ id: 1 }, { unique: true })
+    await connection.collection('requests').createIndex({ id: 1 }, { unique: true, name: 'request_id_unique' })
+    await connection.collection('projects').createIndex({ id: 1 }, { unique: true, name: 'project_public_id_unique' })
     const authModule = await createAuthModule({ connection, sessionTtlMinutes: 480 })
     const module = await createInitiativesModule({ connection, requireSession: authModule.requireSession })
     const config = { clientOrigin: 'http://localhost:5173', bodyLimit: '100kb' }

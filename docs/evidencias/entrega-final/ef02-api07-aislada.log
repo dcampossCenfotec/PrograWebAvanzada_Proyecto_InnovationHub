@@ -1,0 +1,21 @@
+▶ API07 separa borrado y archivo con atomicidad e invariantes concurrentes
+  ✔ propietario solo: 204 sin cuerpo y ninguna relación automática huérfana (132.331369ms)
+  ✔ sin sesión, ajeno, UUID inválido, body o query no permiten eliminar (119.969743ms)
+  ✔ archivo sin historial conserva el agregado y permite borrado definitivo posterior (153.055743ms)
+  ✔ POST archive exige propietario y rechaza cuerpo, query e ID inválidos (106.621565ms)
+  ✔ DELETE con solicitudes se rechaza intacto; POST archive conserva cada estado histórico (741.937256ms)
+  ✔ miembro activo, retirado o solo evento histórico obliga a conservar (335.895816ms)
+  ✔ proyecto conserva origen; relación automática incompleta se archiva conservadoramente (160.862002ms)
+  ✔ fallo tras borrar o archivar revierte todas las escrituras, incluida la revisión (156.279827ms)
+  ✔ una relación que confirma mientras DELETE ya leyó fuerza reintento y rechazo sin archivo (223.759015ms)
+  ✔ si DELETE confirma primero, un escritor concurrente no crea una solicitud huérfana (104.530903ms)
+  ✔ DELETE concurrentes rechazan historial y archivos concurrentes son idempotentes (185.454604ms)
+✔ API07 separa borrado y archivo con atomicidad e invariantes concurrentes (3155.742326ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3963.628255

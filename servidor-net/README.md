@@ -177,10 +177,10 @@ Abrir `requests.http` con un cliente HTTP compatible, o ejecutar la comparación
 
 ## Verificación automática del contrato HTTP
 
-Requiere Docker activo, Node compatible con `servidor/package.json`, dependencias Express instaladas, binario .NET compilado y las dos migraciones aplicadas en **InnovationHub_Tarea3_Test**. El secreto local sigue siendo el mismo; el script selecciona Test en memoria. Si faltan dependencias JS, desde servidor-net:
+Requiere Docker activo, Node compatible con `servidor-js/package.json`, dependencias Express instaladas, binario .NET compilado y las dos migraciones aplicadas en **InnovationHub_Tarea3_Test**. El secreto local sigue siendo el mismo; el script selecciona Test en memoria. Si faltan dependencias JS, desde servidor-net:
 
 ```sh
-cd ../servidor
+cd ../servidor-js
 npm ci --cache /private/tmp/innovation-hub-npm-cache
 cd ../servidor-net
 ```

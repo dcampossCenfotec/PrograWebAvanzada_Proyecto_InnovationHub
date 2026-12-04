@@ -21,7 +21,7 @@ Daniel: EF01–EF11. Francisco: EF12–EF17. Dependencias permitidas. Un autor r
 - Pruebas finales Daniel: pendientes; no confundir con pruebas históricas del 13 de noviembre.
 - Autenticación/iniciativas finales: pendientes de implementar.
 - Respuestas/capturas: pendientes de producir con código real.
-- Actualmente Express está en `servidor/`; EF02 lo renombrará a `servidor-js/`.
+- EF02 trasladó Express a `servidor-js/` y quedó verificada: 91 pruebas generales; después de la corrección autorizada de dos nombres de índice, API07 aislada aprobó 12 resultados y la suite completa 19 contando subpruebas, sin omisiones. Lógica y dependencias intactas; cinco alertas audit pendientes de decisión separada. Ver [evidencia EF02](evidencias/entrega-final/ef02-verificacion.md).
 - Actualmente .NET tiene dos GET públicos y verificadores; no intentar los futuros flujos completos como si ya existieran.
 
 ## 2. Lectura y organización de documentación
@@ -55,7 +55,7 @@ Documentos futuros: `docs/respuestas.md` y `docs/capturas/entrega-final/` se cre
 | servidor-net/scripts/verify-read-contract.mjs | Comparación de lecturas que EF15 amplía |
 | servidor-net/scripts/verify-rebuild.mjs | Reconstrucción histórica; requiere adaptar aislamiento antes de nuevos datos |
 | servidor-net/requests.http | Casos HTTP existentes limitados; ampliación en features |
-| servidor/ → servidor-js/ | Express/Mongoose de referencia, no eliminar |
+| servidor-js/ | Express/Mongoose de referencia, no eliminar |
 | pruebas/fixtures/ | Datos compartidos, sin credenciales |
 | cliente/src/features/ | Pantallas existentes de iniciativas, solicitudes y perfiles; no cambiarlas |
 | docs/api-contract.md | Contrato que no se edita para acomodar .NET |

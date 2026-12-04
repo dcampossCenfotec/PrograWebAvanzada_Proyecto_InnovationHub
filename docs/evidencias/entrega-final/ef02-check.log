@@ -1,0 +1,149 @@
+npm notice run innovation-hub-servidor@0.0.0 check
+npm notice run npm run lint && npm run fixtures:validate && npm test
+npm notice run innovation-hub-servidor@0.0.0 lint
+npm notice run eslint .
+npm notice run innovation-hub-servidor@0.0.0 fixtures:validate
+npm notice run node ../pruebas/fixtures/validate-fixtures.mjs
+Fixtures CO01 válidos
+{
+  "users": 5,
+  "categories": 8,
+  "skills": 10,
+  "initiatives": 8,
+  "requests": 5,
+  "memberships": 12,
+  "membershipEvents": 13,
+  "projects": 1,
+  "visibilities": [
+    "institutional",
+    "private",
+    "public",
+    "restricted"
+  ],
+  "initiativeStates": [
+    "archived",
+    "converted",
+    "draft",
+    "forming_team",
+    "published"
+  ],
+  "requestStates": [
+    "accepted",
+    "cancelled",
+    "pending",
+    "rejected"
+  ],
+  "overEstimate": {
+    "estimatedMembers": 2,
+    "activeMembers": 3
+  }
+}
+npm notice run innovation-hub-servidor@0.0.0 test
+npm notice run node --test
+✔ GET /api/health confirma solo la vida de Express (91.420527ms)
+✔ una ruta inexistente usa el error uniforme sin detalles internos (21.894139ms)
+✔ JSON roto se traduce a 400 INVALID_JSON (37.676378ms)
+✔ un cuerpo que supera el límite se rechaza sin procesarlo (8.30123ms)
+✔ un fallo inesperado produce 500 sanitizado (7.90285ms)
+✔ CORS permite el origen configurado y responde el preflight (10.980879ms)
+✔ CORS rechaza otro origen con error uniforme (5.694473ms)
+✔ una solicitud sin Origin funciona porque CORS no autentica (5.856429ms)
+✔ carga y normaliza la configuración HTTP y MongoDB (7.426901ms)
+✔ falla pronto cuando falta una variable requerida (1.297898ms)
+✔ rechaza puerto, entorno, límite y origen inseguros (1.943713ms)
+✔ rechaza URI, timeout y nombre de base MongoDB inválidos (1.300242ms)
+✔ valida la duración de la sesión (0.559595ms)
+✔ API14: los 27 verbos y subrutas del contrato aparecen en sus routers (13.069279ms)
+✔ los fixtures contractuales cumplen los esquemas de catálogos (42.242464ms)
+✔ los esquemas rechazan IDs y campos ajenos (5.105511ms)
+✔ reutiliza la conexión activa y la cierra una sola vez (3.796976ms)
+✔ sanea el fallo de conexión y no expone la URI original (0.691216ms)
+✔ impide usar bases reservadas de MongoDB (2.318736ms)
+✔ el reset solo admite una base de pruebas en NODE_ENV test (0.693679ms)
+✔ detalle distingue visitante, dueño, miembro y ajeno por visibilidad (2.716812ms)
+✔ borrador y archivada solo se consultan como propietario (0.435624ms)
+✔ capacidades no confunden falta de espacios con bloqueo de solicitudes (2.575806ms)
+✔ dueño puede gestionar pendientes archivadas pero no editar ni convertir (0.336054ms)
+✔ archivar es capacidad independiente del permiso de eliminar (0.394575ms)
+✔ eliminar sin historial devuelve null para HTTP 204 (3.753664ms)
+✔ DELETE con historial se rechaza sin borrar ni archivar (1.557763ms)
+✔ inexistente y actor ajeno no escriben ni inspeccionan historia (0.715783ms)
+✔ repetir archivo devuelve el mismo resultado sin otra escritura (1.643506ms)
+✔ UUID, body y query inválidos se rechazan antes de abrir transacción (0.910693ms)
+✔ revisión cambiada aborta antes de borrar (0.511827ms)
+✔ resultado de eliminación parcial no se confirma (0.563071ms)
+✔ archivo que pierde su revisión se rechaza con conflicto (0.628457ms)
+✔ archivo explícito funciona sin historial y nunca elimina ni inspecciona relaciones (0.63658ms)
+✔ archivada sin historial puede eliminarse definitivamente (1.546078ms)
+✔ archivo rechaza UUID, body y query antes de la transacción y protege propietario (1.423481ms)
+✔ crea iniciativa publicada con membresía y evento del propietario (7.038773ms)
+✔ rechaza referencias inactivas antes de escribir (3.135299ms)
+✔ distingue iniciativa inexistente de actor ajeno (1.298983ms)
+✔ una iniciativa archivada no se modifica (0.646423ms)
+✔ permite conservar una estimación superada y rechaza reducirla (1.075922ms)
+✔ detecta una revisión concurrente sin sobrescribir (0.71375ms)
+﹣ autenticación persiste hashes, protege carreras y revoca sesiones en MongoDB real (2.910908ms) # Requiere MONGODB_TEST_URI y MONGODB_TEST_DATABASE.
+﹣ API12: sesiones, autorización y carreras con HTTP y MongoDB reales (2.17075ms) # Configura MONGODB_TEST_URI y MONGODB_TEST_DATABASE.
+﹣ API06 protege detalle y conteos, combina filtros y pagina en MongoDB sin revelar campos ocultos (1.541526ms) # Requiere MONGODB_TEST_URI y MONGODB_TEST_DATABASE.
+﹣ API07 separa borrado y archivo con atomicidad e invariantes concurrentes (36.433919ms) # Requiere MONGODB_TEST_URI y MONGODB_TEST_DATABASE.
+﹣ API05 crea y modifica iniciativas de forma atómica y respeta propietario, referencias y estimados (1.425107ms) # Requiere MONGODB_TEST_URI y MONGODB_TEST_DATABASE.
+﹣ seed, índices, persistencia y rollback funcionan en replica set real (2.532862ms) # Requiere MONGODB_TEST_URI y MONGODB_TEST_DATABASE.
+﹣ API13 carga solicitudes y proyectos una sola vez sin reabrir estados (1.278618ms) # Requiere variables MONGODB_TEST_URI y MONGODB_TEST_DATABASE.
+﹣ perfiles, directorio y catálogos respetan filtros, privacidad y reemplazo completo (1.405977ms) # Requiere MONGODB_TEST_URI y MONGODB_TEST_DATABASE.
+✔ API09 retira a participante y conserva evento (5.804705ms)
+✔ API09 no permite retirar propietario ni a un usuario ajeno (3.491171ms)
+✔ API09 lista solo con acceso completo y paginación (1.375839ms)
+✔ API09 valida filtros de miembros y alcances recibidos (3.899596ms)
+✔ API09 rechaza decisiones no contempladas o comentario demasiado largo (3.137671ms)
+✔ API11 aplica la protección a todos los listados extensos (2.285975ms)
+✔ API11 conserva valores por defecto y límites del contrato (4.717271ms)
+✔ API11 corta la consulta inválida antes de llegar a los repositorios (0.409794ms)
+✔ API10 convierte una sola vez, conserva origen y estado planning (7.320524ms)
+✔ API10 no convierte sin un segundo integrante (2.424519ms)
+✔ API10 deniega convertir a actor ajeno (0.711432ms)
+✔ API10 acepta proyecto completo y consulta paginada (11.362059ms)
+✔ API10 rechaza fechas imposibles, duplicados y URL no HTTP(S) (2.947294ms)
+✔ API08 crea solicitud pendiente y no incorpora membresía (30.134001ms)
+✔ API08 impide solicitud de dueño, miembro y competencia ajena (7.996981ms)
+✔ API08 permite cancelar en archivada y preserva historia; terminal no se edita (21.117794ms)
+✔ API08 niega operaciones ajenas y no filtra recursos privados a terceros (18.996412ms)
+✔ API09 aceptar registra solicitud, miembro y evento en la misma operación (9.314646ms)
+✔ API09 rechazo no crea miembro y permite cerrar pendiente archivada (1.931604ms)
+✔ API09 no permite que solicitante o tercero decidan (0.670262ms)
+✔ API08 valida cuatro campos y recorta texto (5.328137ms)
+✔ API08 valida UUID público y todos los filtros de GET /requests (4.749231ms)
+✔ API12 devuelve 500 sin datos de MongoDB, stack ni credenciales (3.841421ms)
+✔ API12 JSON malformado responde 400 seguro (0.557073ms)
+✔ scrypt usa sales aleatorias y verifica solo la contraseña correcta (266.05358ms)
+✔ un hash dañado se rechaza sin lanzar detalles internos (0.522907ms)
+✔ conecta MongoDB antes de escuchar y cierra HTTP antes de desconectar (19.295502ms)
+✔ no abre el puerto cuando MongoDB no está disponible (0.66166ms)
+✔ cierra MongoDB si el puerto HTTP ya está ocupado (3.655612ms)
+✔ calcula la paginación después de aplicar filtros autorizados (4.110556ms)
+✔ no escribe el perfil si alguna competencia no existe (2.160691ms)
+✔ una página vacía conserva el total real (0.709442ms)
+✔ normaliza nombres y correo de un registro válido (2.704907ms)
+✔ rechaza campos ajenos, contraseña débil, confirmación y términos (1.344658ms)
+✔ login normaliza correo y no acepta propiedades adicionales (4.323792ms)
+✔ consultas de iniciativas normalizan y limitan paginación y filtros (2.983618ms)
+✔ parámetros desconocidos, repetidos y operadores no llegan al repositorio (3.315858ms)
+✔ mis iniciativas acepta solo su conjunto de query y ordenamientos (0.663265ms)
+✔ normaliza textos e identificadores de una iniciativa válida (5.856687ms)
+✔ exige el body completo y rechaza campos administrados por servidor (2.417899ms)
+✔ aplica fronteras de texto, entero, tipo y visibilidad (1.106432ms)
+✔ rechaza competencias inválidas, repetidas y fuera del límite (0.735533ms)
+✔ normaliza duplicados de etiquetas con mayúsculas y tildes (0.481775ms)
+✔ estimatedMembers acepta únicamente enteros entre 1 y 100 (0.668836ms)
+✔ valida y normaliza el UUID de la ruta (0.448456ms)
+✔ normaliza el reemplazo completo de un perfil (3.225704ms)
+✔ rechaza campos inmutables, faltantes y valores fuera del contrato (1.778433ms)
+✔ valida filtros, paginación y repeticiones del directorio (1.076594ms)
+✔ valida UUID, catálogos públicos y límites de competencias (0.918526ms)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 8
+ℹ todo 0
+ℹ duration_ms 2826.0837
