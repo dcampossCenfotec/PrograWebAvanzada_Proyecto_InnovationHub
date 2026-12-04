@@ -1,8 +1,16 @@
 # Innovation Hub — servidor .NET
 
-## Estado vigente: EF04 — SQL y cuentas verificadas
+## Estado vigente: EF05 — autenticación verificada
 
-EF04 separa `InnovationHub_Final_Dev`, `InnovationHub_Final_Baseline` e `InnovationHub_Final_Test`, preservando las bases históricas y las dos migraciones. El inicializador privado completa cinco hashes scrypt y no restablece contraseñas existentes. Cuatro cuentas activas y una inactiva; autenticación HTTP pendiente de EF05.
+Las cuatro rutas auth están implementadas con controlador/servicios/records, filtro de sesión y SQL real. Tokens opacos, HMAC-SHA-256 con Token:Key privada, expiración, revocación y sesiones independientes. Se verificaron 51 respuestas HTTP más aserciones SQL, regresión 39 + 18 y recorrido real desde React con capturas.
+
+Configurar Token:Key solo si falta mediante `python3 scripts/configure-token-key.py`; genera y guarda una clave privada sin mostrarla. Ejecutarlo nuevamente rota la clave y deja de reconocer los tokens anteriores. Ver [guía auth](../docs/autenticacion-net.md) para arranque, pruebas y resultados esperados; [evidencia EF05](../docs/evidencias/entrega-final/ef05-verificacion.md) para logs/capturas.
+
+Registro/login ya inician sesión. La pantalla /perfil aún muestra error de carga por las rutas auxiliares pendientes de EF06; no confundirlo con un fallo de autenticación. En Inicio se verifica identidad, recarga y cierre sin cambiar el cliente.
+
+## SQL y cuentas EF04 conservados
+
+EF04 separa `InnovationHub_Final_Dev`, `InnovationHub_Final_Baseline` e `InnovationHub_Final_Test`, preservando las bases históricas y las dos migraciones. El inicializador privado completa cinco hashes scrypt y no restablece contraseñas existentes. Cuatro cuentas activas y una inactiva; autenticación HTTP completada y verificada en EF05.
 
 **Usar la [guía SQL final](../docs/datos-sql-entrega-final.md)** para crear/migrar/inicializar y ver resultados esperados. Para la aplicación final, después de preparar demo:
 
@@ -16,7 +24,7 @@ La [evidencia EF04](../docs/evidencias/entrega-final/ef04-verificacion.md) regis
 
 ## Infraestructura EF03 conservada
 
-Se implementó la base de la entrega final: HealthController → IHealthService → HealthDto, resultados tipados, records de respuestas, errores JSON compartidos, X-Request-Id, parseo JSON y CORS explícito. Permanecen los dos GET de dominio anteriores; su refactor completo se realiza en EF06/EF07. Autenticación y CRUD todavía están pendientes.
+Se implementó la base de la entrega final: HealthController → IHealthService → HealthDto, resultados tipados, records de respuestas, errores JSON compartidos, X-Request-Id, parseo JSON y CORS explícito. Permanecen los dos GET de dominio anteriores; su refactor completo se realiza en EF06/EF07. Auth se implementó en EF05; perfiles auxiliares y CRUD siguen pendientes.
 
 `Client:Origin` está en appsettings.json y usa por defecto `http://localhost:5173`. Para abrir React mediante `http://127.0.0.1:5173`, configurar ese origen exacto mediante `Client__Origin` o configuración local; no usar comodines. Sin Origin la API responde normalmente: CORS no sustituye autenticación.
 

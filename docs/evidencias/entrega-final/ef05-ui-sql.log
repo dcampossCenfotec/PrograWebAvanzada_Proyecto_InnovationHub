@@ -1,0 +1,3 @@
+PASS UI: dos cuentas sintéticas persistidas con hash y datos esperados.
+PASS UI: tres sesiones en SQL, todas revocadas por los cierres; solo hashes de tokens.
+OK EF05 UI: cuentas y sesiones efímeras verificadas y eliminadas; sin borrar cuentas demo.

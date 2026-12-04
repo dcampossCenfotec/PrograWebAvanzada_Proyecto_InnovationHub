@@ -1,0 +1,76 @@
+PASS Destino SQL exclusivo confirmado.
+PASS Migraciones completas.
+PASS Test comienza con HasData limpio; no se elimina actividad ajena.
+PASS HTTP 201
+PASS Registro 201, Location y token opaco.
+PASS DTO de sesión sin campos privados.
+PASS Nombres recortados.
+PASS Registro persiste scrypt y valores iniciales.
+PASS SQL conserva HMAC de 64 hex y expiración de ocho horas.
+PASS Token:Key participa realmente en el hash.
+PASS HTTP 200
+PASS Me incluye correo propio, arrays vacíos y nulos contractuales.
+PASS Fechas UTC con milisegundos coinciden con SQL.
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 INVALID_JSON
+PASS HTTP 400 VALIDATION_ERROR
+PASS Entradas inválidas no crean usuario ni sesión.
+PASS HTTP 409 EMAIL_ALREADY_EXISTS
+PASS Duplicado normalizado no deja sesión huérfana.
+PASS HTTP 200
+PASS Cada inicio crea un token independiente.
+PASS HTTP 401 INVALID_CREDENTIALS
+PASS HTTP 401 INVALID_CREDENTIALS
+PASS Correo desconocido y clave incorrecta son indistinguibles.
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 401 INVALID_CREDENTIALS
+PASS Usuario inactivo no se distingue de otras credenciales inválidas.
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 INVALID_CREDENTIALS
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 400 VALIDATION_ERROR
+PASS HTTP 200
+PASS HTTP 204
+PASS Logout 204 carece de cuerpo.
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 200
+PASS La revocación queda persistida en SQL y solo afecta la sesión actual.
+PASS HTTP 200
+PASS HTTP 401 SESSION_EXPIRED
+PASS La expiración se rechaza aunque la fila aún exista.
+PASS HTTP 401 AUTHENTICATION_REQUIRED
+PASS HTTP 200
+PASS Cambiar Token:Key impide resolver el token; la clave original sigue aceptándolo.
+PASS Dos registros concurrentes: un 201 y un 409.
+PASS La carrera deja un usuario y una sesión.
+PASS HTTP 500 INTERNAL_ERROR
+PASS Fallo SQL al insertar sesión revierte también el usuario.
+PASS HTTP 201
+PASS HTTP 201
+PASS HTTP 201
+PASS HTTP 201
+OK EF05: 51 comprobaciones HTTP/SQL reales; sin secretos en salida.
+PASS Limpieza: seed original y cero sesiones, sin actividad de prueba persistente.

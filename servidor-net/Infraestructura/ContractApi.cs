@@ -15,6 +15,12 @@ public static class ContractApi
         services.AddSingleton(origin);
         services.AddScoped<IHealthService, HealthService>();
         services.AddSingleton<IPasswordHasher, ScryptPasswordHasher>();
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<PasswordComparison>();
+        services.AddSingleton<SessionTokenProtector>();
+        services.AddScoped<ISessionService, SessionService>();
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<CurrentActor>();
         services.AddControllers(options =>
             options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
             .AddApplicationPart(typeof(HealthController).Assembly)

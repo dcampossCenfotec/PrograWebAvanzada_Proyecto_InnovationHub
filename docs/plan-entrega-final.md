@@ -79,7 +79,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | EF02 Estructura Express | Daniel | EF01 | Implementada y verificada; alertas de dependencias registradas sin modificar |
 | EF03 Capas y contrato transversal | Daniel | EF02 | Implementada y verificada: 39 + 18 comprobaciones; sin SQL |
 | EF04 Base reproducible y cuentas | Daniel | EF03 | Implementada y verificada; comparación histórica opcional |
-| EF05 Autenticación | Daniel | EF04 | Pendiente |
+| EF05 Autenticación | Daniel | EF04 | Implementada y verificada: HTTP/SQL, React y capturas reales |
 | EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Pendiente |
 | EF07 Consultas de iniciativas | Daniel | EF06 | Pendiente |
 | EF08 Crear y editar iniciativas | Daniel | EF07 | Pendiente |
@@ -193,15 +193,17 @@ Cambios: cuatro rutas auth; validaciones y normalización; hash estándar confor
 
 Pruebas y checklist:
 
-- [ ] Registro válido: 201 + Location + user/accessToken/expiresAt; inicia sesión.
-- [ ] Confirmación/terms/campos inválidos: 400 sin datos parciales; correo duplicado: 409 EMAIL_ALREADY_EXISTS.
-- [ ] Login válido: 200 y token aceptado por me; incorrecto/desconocido/inactivo: mismo 401 INVALID_CREDENTIALS.
-- [ ] Token ausente, alterado, vencido y revocado producen 401; vencido conserva código SESSION_EXPIRED cuando corresponde.
-- [ ] Logout: 204 vacío; me posterior y segundo logout: 401; otras sesiones no se revocan.
-- [ ] Respuestas no incluyen password/hash/salt/sesiones; email solo donde corresponde.
-- [ ] Prueba desde React real y comprobación de filas SQL, sin capturar secretos.
+- [x] Registro válido: 201 + Location + user/accessToken/expiresAt; inicia sesión.
+- [x] Confirmación/terms/campos inválidos: 400 sin datos parciales; correo duplicado: 409 EMAIL_ALREADY_EXISTS.
+- [x] Login válido: 200 y token aceptado por me; incorrecto/desconocido/inactivo: mismo 401 INVALID_CREDENTIALS.
+- [x] Token ausente, alterado, vencido y revocado producen 401; vencido conserva código SESSION_EXPIRED cuando corresponde.
+- [x] Logout: 204 vacío; me posterior y segundo logout: 401; otras sesiones no se revocan.
+- [x] Respuestas no incluyen password/hash/salt/sesiones; email solo donde corresponde.
+- [x] Prueba desde React real y comprobación de filas SQL, sin capturar secretos.
 
 README: nombres de secretos, configuración privada, endpoints y resultados. Prohibido pegar valores de secretos en capturas.
+
+Resultado ejecutado: API y verificador compilados sin advertencias; 51 respuestas HTTP verificadas más aserciones SQL, incluida carrera de registro, expiración, aislamiento de sesiones, cambio de clave y rollback real. Regresión 39 + 18 aprobada. React real comprobó ingreso inválido/válido, restauración, registro y cierre; capturas guardadas y cuentas efímeras eliminadas. Dev/Test/Baseline mantienen sus huellas. Perfil sigue pendiente de EF06. Ver [guía auth](autenticacion-net.md) y [evidencia EF05](evidencias/entrega-final/ef05-verificacion.md).
 
 ### EF06 — Catálogos y perfiles auxiliares
 

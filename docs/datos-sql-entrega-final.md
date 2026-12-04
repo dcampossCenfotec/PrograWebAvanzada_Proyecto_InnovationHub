@@ -38,7 +38,7 @@ El primer helper guarda `ConnectionStrings:InnovationHub` por stdin y pregunta l
 
 El segundo helper pregunta y confirma una clave local de 10–128 caracteres, con letra y número; guarda `Demo:Password` mediante User Secrets sin tocar SQL. Ambos requieren terminal interactiva. Para otro host/puerto configurar la conexión privadamente; no copiarla a archivos versionados, capturas ni conversación.
 
-UserSecretsId sigue siendo `innovation-hub-servidor-net-tarea3`; renombrarlo desconectaría el almacén existente. Development carga los secretos. `dotnet user-secrets list` muestra valores sensibles: no usar su salida como evidencia. La clave `Token:Key` y su uso se completan en EF05.
+UserSecretsId sigue siendo `innovation-hub-servidor-net-tarea3`; renombrarlo desconectaría el almacén existente. Development carga los secretos. `dotnet user-secrets list` muestra valores sensibles: no usar su salida como evidencia. La clave `Token:Key` y su uso se implementaron en EF05; ver [guía auth](autenticacion-net.md).
 
 ## Crear la demostración y levantar HTTP
 
@@ -56,7 +56,7 @@ Esperado, por comando:
 2. `MIGRATED InnovationHub_Final_Dev; dos migraciones aplicadas.` Crea desde cero; no modifica migraciones versionadas.
 3. Primera ejecución: cinco credenciales inicializadas. Repeticiones: cero; conserva hashes, fechas y filas existentes. No inserta usuarios nuevos.
 4. Cinco hashes comprobados sin imprimirlos; cuatro usuarios activos y uno inactivo. Una clave incorrecta se rechaza.
-5. API en `http://127.0.0.1:5080`; health devuelve 200. No abre Swagger. El ingreso HTTP se implementa y prueba en EF05: esta comprobación de hashes no constituye un login aprobado.
+5. API en `http://127.0.0.1:5080`; health devuelve 200. No abre Swagger. El ingreso HTTP se implementó y comprobó en EF05: ver [evidencia](evidencias/entrega-final/ef05-verificacion.md); este comando aislado sigue comprobando solo los hashes.
 
 El inicializador trabaja en transacción Serializable y solo completa PasswordHash nulo de los cinco IDs sintéticos. Actualiza UpdatedAt cuando escribe el hash. Rechaza Baseline, bases históricas y destinos ajenos. Una configuración inválida falla antes de escribir. Cambiar Demo:Password posteriormente **no restablece contraseñas existentes**; para recuperar una cuenta demo hay que revisar el caso explícitamente. No borrar Dev para resolverlo.
 

@@ -19,12 +19,14 @@ Daniel: EF01–EF11. Francisco: EF12–EF17. Dependencias permitidas. Un autor r
 - Base de código inspeccionada: `49eadaf`, rama `main`.
 - Commit real de cierre Daniel/EF11: pendiente de producir y comunicar.
 - Pruebas finales Daniel: pendientes; no confundir con pruebas históricas del 13 de noviembre.
-- Autenticación/iniciativas finales: pendientes de implementar.
+- Autenticación final: EF05 implementada y verificada. Iniciativas finales: pendientes de EF07–EF09.
 - Respuestas/capturas: pendientes de producir con código real.
 - EF02 trasladó Express a `servidor-js/` y quedó verificada: 91 pruebas generales; después de la corrección autorizada de dos nombres de índice, API07 aislada aprobó 12 resultados y la suite completa 19 contando subpruebas, sin omisiones. Lógica y dependencias intactas; cinco alertas audit pendientes de decisión separada. Ver [evidencia EF02](evidencias/entrega-final/ef02-verificacion.md).
-- EF03 añadió health por controlador/servicio, records y base HTTP compartida; 39 + 18 comprobaciones aprobadas sin SQL. Se conservan los dos GET anteriores, que se refactorizan en EF06/EF07. Autenticación y CRUD siguen pendientes. Ver [evidencia EF03](evidencias/entrega-final/ef03-verificacion.md).
+- EF03 añadió health por controlador/servicio, records y base HTTP compartida; 39 + 18 comprobaciones aprobadas sin SQL. Se conservan los dos GET anteriores, que se refactorizan en EF06/EF07. Auth se completó después en EF05; los CRUD siguen pendientes. Ver [evidencia EF03](evidencias/entrega-final/ef03-verificacion.md).
 
 - EF04 preparó las tres bases finales y credenciales demo privadas; SQL, reconstrucción e interoperabilidad scrypt verificados. El verificador integral funciona sin base histórica; `--verify-legacy` añade esa comparación en equipos que la conservan. Ambas variantes completas fueron verificadas después de la corrección aprobada. Ver [guía SQL](datos-sql-entrega-final.md) y [evidencia EF04](evidencias/entrega-final/ef04-verificacion.md).
+
+- EF05 implementó registro/login/me/logout, filtro reutilizable y actor scoped, con Token:Key privada usada en HMAC-SHA-256. 51 respuestas HTTP verificadas más aserciones SQL y regresión 39 + 18; React real con capturas, cuentas efímeras eliminadas y huellas SQL intactas. Ver [guía auth](autenticacion-net.md) y [evidencia EF05](evidencias/entrega-final/ef05-verificacion.md). Perfil sigue pendiente de EF06.
 
 ## 2. Lectura y organización de documentación
 
@@ -40,7 +42,7 @@ Leer en este orden:
 
 Documentos históricos: plan-avance2.md, bitacora-avance2.md, handoff-francisco.md, tarea3-parte-b.md y handoff-francisco-tarea3.md. Conservarlos como antecedentes; no usarlos como lista actual de pendientes. La afirmación histórica de un verificador aprobado no implica que una entrega académica fue evaluada.
 
-Documentos futuros: `docs/respuestas.md` y `docs/capturas/entrega-final/` se crean en EF10, no existen como evidencia nueva al preparar esta guía.
+Documento futuro: `docs/respuestas.md` se desarrolla en EF10. `docs/capturas/entrega-final/` ya contiene capturas genuinas de auth recolectadas en EF05; EF10/16 completan y enlazan las evidencias finales.
 
 ## 3. Código disponible y responsabilidades
 
@@ -65,7 +67,7 @@ Documentos futuros: `docs/respuestas.md` y `docs/capturas/entrega-final/` se cre
 | cliente/src/features/ | Pantallas existentes de iniciativas, solicitudes y perfiles; no cambiarlas |
 | docs/api-contract.md | Contrato que no se edita para acomodar .NET |
 
-Interfaces definitivas de servicios/records: Daniel debe agregarlas aquí en EF11 con nombres y rutas reales. No inventar nombres ni asumir que ya existen. Reutilizar sesión/actor, autorización de iniciativas, DTO públicos, tratamiento de errores y revisión común. Si falta una interfaz necesaria, describir el bloqueo y la propuesta antes de corregirlo.
+Interfaces auth ya disponibles: IAuthService y ISessionService en Servicios/AuthService.cs y SessionService.cs; CurrentActor/SessionActor scoped, RequireSessionAttribute/filtro y UserProjection.Own. Ver la guía auth para firmas y uso. El resto de interfaces definitivas se completa en EF11. No inventar nombres ni asumir que ya existen. Reutilizar sesión/actor, autorización de iniciativas, DTO públicos, tratamiento de errores y revisión común. Si falta una interfaz necesaria, describir el bloqueo y la propuesta antes de corregirlo.
 
 ## 4. Configuración y recepción reproducible
 
@@ -89,7 +91,7 @@ Conexión privada: `ConnectionStrings:InnovationHub` mediante User Secrets, carg
 python3 scripts/configure-local-connection.py
 ```
 
-El helper actual configura una base exclusiva histórica InnovationHub_Tarea3_Dev. La [guía SQL final](datos-sql-entrega-final.md) documenta el aislamiento: el perfil explícito sustituye ese catálogo en memoria, sin requerir que exista la base histórica. Configura también `Demo:Password` mediante `python3 scripts/configure-final-demo.py`; nunca versionar su valor. El UserSecretsId contiene tarea3 y no necesita renombrarse para cumplir la entrega. La clave de token aprobada es `Token:Key`; su configuración privada y uso real se completan en EF05.
+El helper actual configura una base exclusiva histórica InnovationHub_Tarea3_Dev. La [guía SQL final](datos-sql-entrega-final.md) documenta el aislamiento: el perfil explícito sustituye ese catálogo en memoria, sin requerir que exista la base histórica. Configura también `Demo:Password` mediante `python3 scripts/configure-final-demo.py`; nunca versionar su valor. El UserSecretsId contiene tarea3 y no necesita renombrarse para cumplir la entrega. La clave de token es `Token:Key`; EF05 la usa en HMAC. Si falta, configurar con `python3 scripts/configure-token-key.py` y reiniciar; no ejecutarlo en cada arranque porque rota la clave.
 
 No pegar cadenas/contraseñas en conversación, README, screenshots o comandos versionados. `dotnet user-secrets list` imprime valores sensibles: no recolectar su salida como evidencia.
 
