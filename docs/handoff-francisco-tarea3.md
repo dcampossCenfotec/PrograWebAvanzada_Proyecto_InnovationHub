@@ -1,5 +1,7 @@
 # Guía de Francisco — Tarea 3, parte B
 
+> Contexto actualizado — 4 de diciembre de 2026: este documento conserva el plan o la verificación técnica histórica de una versión anterior de Tarea 3. Esos cambios nunca fueron evaluados ni necesarios para la verdadera consigna de Tarea 3. Sus resultados históricos no prueban el cumplimiento de la entrega final. El trabajo vigente se rige por el [plan final](plan-entrega-final.md) y el [handoff final](handoff-francisco-entrega-final.md). El cuerpo histórico se conserva como antecedente.
+
 ## Leer primero: estado y alcance
 
 Esta guía es específica de **Tarea 3**. El anterior `handoff-francisco.md` trata del Avance 2: sirve como historia, no como lista de tareas pendientes de esta entrega.

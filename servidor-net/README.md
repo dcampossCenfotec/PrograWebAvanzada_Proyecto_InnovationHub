@@ -1,5 +1,7 @@
 # Innovation Hub — servidor .NET de Tarea 3, parte B
 
+> Contexto actualizado — 4 de diciembre de 2026: las verificaciones descritas aquí son antecedentes técnicos, no una Tarea 3 evaluada ni una validación funcional de la entrega final. .NET sigue siendo una API parcial de dos GET. El trabajo vigente está en el [plan final](../docs/plan-entrega-final.md), su [matriz](../docs/matriz-evaluacion-entrega-final.md) y el [handoff para Francisco](../docs/handoff-francisco-entrega-final.md). No ejecutar verificadores destructivos sobre bases con datos propios; el aislamiento se adapta en EF04.
+
 Estado: **T3B-05 verificado en el equipo de Daniel; bloque listo para revisión y commit**. Modelo relacional completo, dos migraciones/HasData, dos GET públicos y reconstrucción comprobada en SQL Server. La recepción en el equipo de Francisco y sus tareas 06–08 siguen pendientes. Esta API parcial no sustituye Express ni cambia el cliente React. No incluye Swagger porque la consigna no lo exige.
 
 ## Versiones y compilación

@@ -10,9 +10,32 @@
 | Sección | SCV2 |
 | Docente | Álvaro Cordero Peña |
 | Proyecto | Innovation Hub |
-| Entrega | Avance 2 — Aplicación web cliente-servidor |
+| Entrega | Entrega final — plan aprobado; Avance 2 funcional conservado |
 | Integrantes | Daniel Campos Sánchez y Francisco José Torres Sandoval |
-| Modalidad | Ejecución local con React, Express y MongoDB |
+| Modalidad | Ejecución local; migración seleccionada a ASP.NET Core y SQL Server en preparación |
+
+---
+
+## Entrega final — plan aprobado, implementación pendiente
+
+El 4 de diciembre de 2026 se aprobó migrar **registro/login, iniciativas (A) y solicitudes de participación (B)** a ASP.NET Core, EF Core y SQL Server, con autorización completa y el React del Avance 2 sin cambios de código. Se incluyen las rutas auxiliares que necesitan sus pantallas. La entrega es el **9 de diciembre de 2026, 23:55, Costa Rica**.
+
+**Estado actual:** .NET conserva el modelo relacional, dos migraciones y dos GET públicos. Todavía no están implementados los flujos finales completos. El trabajo conservado se hizo para una consigna anterior de Tarea 3 que no fue evaluada ni necesaria para la verdadera Tarea 3; se reutiliza por utilidad técnica.
+
+Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la aclaración comunicada por Daniel, las respuestas y screenshots sustituyen presentación/defensa. El código debe comprobarse y la evidencia debe obtenerse realmente; no se consideran aprobadas las funciones por estar planificadas.
+
+| Documento | Contenido |
+| --- | --- |
+| [Plan de entrega final](docs/plan-entrega-final.md) | 17 commits, distribución, dependencias, cambios, pruebas y checklist |
+| [Matriz de evaluación](docs/matriz-evaluacion-entrega-final.md) | 13 criterios, instrucciones adicionales y evidencias |
+| [Handoff para Francisco](docs/handoff-francisco-entrega-final.md) | Guía inicial, recepción y prompts; se completa al terminar Daniel |
+| [Consigna final conservada](docs/fuentes/consigna-entrega-final.md) | Texto por páginas, procedencia y aclaraciones separadas |
+| [Contrato HTTP](docs/api-contract.md) | Referencia que permanece sin cambios |
+| [Modelo de datos](docs/modelo-datos.md) | Persistencia existente y sección relacional |
+
+Los documentos de Avance 2 y Tarea 3 de las secciones siguientes son antecedentes; sus listas de tareas no sustituyen el plan final. Express continúa actualmente en `servidor/`; EF02 lo trasladará a `servidor-js/` sin eliminarlo. Proyectos completos y el resto de la migración quedan fuera del alcance escogido.
+
+En las instrucciones operativas usar `npm ci --cache /private/tmp/innovation-hub-npm-cache`. No copiar el ambiente mock para evaluar .NET: se parte del ambiente real del cliente anterior y se cambia su URL base. User Secrets y capturas se completan en sus tareas; no hay evidencias funcionales nuevas en este incremento documental.
 
 ---
 
@@ -50,7 +73,7 @@ El proyecto se desarrolla de forma incremental.
 |---|---|---|
 | Avance 1 | HTML, CSS, JavaScript, Bootstrap y Sass | Prototipo de navegación, catálogo y gestión local de iniciativas |
 | Avance 2 | React, Vite, Express y MongoDB | Aplicación cliente-servidor con autenticación, persistencia, API REST y reglas de negocio |
-| Entrega final | React y nueva API ASP.NET Core con base de datos relacional | Sustitución del backend conservando el contrato HTTP y ampliación del alcance correspondiente |
+| Entrega final | React, ASP.NET Core, EF Core y SQL Server | Migración seleccionada de autenticación, iniciativas y solicitudes; contrato y cliente conservados |
 
 El directorio `avance1/` conserva la implementación original como parte de la evolución del proyecto.
 

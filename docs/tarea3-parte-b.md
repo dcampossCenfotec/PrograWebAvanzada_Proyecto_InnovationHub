@@ -1,5 +1,7 @@
 # Tarea 3 — parte B: especificación y plan por commits
 
+> Contexto actualizado — 4 de diciembre de 2026: este documento conserva el plan o la verificación técnica histórica de una versión anterior de Tarea 3. Esos cambios nunca fueron evaluados ni necesarios para la verdadera consigna de Tarea 3. Sus resultados históricos no prueban el cumplimiento de la entrega final. El trabajo vigente se rige por el [plan final](plan-entrega-final.md) y el [handoff final](handoff-francisco-entrega-final.md). El cuerpo histórico se conserva como antecedente.
+
 Fecha de planificación: 11 de noviembre de 2026. Entrega: **domingo 22 de noviembre de 2026, 23:55**. Fuente extraída una sola vez: [`fuentes/consigna-tarea3.md`](fuentes/consigna-tarea3.md), páginas 3–6 y rúbrica 2–8. El PDF original prevalece. Este plan incorpora la decisión del equipo de que Daniel empiece y Francisco trabaje sobre su entrega; no cambia los requisitos del docente.
 
 ## Alcance y decisiones
