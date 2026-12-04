@@ -6,6 +6,8 @@ using InnovationHub.ServidorNet.Verificacion;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+var finalOperation = builder.Configuration["final-operation"];
+var finalProfile = builder.Configuration["final-database"];
 var verifyCore = builder.Configuration.GetValue<bool>("verify-core");
 var verifyDomain = builder.Configuration.GetValue<bool>("verify-domain");
 var compareDatabases = builder.Configuration.GetValue<bool>("compare-databases");
@@ -14,12 +16,18 @@ var rebuildTarget = builder.Configuration.GetValue<bool>("verify-rebuild-target"
 var fingerprint = builder.Configuration.GetValue<bool>("database-fingerprint");
 var checkAbsent = builder.Configuration.GetValue<bool>("check-test-absent");
 var rebuildMode = rebuildTarget || fingerprint || checkAbsent;
-if (verifyCore || verifyDomain || compareDatabases || checkTarget || rebuildMode)
+if (finalOperation is not null || verifyCore || verifyDomain || compareDatabases || checkTarget || rebuildMode)
     builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.None);
 
 // Development carga ConnectionStrings:InnovationHub desde user-secrets.
 // El arranque HTTP no conecta ni aplica migraciones automáticamente.
 var connectionString = builder.Configuration.GetConnectionString("InnovationHub");
+if (finalProfile is not null)
+    connectionString = FinalDatabaseTarget.Select(connectionString, finalProfile, builder.Environment.IsDevelopment());
+if (finalOperation is not null && (finalProfile is null || !builder.Environment.IsDevelopment()))
+    throw new InvalidOperationException("Una operación final requiere Development y --final-database explícito.");
+if (finalProfile is not null && builder.Configuration.GetValue<bool>("use-test-database"))
+    throw new InvalidOperationException("No combinar perfiles finales e históricos.");
 // Para probar ambas migraciones desde cero sin cambiar el secreto ni tocar Dev.
 if (builder.Configuration.GetValue<bool>("use-test-database"))
 {
@@ -38,15 +46,16 @@ builder.Services.AddContractApi(builder.Configuration);
 var app = builder.Build();
 
 // Modos de terminal de verificación; no añaden endpoints a la API.
-if (verifyCore || verifyDomain || compareDatabases || checkTarget || rebuildMode)
+if (finalOperation is not null || verifyCore || verifyDomain || compareDatabases || checkTarget || rebuildMode)
 {
     await using var scope = app.Services.CreateAsyncScope();
     var context = scope.ServiceProvider.GetRequiredService<InnovationHubContext>();
-    if (rebuildMode)
+    if (finalOperation is not null || rebuildMode)
     {
         try
         {
-            if (rebuildTarget) await RebuildVerification.CheckTargetAsync(context);
+            if (finalOperation is not null) await FinalDataVerification.RunAsync(context, builder.Configuration, finalOperation);
+            else if (rebuildTarget) await RebuildVerification.CheckTargetAsync(context);
             else if (fingerprint) await RebuildVerification.FingerprintAsync(context);
             else await RebuildVerification.CheckAbsentAsync(context);
         }

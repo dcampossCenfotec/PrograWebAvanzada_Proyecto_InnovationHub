@@ -14,6 +14,7 @@ public static class ContractApi
         var origin = ClientOrigin.FromConfiguration(configuration);
         services.AddSingleton(origin);
         services.AddScoped<IHealthService, HealthService>();
+        services.AddSingleton<IPasswordHasher, ScryptPasswordHasher>();
         services.AddControllers(options =>
             options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
             .AddApplicationPart(typeof(HealthController).Assembly)

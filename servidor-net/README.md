@@ -1,6 +1,20 @@
 # Innovation Hub — servidor .NET
 
-## Estado vigente: EF03 verificada
+## Estado vigente: EF04 — SQL y cuentas verificadas
+
+EF04 separa `InnovationHub_Final_Dev`, `InnovationHub_Final_Baseline` e `InnovationHub_Final_Test`, preservando las bases históricas y las dos migraciones. El inicializador privado completa cinco hashes scrypt y no restablece contraseñas existentes. Cuatro cuentas activas y una inactiva; autenticación HTTP pendiente de EF05.
+
+**Usar la [guía SQL final](../docs/datos-sql-entrega-final.md)** para crear/migrar/inicializar y ver resultados esperados. Para la aplicación final, después de preparar demo:
+
+```sh
+dotnet run --no-build --launch-profile http -- --final-database=demo
+```
+
+El perfil sustituye solo el catálogo en memoria y requiere Development. El arranque no migra ni inicializa automáticamente. Los comandos históricos sin perfil continúan usando el catálogo original del secreto.
+
+La [evidencia EF04](../docs/evidencias/entrega-final/ef04-verificacion.md) registra dos reconstrucciones de Test, 32 rechazos SQL por pasada de restricciones, hashes verificables/idempotentes, interoperabilidad Express/.NET y regresión 39 + 18. La corrección de portabilidad aprobada se verificó en ambos modos: las pruebas finales no requieren la base histórica; `--verify-legacy` añade su comparación si existe y el secreto apunta a ella. Los comandos y requisitos están en la guía SQL.
+
+## Infraestructura EF03 conservada
 
 Se implementó la base de la entrega final: HealthController → IHealthService → HealthDto, resultados tipados, records de respuestas, errores JSON compartidos, X-Request-Id, parseo JSON y CORS explícito. Permanecen los dos GET de dominio anteriores; su refactor completo se realiza en EF06/EF07. Autenticación y CRUD todavía están pendientes.
 

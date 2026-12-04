@@ -54,7 +54,7 @@ Cada criterio vale hasta 4 puntos. Producto: criterios 1–8, máximo 32 puntos 
 
 ## 3. Catálogo de casos
 
-Todos están pendientes de ejecución final. Ejecutar los pertinentes en su tarea; no repetir la suite completa sin cambio, fallo o riesgo que lo justifique.
+Estado EF04: DB01/DB03/DB04 y la idempotencia/verificación de hashes de DB02 se ejecutaron contra SQL real; ver [evidencia EF04](evidencias/entrega-final/ef04-verificacion.md). Login de DB02 y AU01–AU06 se completan en EF05. La corrección de portabilidad fue aprobada y verificada en ambos modos; solo la comparación histórica es opcional. Los demás casos permanecen pendientes de ejecución final. Ejecutar los pertinentes en su tarea; no repetir la suite completa sin cambio, fallo o riesgo que lo justifique.
 
 | ID | Preparación/acción | Resultado esperado |
 | --- | --- | --- |

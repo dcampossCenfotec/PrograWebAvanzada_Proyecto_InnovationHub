@@ -1,6 +1,6 @@
 # Handoff para Francisco — entrega final Innovation Hub
 
-Estado: **guía inicial del plan aprobado; el bloque de Daniel aún no está implementado**. No iniciar EF12 a partir de este archivo sin comprobar recepción de EF02–EF11. Fecha: 4 de diciembre de 2026.
+Estado: **guía inicial del plan aprobado; el bloque de Daniel está en progreso; no está completo**. No iniciar EF12 a partir de este archivo sin comprobar recepción de EF02–EF11. Fecha: 4 de diciembre de 2026.
 
 Este archivo debe conservarse en Git y publicarse con el repositorio. No excluirlo mediante .gitignore. Es independiente de los handoffs históricos de Avance 2 y Tarea 3.
 
@@ -23,6 +23,8 @@ Daniel: EF01–EF11. Francisco: EF12–EF17. Dependencias permitidas. Un autor r
 - Respuestas/capturas: pendientes de producir con código real.
 - EF02 trasladó Express a `servidor-js/` y quedó verificada: 91 pruebas generales; después de la corrección autorizada de dos nombres de índice, API07 aislada aprobó 12 resultados y la suite completa 19 contando subpruebas, sin omisiones. Lógica y dependencias intactas; cinco alertas audit pendientes de decisión separada. Ver [evidencia EF02](evidencias/entrega-final/ef02-verificacion.md).
 - EF03 añadió health por controlador/servicio, records y base HTTP compartida; 39 + 18 comprobaciones aprobadas sin SQL. Se conservan los dos GET anteriores, que se refactorizan en EF06/EF07. Autenticación y CRUD siguen pendientes. Ver [evidencia EF03](evidencias/entrega-final/ef03-verificacion.md).
+
+- EF04 preparó las tres bases finales y credenciales demo privadas; SQL, reconstrucción e interoperabilidad scrypt verificados. El verificador integral funciona sin base histórica; `--verify-legacy` añade esa comparación en equipos que la conservan. Ambas variantes completas fueron verificadas después de la corrección aprobada. Ver [guía SQL](datos-sql-entrega-final.md) y [evidencia EF04](evidencias/entrega-final/ef04-verificacion.md).
 
 ## 2. Lectura y organización de documentación
 
@@ -54,7 +56,9 @@ Documentos futuros: `docs/respuestas.md` y `docs/capturas/entrega-final/` se cre
 | servidor-net/Lecturas/PublicReadEndpoints.cs | Lecturas mínimas a sustituir por capas en EF06/07 |
 | servidor-net/Verificacion/ | Guardas y pruebas históricas de esquema/seed |
 | servidor-net/scripts/verify-read-contract.mjs | Comparación de lecturas que EF15 amplía |
-| servidor-net/scripts/verify-rebuild.mjs | Reconstrucción histórica; requiere adaptar aislamiento antes de nuevos datos |
+| servidor-net/scripts/verify-rebuild.mjs | Reconstrucción histórica; no usar para las bases finales |
+| servidor-net/scripts/verify-final-data.mjs | Reconstrucción final y cuentas; sin base histórica por defecto, comparación adicional con --verify-legacy |
+| servidor-net/Datos/DemoAccountInitializer.cs | Credenciales privadas, solo hashes nulos, sin restablecimiento de cuentas |
 | servidor-net/requests.http | Casos HTTP existentes limitados; ampliación en features |
 | servidor-js/ | Express/Mongoose de referencia, no eliminar |
 | pruebas/fixtures/ | Datos compartidos, sin credenciales |
@@ -85,7 +89,7 @@ Conexión privada: `ConnectionStrings:InnovationHub` mediante User Secrets, carg
 python3 scripts/configure-local-connection.py
 ```
 
-El helper actual configura una base exclusiva histórica InnovationHub_Tarea3_Dev. EF04 actualizará/documentará el aislamiento definitivo. El UserSecretsId contiene tarea3 y no necesita renombrarse para cumplir la entrega. La clave de token aprobada es `Token:Key`; su configuración privada y uso real se completan en EF05.
+El helper actual configura una base exclusiva histórica InnovationHub_Tarea3_Dev. La [guía SQL final](datos-sql-entrega-final.md) documenta el aislamiento: el perfil explícito sustituye ese catálogo en memoria, sin requerir que exista la base histórica. Configura también `Demo:Password` mediante `python3 scripts/configure-final-demo.py`; nunca versionar su valor. El UserSecretsId contiene tarea3 y no necesita renombrarse para cumplir la entrega. La clave de token aprobada es `Token:Key`; su configuración privada y uso real se completan en EF05.
 
 No pegar cadenas/contraseñas en conversación, README, screenshots o comandos versionados. `dotnet user-secrets list` imprime valores sensibles: no recolectar su salida como evidencia.
 
@@ -94,7 +98,7 @@ Los verificadores históricos solo aceptan nombres concretos Dev/Test y algunos 
 El arranque HTTP existente usa:
 
 ```sh
-dotnet run --launch-profile http
+dotnet run --launch-profile http -- --final-database=demo
 ```
 
 URL: `http://127.0.0.1:5080`. Actualmente no aplica migraciones automáticamente y no lanza Swagger. Confirmar instrucciones vigentes antes de migrar; EF estándar no incorpora por sí solo las guardas personalizadas.

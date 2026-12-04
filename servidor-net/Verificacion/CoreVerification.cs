@@ -10,8 +10,9 @@ internal static class CoreVerification
     internal static void RequireTaskDatabase(InnovationHubContext context)
     {
         var name = context.Database.GetDbConnection().Database;
-        if (name is not ("InnovationHub_Tarea3_Dev" or "InnovationHub_Tarea3_Test"))
-            throw new InvalidOperationException("Configura una base exclusiva InnovationHub_Tarea3_Dev o InnovationHub_Tarea3_Test en user-secrets.");
+        if (name is not ("InnovationHub_Tarea3_Dev" or "InnovationHub_Tarea3_Test"
+            or FinalDatabaseTarget.Baseline or FinalDatabaseTarget.Test))
+            throw new InvalidOperationException("Verificador estático: usar una base histórica exclusiva, Final_Baseline o Final_Test; Final_Dev se rechaza.");
         Console.WriteLine($"Destino permitido: {name}. No se ha ejecutado ninguna consulta.");
     }
 

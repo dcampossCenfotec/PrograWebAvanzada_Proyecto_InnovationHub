@@ -78,7 +78,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | EF01 Alcance y trazabilidad | Daniel | Plan aprobado | Documentación registrada en 2793198; referencia histórica por confirmar |
 | EF02 Estructura Express | Daniel | EF01 | Implementada y verificada; alertas de dependencias registradas sin modificar |
 | EF03 Capas y contrato transversal | Daniel | EF02 | Implementada y verificada: 39 + 18 comprobaciones; sin SQL |
-| EF04 Base reproducible y cuentas | Daniel | EF03 | Pendiente |
+| EF04 Base reproducible y cuentas | Daniel | EF03 | Implementada y verificada; comparación histórica opcional |
 | EF05 Autenticación | Daniel | EF04 | Pendiente |
 | EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Pendiente |
 | EF07 Consultas de iniciativas | Daniel | EF06 | Pendiente |
@@ -173,15 +173,17 @@ Cambios: probar las dos migraciones existentes sobre una base nueva; conservar s
 
 Pruebas y checklist:
 
-- [ ] Destino de pruebas confirmado por nombre exacto y separado de Dev.
-- [ ] Reconstrucción desde cero crea tablas, FK, índices y restricciones.
-- [ ] Repetir database update e inicialización no duplica filas.
-- [ ] Relaciones inválidas y pendientes/miembros duplicados son rechazados por SQL.
-- [ ] Baseline estático sigue verificándose en su base propia; actividad de aplicación no se interpreta como corrupción.
-- [ ] Cuentas de demostración tienen hash utilizable; cero contraseñas en texto plano.
-- [ ] No hay cambios pendientes de modelo; una necesidad real requiere migración nueva, no edición de las aplicadas.
+- [x] Destino de pruebas confirmado por nombre exacto y separado de Dev.
+- [x] Reconstrucción desde cero crea tablas, FK, índices y restricciones.
+- [x] Repetir database update e inicialización no duplica filas.
+- [x] Relaciones inválidas y pendientes/miembros duplicados son rechazados por SQL.
+- [x] Baseline estático sigue verificándose en su base propia; actividad de aplicación no se interpreta como corrupción.
+- [x] Cuentas de demostración tienen hash utilizable; cero contraseñas en texto plano.
+- [x] No hay cambios pendientes de modelo; una necesidad real requiere migración nueva, no edición de las aplicadas.
 
 README: creación, migraciones, cuentas y separación de bases. La prueba HTTP de ingreso se completa en EF05.
+
+Resultado ejecutado: dos reconstrucciones desde cero de Final_Test, Baseline estático con 107 filas, 15 + 17 rechazos SQL por pasada con rollback y cinco credenciales scrypt comprobadas. Migraciones e inicialización idempotentes; bases históricas conservadas; sin cambios de modelo. Regresión HTTP 39 + 18 aprobada. La dependencia del verificador con la base histórica se corrigió después de aprobación explícita: solo su comparación queda bajo `--verify-legacy`. Se ejecutaron las dos variantes completas; el modo portable usó un catálogo final en memoria y ambas aprobaron todas las pruebas finales obligatorias. Ver [guía SQL](datos-sql-entrega-final.md) y [evidencia EF04](evidencias/entrega-final/ef04-verificacion.md).
 
 ### EF05 — Registro y sesiones
 

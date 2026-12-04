@@ -1,0 +1,40 @@
+PASS health: controller, servicio DI y record sin conexión SQL
+PASS ruta desconocida usa 404 contractual
+PASS verbo sin ruta devuelve 404 como Express
+PASS origen permitido conserva CORS y expone request ID
+PASS preflight permitido: 204 vacío y headers explícitos
+PASS origen ajeno GET: 403 contractual
+PASS origen ajeno OPTIONS: 403 contractual
+PASS JSON mal formado antes del routing: /__verification/probe
+PASS JSON mal formado antes del routing: /api/no-existe
+PASS JSON escalar rechazado antes del binding
+PASS body supera 100kb: error JSON contractual
+PASS campo desconocido no se ignora y no devuelve ProblemDetails
+PASS números como texto rechazados por binding estricto
+PASS body requerido ausente: error contractual
+PASS body JSON vacío: error de validación
+PASS Content-Type incompatible: error de validación
+PASS creación: 201 Location camelCase nulls y fechas UTC fffZ
+PASS borrado: 204 vacío mediante controlador base
+PASS resultado de servicio auth se traduce a 401
+PASS resultado de servicio forbidden se traduce a 403
+PASS resultado de servicio missing se traduce a 404
+PASS resultado de servicio conflict se traduce a 409
+PASS resultado de servicio invalid se traduce a 400
+PASS query inválida ?extra=1
+PASS query inválida ?page=1&page=2
+PASS query inválida ?page=0
+PASS query inválida ?page=01
+PASS query inválida ?size=51
+PASS query inválida ?size=0
+PASS query inválida ?page=9007199254740992
+PASS query inválida ?page=9007199254740991&size=50
+PASS paginación válida y lista vacía 
+PASS paginación válida y lista vacía ?page=2&size=50
+PASS paginación válida y lista vacía ?page=9007199254740991&size=1
+PASS dependencia que lanza excepción produce 500 sin detalles
+PASS configuración de origen inválida *
+PASS configuración de origen inválida https://ejemplo.test/ruta
+PASS configuración de origen inválida https://usuario@ejemplo.test
+PASS configuración de origen inválida file:///tmp
+OK EF03: 39 comprobaciones HTTP/configuración; sin SQL, mocks de persistencia ni rutas de prueba en producción.
