@@ -1,0 +1,280 @@
+[
+  {
+    "path": "/api/initiatives",
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": "10000000-0000-4000-8000-000000000008",
+          "title": "Orientación laboral",
+          "type": "need",
+          "summary": "Crear recursos y prácticas guiadas para entrevistas laborales.",
+          "category": {
+            "id": "education",
+            "name": "Educación"
+          },
+          "skills": [
+            {
+              "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa4",
+              "name": "Comunicación"
+            },
+            {
+              "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa10",
+              "name": "Recursos humanos"
+            }
+          ],
+          "estimatedMembers": 2,
+          "memberCount": 3,
+          "availableSpaces": 0,
+          "visibility": "public",
+          "state": "converted",
+          "access": {
+            "canViewDetails": true,
+            "canEdit": false,
+            "canDelete": false,
+            "canArchive": false,
+            "canRequest": false,
+            "canManageRequests": false,
+            "canViewTeam": true,
+            "canConvert": false
+          },
+          "owner": {
+            "id": "11111111-1111-4111-8111-111111111111",
+            "firstName": "Ana",
+            "lastName": "Rojas"
+          },
+          "tags": [
+            "empleo",
+            "entrevistas"
+          ],
+          "createdAt": "2026-10-23T14:00:00.000Z",
+          "updatedAt": "2026-10-28T14:00:00.000Z"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "title": "Accesibilidad urbana",
+          "type": "need",
+          "summary": "Identificar rutas accesibles para personas con movilidad reducida.",
+          "category": {
+            "id": "social-impact",
+            "name": "Impacto social"
+          },
+          "skills": [
+            {
+              "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+              "name": "Desarrollo web"
+            },
+            {
+              "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3",
+              "name": "Investigación"
+            }
+          ],
+          "estimatedMembers": 4,
+          "memberCount": 2,
+          "availableSpaces": 2,
+          "visibility": "public",
+          "state": "forming_team",
+          "access": {
+            "canViewDetails": true,
+            "canEdit": false,
+            "canDelete": false,
+            "canArchive": false,
+            "canRequest": false,
+            "canManageRequests": false,
+            "canViewTeam": true,
+            "canConvert": false
+          },
+          "owner": {
+            "id": "11111111-1111-4111-8111-111111111111",
+            "firstName": "Ana",
+            "lastName": "Rojas"
+          },
+          "tags": [
+            "accesibilidad",
+            "mapa"
+          ],
+          "createdAt": "2026-10-20T15:00:00.000Z",
+          "updatedAt": "2026-10-23T15:00:00.000Z"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "title": "Huertos escolares",
+          "type": "idea",
+          "summary": "Crear huertos educativos en escuelas públicas.",
+          "category": {
+            "id": "sustainability",
+            "name": "Sostenibilidad"
+          },
+          "skills": [
+            {
+              "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2",
+              "name": "Diseño"
+            },
+            {
+              "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa8",
+              "name": "Sostenibilidad"
+            }
+          ],
+          "estimatedMembers": 5,
+          "memberCount": 1,
+          "availableSpaces": 4,
+          "visibility": "public",
+          "state": "published",
+          "access": {
+            "canViewDetails": true,
+            "canEdit": false,
+            "canDelete": false,
+            "canArchive": false,
+            "canRequest": false,
+            "canManageRequests": false,
+            "canViewTeam": true,
+            "canConvert": false
+          },
+          "owner": {
+            "id": "11111111-1111-4111-8111-111111111111",
+            "firstName": "Ana",
+            "lastName": "Rojas"
+          },
+          "tags": [
+            "sostenibilidad",
+            "escuelas"
+          ],
+          "createdAt": "2026-10-20T14:00:00.000Z",
+          "updatedAt": "2026-10-20T14:00:00.000Z"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "size": 12,
+        "total": 3,
+        "totalPages": 1
+      }
+    }
+  },
+  {
+    "path": "/api/initiatives?q=HUERTOS",
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "title": "Huertos escolares",
+          "type": "idea",
+          "summary": "Crear huertos educativos en escuelas públicas.",
+          "category": {
+            "id": "sustainability",
+            "name": "Sostenibilidad"
+          },
+          "skills": [
+            {
+              "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2",
+              "name": "Diseño"
+            },
+            {
+              "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa8",
+              "name": "Sostenibilidad"
+            }
+          ],
+          "estimatedMembers": 5,
+          "memberCount": 1,
+          "availableSpaces": 4,
+          "visibility": "public",
+          "state": "published",
+          "access": {
+            "canViewDetails": true,
+            "canEdit": false,
+            "canDelete": false,
+            "canArchive": false,
+            "canRequest": false,
+            "canManageRequests": false,
+            "canViewTeam": true,
+            "canConvert": false
+          },
+          "owner": {
+            "id": "11111111-1111-4111-8111-111111111111",
+            "firstName": "Ana",
+            "lastName": "Rojas"
+          },
+          "tags": [
+            "sostenibilidad",
+            "escuelas"
+          ],
+          "createdAt": "2026-10-20T14:00:00.000Z",
+          "updatedAt": "2026-10-20T14:00:00.000Z"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "size": 12,
+        "total": 1,
+        "totalPages": 1
+      }
+    }
+  },
+  {
+    "path": "/api/initiatives/10000000-0000-4000-8000-000000000001",
+    "status": 200,
+    "body": {
+      "data": {
+        "id": "10000000-0000-4000-8000-000000000001",
+        "title": "Huertos escolares",
+        "type": "idea",
+        "summary": "Crear huertos educativos en escuelas públicas.",
+        "category": {
+          "id": "sustainability",
+          "name": "Sostenibilidad"
+        },
+        "skills": [
+          {
+            "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2",
+            "name": "Diseño"
+          },
+          {
+            "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa8",
+            "name": "Sostenibilidad"
+          }
+        ],
+        "estimatedMembers": 5,
+        "memberCount": 1,
+        "availableSpaces": 4,
+        "visibility": "public",
+        "state": "published",
+        "access": {
+          "canViewDetails": true,
+          "canEdit": false,
+          "canDelete": false,
+          "canArchive": false,
+          "canRequest": false,
+          "canManageRequests": false,
+          "canViewTeam": true,
+          "canConvert": false
+        },
+        "owner": {
+          "id": "11111111-1111-4111-8111-111111111111",
+          "firstName": "Ana",
+          "lastName": "Rojas"
+        },
+        "tags": [
+          "sostenibilidad",
+          "escuelas"
+        ],
+        "createdAt": "2026-10-20T14:00:00.000Z",
+        "updatedAt": "2026-10-20T14:00:00.000Z",
+        "description": "Diseñar huertos piloto con docentes y estudiantes para aprender cultivo sostenible.",
+        "problem": "Existen pocos espacios prácticos para educación ambiental.",
+        "beneficiaries": "Estudiantes y docentes"
+      }
+    }
+  },
+  {
+    "path": "/api/initiatives/10000000-0000-4000-8000-000000000003",
+    "status": 401,
+    "body": {
+      "error": {
+        "code": "AUTHENTICATION_REQUIRED",
+        "message": "Se requiere una sesión válida.",
+        "fields": {}
+      }
+    }
+  }
+]

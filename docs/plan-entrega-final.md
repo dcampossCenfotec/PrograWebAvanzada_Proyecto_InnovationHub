@@ -8,7 +8,7 @@ La fuente es [la consigna ajustada conservada en texto](fuentes/consigna-entrega
 
 Los cambios de los commits `3731609` a `49eadaf` se hicieron para una versión anterior de Tarea 3. Nunca fueron evaluados ni necesarios para la consigna verdadera de esa tarea. Se conservaron por utilidad futura. No presentarlos como una Tarea 3 aprobada ni como evidencia ya obtenida de esta entrega.
 
-Base .NET inspeccionada: `49eadaf` en `main`. EF01 quedó registrado en `2793198`; EF02 trasladó Express a `servidor-js/` y quedó verificada después de corregir los dos nombres de índice de una preparación de prueba, con aprobación de Daniel. .NET conserva dos GET de dominio y añade health por controlador/servicio y la infraestructura HTTP verificada en EF03; autenticación y CRUD completos todavía NO están implementados. Las pruebas históricas no constituyen resultados actuales de la entrega final.
+Base inicial .NET inspeccionada: `49eadaf` en main. EF01 quedó en `2793198`; EF02 trasladó Express a servidor-js y corrigió la preparación de dos índices con autorización. Estado actual hasta EF07: infraestructura HTTP, autenticación, perfiles/catálogos y consultas de iniciativas implementados y verificados; escrituras de iniciativas y solicitudes/equipo continúan en las tareas siguientes. Las pruebas históricas no constituyen por sí solas resultados actuales de la entrega final.
 
 Selección aprobada:
 
@@ -29,14 +29,9 @@ Cada incremento define primero sus casos y resultados esperados, implementa el c
 
 Los resultados se identifican como previstos, ejecutados/aprobados, fallidos o no ejecutados. No presentar pruebas automáticas como manuales ni resultados históricos como comprobaciones nuevas. No marcar aceptación por haber escrito una prueba.
 
-Si aparece una discrepancia entre requisito, contrato, código, comportamiento o evidencia:
+Desde la instrucción de Daniel del 4 de diciembre de 2026, las correcciones se realizan sin pedir aprobación por cada fallo. Conservar una reproducción segura, explicar la diferencia y su impacto, corregir la causa y repetir las comprobaciones afectadas. No omitir aserciones, cambiar el contrato ni falsear evidencia para obtener un PASS. Compilar con exit 0 antes de ejecutar `--no-build`; una ejecución de un ensamblado anterior no valida el código actual.
 
-1. Detener la corrección afectada y conservar una reproducción mínima segura.
-2. Informar a Daniel el requisito, resultado esperado, resultado observado, comandos, impacto y propuesta concreta de corrección.
-3. Esperar aprobación para corregir; no modificar silenciosamente código, contrato, pruebas o datos para hacer desaparecer la diferencia.
-4. Tras la aprobación, corregir, volver a ejecutar los casos afectados y registrar el resultado verdadero.
-
-Una funcionalidad que el plan identifica expresamente como pendiente no es un descubrimiento inesperado: se implementa en su tarea autorizada. Una incompatibilidad nueva o un cambio respecto del plan aprobado sí debe escalarse.
+Las funcionalidades pendientes se implementan en su tarea. Conservar los resultados fallidos como antecedentes, diferenciados de los resultados corregidos. La autorización para corregir no autoriza borrar actividad propia, editar migraciones aplicadas ni cambiar el alcance acordado.
 
 No ejecutar commit, push ni etiquetas como efecto de preparar estos documentos. Cada incremento incluye su mensaje propuesto; publicación y etiquetas corresponden a su revisión. No realizar resets de datos propios ni editar migraciones aplicadas.
 
@@ -81,7 +76,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | EF04 Base reproducible y cuentas | Daniel | EF03 | Implementada y verificada; comparación histórica opcional |
 | EF05 Autenticación | Daniel | EF04 | Implementada y verificada: HTTP/SQL, React y capturas reales |
 | EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Implementada y verificada: 87 HTTP/SQL, regresiones y React real; límites heredados registrados |
-| EF07 Consultas de iniciativas | Daniel | EF06 | Pendiente |
+| EF07 Consultas de iniciativas | Daniel | EF06 | Implementada y verificada: 111 HTTP/SQL + 111 paridad, cuatro migraciones/backfill, regresiones y React real |
 | EF08 Crear y editar iniciativas | Daniel | EF07 | Pendiente |
 | EF09 Archivar y eliminar | Daniel | EF08 | Pendiente |
 | EF10 Respuestas y capturas | Daniel | EF09 | Pendiente |
@@ -233,15 +228,17 @@ Cambios: catálogo/mine/detalle; mover consultas útiles de PublicReadEndpoints 
 
 Pruebas y checklist:
 
-- [ ] Visitante: públicas visibles; institucional/restringida requieren sesión; privada ajena devuelve 404.
-- [ ] Autenticado ajeno: institucional completa; restringida resumen seguro y detalle 403; privada 404.
-- [ ] Propietario/miembro acceden según contrato; draft/archived fuera del catálogo y propias disponibles por mine.
-- [ ] Todos los filtros, sort y empate por UUID coinciden con Express; verificar diferencias de orden SQL uniqueidentifier.
-- [ ] Permisos antes de count/paginación; páginas fuera de rango devuelven 200 vacío y totales reales.
-- [ ] Búsqueda y comparación de tildes/mayúsculas conservan el comportamiento existente.
-- [ ] No cargar tablas completas para filtrar ni generar N+1.
+- [x] Visitante: públicas visibles; institucional/restringida requieren sesión; privada ajena devuelve 404.
+- [x] Autenticado ajeno: institucional completa; restringida resumen seguro y detalle 403; privada 404.
+- [x] Propietario/miembro acceden según contrato; draft/archived fuera del catálogo y propias disponibles por mine.
+- [x] Todos los filtros, sort y empate por UUID coinciden con Express; verificar diferencias de orden SQL uniqueidentifier.
+- [x] Permisos antes de count/paginación; páginas fuera de rango devuelven 200 vacío y totales reales.
+- [x] Búsqueda y comparación de tildes/mayúsculas conservan el comportamiento existente.
+- [x] No cargar tablas completas para filtrar ni generar N+1.
 
 README: filtros, visibilidad y resultados de consulta.
+
+Resultado ejecutado el 4–5 de diciembre de 2026: 111 respuestas HTTP/SQL y 111 respuestas comparadas sin normalizar diferencias con Express/Mongo; permisos, resúmenes seguros, Unicode, orden/páginas y tres comandos sin N+1. Dos migraciones nuevas con derivados de búsqueda y clave UTF-8, conservando las anteriores; actualización no destructiva de las 14 tablas, reconstrucción doble e idempotencia. Regresiones 51 + 87 + 39 + 18 aprobadas. React real con nueve capturas, incluidas privada propia/archivada y página 2. La sesión de Carla venció durante la pausa: se comprobó el retorno anónimo, se repitió ingreso y se retiraron exactamente tres sesiones propias de la prueba. Huellas Dev/Baseline/Test comprobadas y React/contrato intactos. Ver [guía](iniciativas-consultas-net.md) y [evidencia](evidencias/entrega-final/ef07-verificacion.md). EF08 debe calcular los cuatro derivados en cada creación/edición; las capacidades no ocultan rutas todavía pendientes.
 
 ### EF08 — Crear y editar iniciativas
 
@@ -386,7 +383,7 @@ Pruebas y checklist:
 - [ ] No igualar ingenuamente UUID/fechas/tokens aleatorios: usar mapeo semántico seguro o reloj/generador controlados solo en host de pruebas.
 - [ ] No normalizar campos hasta ocultar incumplimientos del contrato.
 - [ ] Persistencia y rollback se comprueban en SQL real; pruebas aisladas no tocan Dev.
-- [ ] Si Express y contrato difieren, informar ambos resultados y esperar aprobación antes de cambiar el comportamiento.
+- [ ] Si Express y contrato difieren, informar ambos resultados, corregir dentro del contrato aprobado y repetir la comparación sin ocultar diferencias.
 
 README: comando real del comparador, requisitos, aislamiento y límites.
 
@@ -431,7 +428,7 @@ README: guía definitiva para otra persona, CRUD seleccionados, autorización co
 
 ## 9. Evidencia y aceptación
 
-La matriz detallada está en [matriz-evaluacion-entrega-final.md](matriz-evaluacion-entrega-final.md). Durante implementación se registrarán caso, commit, fecha, ambiente, comando/acción, esperado, observado y evidencia. No hay capturas nuevas ni resultados funcionales finales en este incremento documental.
+La matriz detallada está en [matriz-evaluacion-entrega-final.md](matriz-evaluacion-entrega-final.md). Durante implementación se registrarán caso, commit, fecha, ambiente, comando/acción, esperado, observado y evidencia. Las evidencias ejecutadas EF02–EF07 se enlazan en sus tareas; no equivalen a la aceptación completa de la entrega, todavía pendiente de los demás incrementos.
 
 Directorio previsto: `docs/capturas/entrega-final/`. No crear imágenes falsas, capturas de placeholders ni archivos de respuestas que aparenten explicar código futuro. Las evidencias deben permitir identificar el flujo, archivo o consulta; ocultar secretos desde el encuadre, sin falsear el resultado.
 
@@ -440,6 +437,6 @@ Definición de terminado de cada tarea:
 - [ ] Alcance implementado y revisado.
 - [ ] Pruebas pertinentes ejecutadas por quien realiza el trabajo, con resultados reales.
 - [ ] Evidencia necesaria recolectada y revisada.
-- [ ] Discrepancias explicadas; ninguna corrección no aprobada.
+- [ ] Discrepancias explicadas, corregidas y comprobadas sin omitir casos.
 - [ ] Documentación refleja estado observado.
 - [ ] Mensaje de commit describe el cambio concreto.

@@ -1,0 +1,19 @@
+PASS Sesiones UI exactas: dos revocadas y, solo con opción explícita, una de Carla vencida sin revocar.
+PASS Retiradas solo las sesiones identificadas del recorrido UI.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Todas las 14 tablas originales coinciden con antes del recorrido UI.
+PASS Cero sesiones temporales restantes.
+OK EF07 UI: sesiones comprobadas/limpiadas; datos originales intactos.

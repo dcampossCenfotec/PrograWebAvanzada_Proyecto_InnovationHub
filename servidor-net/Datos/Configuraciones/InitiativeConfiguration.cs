@@ -38,6 +38,10 @@ internal sealed class InitiativeConfiguration : IEntityTypeConfiguration<Initiat
         entity.Property(x => x.CreatedAt).HasPrecision(3);
         entity.Property(x => x.UpdatedAt).HasPrecision(3);
         entity.Property(x => x.Revision).IsConcurrencyToken();
+        entity.Property(x => x.TitleNormalized).HasMaxLength(300).UseCollation(ModelRules.BinaryCollation);
+        entity.Property(x => x.TitleSortKey).HasMaxLength(1200);
+        entity.Property(x => x.PublicSearchText).HasMaxLength(1100).UseCollation(ModelRules.BinaryCollation);
+        entity.Property(x => x.SearchText).HasMaxLength(2400).UseCollation(ModelRules.BinaryCollation);
         entity.HasIndex(x => new { x.OwnerId, x.State, x.UpdatedAt, x.Id });
         entity.HasIndex(x => new { x.State, x.Visibility, x.CreatedAt, x.Id });
         entity.HasIndex(x => new { x.CategoryId, x.State, x.Id });

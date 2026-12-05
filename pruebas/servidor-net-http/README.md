@@ -17,6 +17,6 @@ El ejecutable abre dos hosts locales temporales: uno normal y otro que recibe un
 
 El script Node inicia el host principal con Testing y una conexión SQL ficticia; no se consulta. Compara health, errores y CORS con Express real sin módulos de persistencia, comprueba ausencia de las rutas de prueba y valida casos negativos de las lecturas existentes. Cierra los procesos al terminar.
 
-Esto no verifica todavía el login, CRUD, consultas SQL o migraciones. Esos casos se agregan en sus tareas. Al incorporar comprobaciones pertinentes, actualizar este README y conservar los resultados observados. Ante una discrepancia, informar antes de corregir y esperar aprobación.
+Esto no verifica todavía el login, CRUD, consultas SQL o migraciones. Esos casos se agregan en sus tareas. Al incorporar comprobaciones pertinentes, actualizar este README y conservar los resultados observados. Ante una discrepancia, informar, corregir la causa y repetir las verificaciones sin pedir confirmación por cada corrección.
 
 Resultados y antecedente de la corrección aprobada: [evidencia EF03](../../docs/evidencias/entrega-final/ef03-verificacion.md).

@@ -1,0 +1,10 @@
+PASS Historial Test conocido.
+PASS Test limpio; no borrar actividad ajena.
+PASS Backfill corrige seed editado y fila no seed con sus datos actuales.
+PASS Migración/backfill conservan campos originales, Revision, fechas y relaciones.
+PASS Campos derivados respetan acentos y letras distintas.
+PASS Seed editado no conserva índice de su título antiguo.
+PASS Backfill repetido no cambia filas.
+PASS Migración repetida conserva datos originales.
+OK EF07 MIGRACIÓN: actualización desde dos migraciones, backfill no seed/seed editado e idempotencia.
+PASS Fixture de migración retirada; seed restaurado con cuatro migraciones.

@@ -1,4 +1,3 @@
-using InnovationHub.ServidorNet.Lecturas;
 using InnovationHub.ServidorNet.Infraestructura;
 using Microsoft.Data.SqlClient;
 using InnovationHub.ServidorNet.Datos;
@@ -80,5 +79,4 @@ if (finalOperation is not null || verifyCore || verifyDomain || compareDatabases
 
 app.UseContractApi();
 app.MapControllers();
-app.MapPublicReads();
 await app.RunAsync();

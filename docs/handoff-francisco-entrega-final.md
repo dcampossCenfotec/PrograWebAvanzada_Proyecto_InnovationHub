@@ -18,9 +18,9 @@ Daniel: EF01–EF11. Francisco: EF12–EF17. Dependencias permitidas. Un autor r
 
 - Base de código inspeccionada: `49eadaf`, rama `main`.
 - Commit real de cierre Daniel/EF11: pendiente de producir y comunicar.
-- Pruebas finales Daniel: pendientes; no confundir con pruebas históricas del 13 de noviembre.
-- Autenticación final: EF05 implementada y verificada. Iniciativas finales: pendientes de EF07–EF09.
-- Respuestas/capturas: pendientes de producir con código real.
+- Pruebas Daniel: EF02–EF07 ejecutadas y enlazadas; EF08–EF11 pendientes. No confundir con pruebas históricas del 13 de noviembre.
+- Autenticación final: EF05 implementada y verificada. Consultas de iniciativas: EF07 verificadas; escrituras EF08–EF09 pendientes.
+- Respuestas escritas: EF10 pendiente. Capturas auténticas parciales: auth, perfiles y lecturas EF05–EF07 disponibles; faltan los demás flujos.
 - EF02 trasladó Express a `servidor-js/` y quedó verificada: 91 pruebas generales; después de la corrección autorizada de dos nombres de índice, API07 aislada aprobó 12 resultados y la suite completa 19 contando subpruebas, sin omisiones. Lógica y dependencias intactas; cinco alertas audit pendientes de decisión separada. Ver [evidencia EF02](evidencias/entrega-final/ef02-verificacion.md).
 - EF03 añadió health por controlador/servicio, records y base HTTP compartida; 39 + 18 comprobaciones aprobadas sin SQL. Se conservan los dos GET anteriores, que se refactorizan en EF06/EF07. Auth se completó después en EF05; los CRUD siguen pendientes. Ver [evidencia EF03](evidencias/entrega-final/ef03-verificacion.md).
 
@@ -42,22 +42,26 @@ Leer en este orden:
 
 Documentos históricos: plan-avance2.md, bitacora-avance2.md, handoff-francisco.md, tarea3-parte-b.md y handoff-francisco-tarea3.md. Conservarlos como antecedentes; no usarlos como lista actual de pendientes. La afirmación histórica de un verificador aprobado no implica que una entrega académica fue evaluada.
 
-- EF06 completó catálogos, directorio y perfil propio/público con PUT atómico. 87 HTTP/SQL + regresiones 51/39/18 y React real con seis capturas; datos efímeros limpiados, huellas intactas. Ver [guía](perfiles-catalogos-net.md) y [evidencia](evidencias/entrega-final/ef06-verificacion.md). Perfil/directorio heredados cargan solo 50 skills; el formulario de iniciativas sí carga todas. No confundir selector de propietarios aprobado con listado de iniciativas aún pendiente de EF07.
+- EF06 completó catálogos, directorio y perfil propio/público con PUT atómico. 87 HTTP/SQL + regresiones 51/39/18 y React real con seis capturas; datos efímeros limpiados, huellas intactas. Ver [guía](perfiles-catalogos-net.md) y [evidencia](evidencias/entrega-final/ef06-verificacion.md). Perfil/directorio heredados cargan solo 50 skills; el formulario de iniciativas sí carga todas. No confundir selector de propietarios aprobado con listado de iniciativas, completado posteriormente en EF07.
 
 Documento futuro: `docs/respuestas.md` se desarrolla en EF10. `docs/capturas/entrega-final/` ya contiene capturas genuinas de auth recolectadas en EF05; EF10/16 completan y enlazan las evidencias finales.
+
+EF07 completó catálogo, mine y detalle: 111 HTTP/SQL + 111 paridad Express/Mongo, regresiones, reconstrucción y nueve capturas React; datos temporales retirados y huellas intactas. [Guía de consultas](iniciativas-consultas-net.md) y [evidencia](evidencias/entrega-final/ef07-verificacion.md). Disponibles `IInitiativeQueriesService.ListAsync/GetAsync`, `InitiativeAccess.CanRead/RequireDetails/Capabilities`, `OptionalSessionAttribute` y records `InitiativeDto/InitiativeAccessDto/InitiativeOwnerDto`. Las consultas cuentan activos y calculan espacios max0; resumen restringido omite propietario/tags/fechas. No reutilizar una proyección completa para un resumen.
+
+Los cuatro campos internos se calculan con `InitiativeSearch.Apply(initiative, tagsEnOrden)` en creación/edición (obligación EF08) y nunca se aceptan por body. El backfill es migración explícita, no sustituto del cálculo al guardar. El orden por título usa TitleSortKey UTF-8 en SQL y desempata por UUID textual. Los flags access conservan capacidades reales aunque la ruta correspondiente aún esté pendiente; no equivale a haber migrado equipo/proyectos.
 
 ## 3. Código disponible y responsabilidades
 
 | Ruta actual | Uso |
 | --- | --- |
-| servidor-net/Program.cs | Configuración, DbContext y modos de terminal conservados; EF03 configura el HTTP compartido y mapea controladores de health/auth/catálogos/usuarios y un GET transitorio de iniciativa |
+| servidor-net/Program.cs | Configuración, DbContext y modos de terminal conservados; EF03 configura el HTTP compartido y mapea controladores de health/auth/catálogos/usuarios/iniciativas; sin mapeos transitorios de dominio |
 | servidor-net/Controllers/, Servicios/, Dtos/, Infraestructura/ | Base EF03 y health implementados; reutilizar resultados y errores, no crear formatos paralelos |
 | servidor-net/Modelos/ | 14 clases entidad; no convertirlas a records |
 | servidor-net/Datos/InnovationHubContext.cs | DbSets y configuración del modelo |
 | servidor-net/Datos/Configuraciones/ | FK, CHECK, índices, nulabilidad, revisión |
 | servidor-net/Datos/CoreSeed.cs y DomainSeed.cs | HasData sintético sin credenciales |
-| servidor-net/Migrations/ | Dos migraciones aplicadas; no reescribir |
-| servidor-net/Lecturas/PublicReadEndpoints.cs | Detalle mínimo de iniciativa a sustituir en EF07; categorías ya migradas a controlador |
+| servidor-net/Migrations/ | Cuatro en las bases finales; las dos originales y ambas de EF07 se conservan una vez aplicadas |
+| servidor-net/Controllers/InitiativesController.cs y Servicios/InitiativeQueriesService.cs | Catálogo/mine/detalle SQL con autorización y DTO seguros; PublicReadEndpoints retirado |
 | servidor-net/Verificacion/ | Guardas y pruebas históricas de esquema/seed |
 | servidor-net/scripts/verify-read-contract.mjs | Comparación de lecturas que EF15 amplía |
 | servidor-net/scripts/verify-rebuild.mjs | Reconstrucción histórica; no usar para las bases finales |
@@ -69,7 +73,7 @@ Documento futuro: `docs/respuestas.md` se desarrolla en EF10. `docs/capturas/ent
 | cliente/src/features/ | Pantallas existentes de iniciativas, solicitudes y perfiles; no cambiarlas |
 | docs/api-contract.md | Contrato que no se edita para acomodar .NET |
 
-Interfaces auth ya disponibles: IAuthService y ISessionService en Servicios/AuthService.cs y SessionService.cs; CurrentActor/SessionActor scoped, RequireSessionAttribute/filtro y UserProjection.Own. Ver la guía auth para firmas y uso. ICatalogService/IUsersService, records ProfileDtos, ContractId/ContractQuery y UserProjection.Public/Detail están disponibles desde EF06; ver la guía de perfiles. El resto de interfaces definitivas se completa en EF11. No inventar nombres ni asumir que ya existen. Reutilizar sesión/actor, autorización de iniciativas, DTO públicos, tratamiento de errores y revisión común. Si falta una interfaz necesaria, describir el bloqueo y la propuesta antes de corregirlo.
+Interfaces auth ya disponibles: IAuthService y ISessionService en Servicios/AuthService.cs y SessionService.cs; CurrentActor/SessionActor scoped, RequireSessionAttribute/filtro y UserProjection.Own. Ver la guía auth para firmas y uso. ICatalogService/IUsersService, records ProfileDtos, ContractId/ContractQuery y UserProjection.Public/Detail están disponibles desde EF06; ver la guía de perfiles. El resto de interfaces definitivas se completa en EF11. No inventar nombres ni asumir que ya existen. Reutilizar sesión/actor, autorización de iniciativas, DTO públicos, tratamiento de errores y revisión común. Si falta una interfaz necesaria, describir el bloqueo y resolverlo dentro del contrato aprobado, con sus pruebas.
 
 ## 4. Configuración y recepción reproducible
 
@@ -141,6 +145,10 @@ Migraciones:
 
 - `20261113021734_InicialUsuariosIniciativas`.
 - `20261113035919_AgregarSolicitudesEquiposProyectos`.
+- `20261204233733_InitiativeSearchIndex`.
+- `20261205000907_InitiativeTitleSortKey`.
+
+Solo las bases finales se actualizan a las cuatro; las históricas conservan dos. La operación migrate protegida aplica MigrateAsync y el backfill transaccional de derivados. No basta database update aislado para una base con filas no seed.
 
 Baseline HasData: 107 filas; cinco usuarios sin password, cero sesiones, ocho iniciativas, cinco solicitudes, doce periodos, trece eventos y un proyecto. No confundir con cantidades esperadas después de utilizar la aplicación.
 
@@ -168,7 +176,7 @@ Conservar los fixes de conexión de verificadores. No habilitar Persist Security
 
 ## 7. Tus tareas y prompts
 
-Regla común: ejecutar las pruebas y recolectar evidencia del incremento. Si una comprobación no concuerda, explicar requisito, esperado/observado, reproducción e impacto; esperar aprobación antes de corregir. No cambiar pruebas, contrato, React o seed para hacer desaparecer el fallo. No afirmar PASS de casos no ejecutados.
+Regla común vigente desde el 4 de diciembre de 2026: ejecutar las pruebas y recolectar evidencia del incremento; corregir los fallos sin pedir confirmación por cada corrección. Explicar requisito, esperado/observado, reproducción e impacto y repetir las verificaciones. No debilitar pruebas ni cambiar contrato, React o seed para esconder un fallo. Exigir build con exit 0 antes de --no-build y no afirmar PASS de casos no ejecutados.
 
 ### EF12 — Listados y detalle
 
@@ -180,7 +188,7 @@ Aceptar cuando SO01 y CT02/03/05 pertinentes estén ejecutados: relacionados 200
 
 Prompt:
 
-> Lee el plan, matriz y este handoff. Confirma el commit real de recepción EF11 y revisa las interfaces implementadas. Trabaja solo EF12: consultas de solicitudes con records, servicio DI, autorización antes de total/paginación y consultas SQL asincrónicas. Ejecuta casos de propietario, solicitante, tercero, sin sesión, filtros inválidos y páginas vacías; recolecta evidencia segura. Si algo difiere de lo aprobado, explica la discrepancia y espera aprobación para corregir. No edites React ni contrato. Devuelve resultados reales y el mensaje significativo del commit.
+> Lee el plan, matriz y este handoff. Confirma el commit real de recepción EF11 y revisa las interfaces implementadas. Trabaja solo EF12: consultas de solicitudes con records, servicio DI, autorización antes de total/paginación y consultas SQL asincrónicas. Ejecuta casos de propietario, solicitante, tercero, sin sesión, filtros inválidos y páginas vacías; recolecta evidencia segura. Si algo falla, explica la discrepancia, corrige la causa dentro del contrato aprobado y repite las comprobaciones. No edites React ni contrato. Devuelve resultados reales y el mensaje significativo del commit.
 
 ### EF13 — Envío, edición y cancelación
 
@@ -192,7 +200,7 @@ Aceptar cuando SO02–SO05 y casos terminales/duplicados/carreras pasen realment
 
 Prompt:
 
-> Implementa solo EF13 sobre EF12 verificado. Conserva el contrato de POST/PUT/cancel, valida competencia propia activa y actor/estado. Protege contra pending duplicada, miembro activo y carreras con archivo/eliminación. Ejecuta casos válidos e inválidos en SQL real y comprueba reintentos con nuevo ID e historial intacto. Recolecta resultados; ante una discrepancia explica y espera aprobación antes de corregir. No inventes DELETE ni cambies el cliente.
+> Implementa solo EF13 sobre EF12 verificado. Conserva el contrato de POST/PUT/cancel, valida competencia propia activa y actor/estado. Protege contra pending duplicada, miembro activo y carreras con archivo/eliminación. Ejecuta casos válidos e inválidos en SQL real y comprueba reintentos con nuevo ID e historial intacto. Recolecta resultados; ante una discrepancia explica, corrige y vuelve a comprobar. No inventes DELETE ni cambies el cliente.
 
 ### EF14 — Decisiones y equipo
 
@@ -204,7 +212,7 @@ Aceptar cuando SO06–SO09 demuestren atomicidad, un ganador en carreras, relaci
 
 Prompt:
 
-> Trabaja solo EF14. Implementa decisiones y miembros con servicios, records y transacciones EF sobre el modelo existente. Usa Revision compartida y restricciones SQL. Ejecuta aceptación/rechazo, doble aceptación, aceptar/cancelar, aceptar/archivar, retiro y reincorporación, converted y estimación superada; comprueba request/periodo/evento/estado sin residuos. Captura evidencia auténtica sin secretos. Detén cualquier corrección por discrepancia hasta su aprobación.
+> Trabaja solo EF14. Implementa decisiones y miembros con servicios, records y transacciones EF sobre el modelo existente. Usa Revision compartida y restricciones SQL. Ejecuta aceptación/rechazo, doble aceptación, aceptar/cancelar, aceptar/archivar, retiro y reincorporación, converted y estimación superada; comprueba request/periodo/evento/estado sin residuos. Captura evidencia auténtica sin secretos. Corrige las discrepancias dentro del contrato aprobado y vuelve a ejecutar sus pruebas, sin pedir confirmación por cada corrección.
 
 ### EF15 — Paridad y regresión
 
@@ -216,7 +224,7 @@ Aceptar cuando las 24 operaciones tengan cobertura pertinente y CT01–CT06/DT01
 
 Prompt:
 
-> Implementa EF15 ampliando los verificadores reales del repositorio. Compara Express/Mongo y .NET/SQL en ambientes exclusivos para las 24 operaciones migradas y sus errores. Verifica status, Location, JSON, fechas, permisos y persistencia. Maneja IDs/fechas aleatorias mediante correspondencias controladas; no ocultes diferencias. Si contrato y Express discrepan, reporta ambos resultados y espera aprobación antes de corregir. No uses mocks para afirmar que SQL pasó.
+> Implementa EF15 ampliando los verificadores reales del repositorio. Compara Express/Mongo y .NET/SQL en ambientes exclusivos para las 24 operaciones migradas y sus errores. Verifica status, Location, JSON, fechas, permisos y persistencia. Maneja IDs/fechas aleatorias mediante correspondencias controladas; no ocultes diferencias. Si contrato y Express discrepan, reporta ambos resultados y corrige dentro del contrato aprobado sin ocultar diferencias. No uses mocks para afirmar que SQL pasó.
 
 ### EF16 — Navegador y evidencia final
 
@@ -226,7 +234,7 @@ Ejecutar UI01–UI04 y recorridos del plan con navegador real, API .NET y SQL. R
 
 Prompt:
 
-> Ejecuta EF16: utiliza el React de referencia con ambiente real y URL .NET, sin modificar su fuente. Recorre registro/perfil/iniciativas/solicitudes/equipo/logout y casos de permisos/conflictos. Comprueba Network y SQL para descartar mock o Express accidental. Toma tú las capturas reales, revisa encuadre y secretos, enlázalas con casos y revisa las cinco respuestas frente al código final. Ante un fallo explica la reproducción, esperado/observado y propuesta; espera aprobación para corregir.
+> Ejecuta EF16: utiliza el React de referencia con ambiente real y URL .NET, sin modificar su fuente. Recorre registro/perfil/iniciativas/solicitudes/equipo/logout y casos de permisos/conflictos. Comprueba Network y SQL para descartar mock o Express accidental. Toma tú las capturas reales, revisa encuadre y secretos, enlázalas con casos y revisa las cinco respuestas frente al código final. Ante un fallo explica la reproducción, esperado/observado y propuesta; corrige dentro del contrato aprobado y repite las verificaciones.
 
 ### EF17 — Cierre reproducible
 
@@ -236,7 +244,7 @@ Copia limpia; base nueva exclusiva; restore, build, migraciones, seed privado y 
 
 Prompt:
 
-> Realiza EF17 usando una copia limpia y una base exclusiva confirmada. Ejecuta las instrucciones reales de instalación, configuración privada, migraciones y uso desde React. Verifica README, modelo, respuestas, capturas, ambos servidores, archivos ignorados y autoría genuina. Comprueba la referencia histórica antes de entrega-2 y prepara entrega-3 para el commit revisado, sin publicarla automáticamente. Reporta cualquier incumplimiento con detalle y espera aprobación para corregir.
+> Realiza EF17 usando una copia limpia y una base exclusiva confirmada. Ejecuta las instrucciones reales de instalación, configuración privada, migraciones y uso desde React. Verifica README, modelo, respuestas, capturas, ambos servidores, archivos ignorados y autoría genuina. Comprueba la referencia histórica antes de entrega-2 y prepara entrega-3 para el commit revisado, sin publicarla automáticamente. Reporta cualquier incumplimiento con detalle y corrige dentro del contrato aprobado y repite las verificaciones.
 
 ## 8. Respuestas y capturas que debes preservar/revisar
 

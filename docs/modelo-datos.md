@@ -414,6 +414,10 @@ Unicidad: PK `(UserId, Position)` y `(UserId, NormalizedValue)`. El interés es 
 | OwnerId | uniqueidentifier | N | FK Users.Id. |
 | CategoryId | varchar(80) | N | FK Categories.Id, misma collation binaria y longitud. |
 | Title | nvarchar(100) | N | CHECK longitud 5–100. |
+| TitleNormalized | nvarchar(300), BIN2 | S | Derivado NFD/Diacritic/minúsculas para compatibilidad de búsqueda; EF07. |
+| PublicSearchText | nvarchar(1100), BIN2 | S | Título + resumen; único texto buscable del resumen restringido. |
+| SearchText | nvarchar(2400), BIN2 | S | Título + resumen + tags ordenados; solo para actores con acceso completo. |
+| TitleSortKey | varbinary(1200) | S | Bytes UTF-8 de TitleNormalized, usados por SQL para ordenar como Mongo. |
 | Type | nvarchar(9) | N | CHECK idea/need/challenge. |
 | Summary | nvarchar(240) | N | CHECK longitud 15–240. |
 | Description | nvarchar(2000) | N | CHECK longitud 20–2000. |
@@ -425,7 +429,7 @@ Unicidad: PK `(UserId, Position)` y `(UserId, NormalizedValue)`. El interés es 
 | Revision | int | N | CHECK ≥0; token de concurrencia gestionado por la aplicación, no incremento automático. |
 | CreatedAt, UpdatedAt | datetimeoffset(3), cada una | N | CHECK UTC y UpdatedAt ≥ CreatedAt. |
 
-Unicidad: PK; título no es único. Índices de consulta: `(OwnerId, State, UpdatedAt, Id)`, `(State, Visibility, CreatedAt, Id)`, `(CategoryId, State, Id)`. No se almacenan `memberCount`, `availableSpaces` ni `access`: se calcularán desde el equipo y el actor al implementar GET.
+Unicidad: PK; título no es único. Índices de consulta: `(OwnerId, State, UpdatedAt, Id)`, `(State, Visibility, CreatedAt, Id)`, `(CategoryId, State, Id)`. No se almacenan `memberCount`, `availableSpaces` ni `access`: se calculan desde el equipo y el actor en los GET implementados en EF07.
 
 #### InitiativeSkills
 
@@ -574,7 +578,7 @@ Usuario–iniciativa incluye **propiedad 1:N y participación M:N por periodos**
 | initiatives, escalares y ownerId/categoryId | Initiatives | FK reales; Revision conserva control de concurrencia futuro. Implementado. |
 | initiatives.skillIds[] | InitiativeSkills | M:N real con orden; sin array JSON ni columnas numeradas. Implementado. |
 | initiatives.tags[] | InitiativeTags | Valores propios, unicidad normalizada y orden. Implementado. |
-| initiatives.searchText/publicSearchText/titleNormalized | Sin columnas en esta fase | Índices/derivados de búsqueda Mongo, no datos de dominio. Las dos lecturas elegidas no buscan por texto; estrategia SQL de búsqueda/orden se definirá para la API final sin cambiar DTO. |
+| initiatives.searchText/publicSearchText/titleNormalized | Initiatives.SearchText/PublicSearchText/TitleNormalized + TitleSortKey | EF07 añade derivados internos para mantener búsqueda/orden de Express en SQL; no aparecen en DTO ni aceptan entrada del cliente. |
 | requests | ParticipationRequests | Ciclo propio, historia e índice único filtrado de pendientes. Implementado. |
 | memberships | Memberships | Cada periodo es una fila nueva, unicidad filtrada de activos y origen comprobado con FK compuesta. Implementado. |
 | membershipEvents | MembershipEvents | Historia con actor, periodo y solicitud opcional, referencias protegidas. Implementado. |
@@ -626,3 +630,11 @@ La política de borrado se conserva: eliminar físicamente solo si nunca hubo re
 El modo de comparación no sustituye la reconstrucción destructiva `drop --force` + `update` de T3B-05. No se ha adelantado la entrega SQL ni la investigación de Francisco.
 
 Referencias para esta etapa: [claves principales/alternativas y FK compuestas](https://learn.microsoft.com/ef/core/modeling/relationships/foreign-and-principal-keys), [índices únicos y filtrados](https://learn.microsoft.com/ef/core/modeling/indexes). Los resultados de pruebas ejecutadas y pendientes se registran en el [plan de Tarea 3](tarea3-parte-b.md).
+
+## Actualización final EF07: búsqueda y orden
+
+Las bases finales tienen cuatro migraciones: las dos originales intactas más `20261204233733_InitiativeSearchIndex` y `20261205000907_InitiativeTitleSortKey`. Las columnas nuevas son nullable para permitir la actualización incremental; la operación protegida migrate ejecuta un backfill transaccional explícito con lotes de 100. Las escrituras EF08 deberán calcular los cuatro derivados con InitiativeSearch.Apply en la misma transacción.
+
+La búsqueda usa columnas BIN2 ya normalizadas, porque CI_AI iguala letras que Express distingue. El orden por título usa varbinary UTF-8 y desempate por UUID textual. No se ordena una página en memoria. No se añadió un índice físico a esas cuatro columnas: SearchIndex es el nombre de la migración de datos derivados, no una afirmación de búsqueda indexada eficiente; Contains y los conteos correlacionados pueden requerir recorridos para volúmenes grandes. La prueba acredita filtrado/orden/página SQL y ausencia de N+1, no un benchmark de escalabilidad.
+
+Se verificaron actualización desde dos migraciones, seed editado/fila no seed, idempotencia y huella de todos los campos originales de las 14 tablas en Baseline/Dev. Las históricas continúan con sus dos migraciones. [Guía](iniciativas-consultas-net.md) y [evidencia](evidencias/entrega-final/ef07-verificacion.md).

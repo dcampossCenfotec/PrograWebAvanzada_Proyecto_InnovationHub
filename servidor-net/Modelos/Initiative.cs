@@ -15,6 +15,11 @@ public sealed class Initiative
     public required string Visibility { get; set; }
     public required string State { get; set; }
     public int Revision { get; set; }
+    // Índice derivado interno; null solo durante la actualización previa al backfill.
+    public string? TitleNormalized { get; set; }
+    public byte[]? TitleSortKey { get; set; }
+    public string? PublicSearchText { get; set; }
+    public string? SearchText { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     public User Owner { get; set; } = null!;

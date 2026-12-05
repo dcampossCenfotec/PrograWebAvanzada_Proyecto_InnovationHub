@@ -1,0 +1,20 @@
+PASS paridad HTTP/JSON 200: /api/initiatives?q=Matriz%20EF07 / visitor
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: /api/initiatives?q=Matriz%20EF07 / outsider
+
+401 !== 200
+
+    at file:///Users/danielcampos/Documents/Universidad/Progra%20Web%20Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-net/scripts/verify-initiative-reads.mjs:65:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 401,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0

@@ -81,7 +81,7 @@ internal static class RebuildVerification
     {
         var expected = context.Database.GetMigrations().ToArray();
         var applied = (await context.Database.GetAppliedMigrationsAsync()).ToArray();
-        CoreVerification.Require(expected.Length == 2 && expected.SequenceEqual(applied),
+        CoreVerification.Require(expected.Length >= 2 && applied.Length == 2 && expected.Take(2).SequenceEqual(applied),
             "Las dos migraciones versionadas están aplicadas en orden, sin entradas adicionales.");
     }
 }

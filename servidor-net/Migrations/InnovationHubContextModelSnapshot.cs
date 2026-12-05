@@ -154,9 +154,19 @@ namespace InnovationHub.ServidorNet.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<string>("PublicSearchText")
+                        .HasMaxLength(1100)
+                        .HasColumnType("nvarchar(1100)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
                     b.Property<int>("Revision")
                         .IsConcurrencyToken()
                         .HasColumnType("int");
+
+                    b.Property<string>("SearchText")
+                        .HasMaxLength(2400)
+                        .HasColumnType("nvarchar(2400)")
+                        .UseCollation("Latin1_General_100_BIN2");
 
                     b.Property<string>("State")
                         .IsRequired()
@@ -173,6 +183,15 @@ namespace InnovationHub.ServidorNet.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("TitleNormalized")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<byte[]>("TitleSortKey")
+                        .HasMaxLength(1200)
+                        .HasColumnType("varbinary(1200)");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -234,10 +253,14 @@ namespace InnovationHub.ServidorNet.Migrations
                             EstimatedMembers = 5,
                             OwnerId = new Guid("11111111-1111-4111-8111-111111111111"),
                             Problem = "Existen pocos espacios prácticos para educación ambiental.",
+                            PublicSearchText = "huertos escolares crear huertos educativos en escuelas publicas.",
                             Revision = 0,
+                            SearchText = "huertos escolares crear huertos educativos en escuelas publicas. sostenibilidad escuelas",
                             State = "published",
                             Summary = "Crear huertos educativos en escuelas públicas.",
                             Title = "Huertos escolares",
+                            TitleNormalized = "huertos escolares",
+                            TitleSortKey = new byte[] { 104, 117, 101, 114, 116, 111, 115, 32, 101, 115, 99, 111, 108, 97, 114, 101, 115 },
                             Type = "idea",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 10, 20, 14, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Visibility = "public"
@@ -252,10 +275,14 @@ namespace InnovationHub.ServidorNet.Migrations
                             EstimatedMembers = 4,
                             OwnerId = new Guid("11111111-1111-4111-8111-111111111111"),
                             Problem = "Falta información clara y verificable sobre rutas accesibles.",
+                            PublicSearchText = "accesibilidad urbana identificar rutas accesibles para personas con movilidad reducida.",
                             Revision = 0,
+                            SearchText = "accesibilidad urbana identificar rutas accesibles para personas con movilidad reducida. accesibilidad mapa",
                             State = "forming_team",
                             Summary = "Identificar rutas accesibles para personas con movilidad reducida.",
                             Title = "Accesibilidad urbana",
+                            TitleNormalized = "accesibilidad urbana",
+                            TitleSortKey = new byte[] { 97, 99, 99, 101, 115, 105, 98, 105, 108, 105, 100, 97, 100, 32, 117, 114, 98, 97, 110, 97 },
                             Type = "need",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 10, 23, 15, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Visibility = "public"
@@ -270,10 +297,14 @@ namespace InnovationHub.ServidorNet.Migrations
                             EstimatedMembers = 6,
                             OwnerId = new Guid("11111111-1111-4111-8111-111111111111"),
                             Problem = "La clasificación doméstica de residuos genera dudas frecuentes.",
+                            PublicSearchText = "reto de reciclaje inteligente proponer un sistema para facilitar la separacion de residuos.",
                             Revision = 0,
+                            SearchText = "reto de reciclaje inteligente proponer un sistema para facilitar la separacion de residuos. reciclaje",
                             State = "published",
                             Summary = "Proponer un sistema para facilitar la separación de residuos.",
                             Title = "Reto de reciclaje inteligente",
+                            TitleNormalized = "reto de reciclaje inteligente",
+                            TitleSortKey = new byte[] { 114, 101, 116, 111, 32, 100, 101, 32, 114, 101, 99, 105, 99, 108, 97, 106, 101, 32, 105, 110, 116, 101, 108, 105, 103, 101, 110, 116, 101 },
                             Type = "challenge",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 10, 20, 16, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Visibility = "restricted"
@@ -288,10 +319,14 @@ namespace InnovationHub.ServidorNet.Migrations
                             EstimatedMembers = 3,
                             OwnerId = new Guid("11111111-1111-4111-8111-111111111111"),
                             Problem = "Faltan espacios de asesoría práctica para proyectos estudiantiles.",
+                            PublicSearchText = "mentorias tecnologicas vincular estudiantes con mentores voluntarios de la institucion.",
                             Revision = 0,
+                            SearchText = "mentorias tecnologicas vincular estudiantes con mentores voluntarios de la institucion. mentoria",
                             State = "published",
                             Summary = "Vincular estudiantes con mentores voluntarios de la institución.",
                             Title = "Mentorías tecnológicas",
+                            TitleNormalized = "mentorias tecnologicas",
+                            TitleSortKey = new byte[] { 109, 101, 110, 116, 111, 114, 105, 97, 115, 32, 116, 101, 99, 110, 111, 108, 111, 103, 105, 99, 97, 115 },
                             Type = "idea",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 10, 25, 14, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Visibility = "institutional"
@@ -306,10 +341,14 @@ namespace InnovationHub.ServidorNet.Migrations
                             EstimatedMembers = 8,
                             OwnerId = new Guid("11111111-1111-4111-8111-111111111111"),
                             Problem = "Las donaciones disponibles no siempre llegan a tiempo a quienes las necesitan.",
+                            PublicSearchText = "banco de alimentos coordinar donaciones con organizaciones locales y familias.",
                             Revision = 0,
+                            SearchText = "banco de alimentos coordinar donaciones con organizaciones locales y familias. alimentos donaciones",
                             State = "archived",
                             Summary = "Coordinar donaciones con organizaciones locales y familias.",
                             Title = "Banco de alimentos",
+                            TitleNormalized = "banco de alimentos",
+                            TitleSortKey = new byte[] { 98, 97, 110, 99, 111, 32, 100, 101, 32, 97, 108, 105, 109, 101, 110, 116, 111, 115 },
                             Type = "need",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 10, 27, 15, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Visibility = "public"
@@ -324,10 +363,14 @@ namespace InnovationHub.ServidorNet.Migrations
                             EstimatedMembers = 4,
                             OwnerId = new Guid("11111111-1111-4111-8111-111111111111"),
                             Problem = "Los datos ambientales disponibles son difíciles de interpretar.",
+                            PublicSearchText = "datos de calidad del aire visualizar lecturas ambientales en un tablero comprensible.",
                             Revision = 0,
+                            SearchText = "datos de calidad del aire visualizar lecturas ambientales en un tablero comprensible. datos ambiente",
                             State = "published",
                             Summary = "Visualizar lecturas ambientales en un tablero comprensible.",
                             Title = "Datos de calidad del aire",
+                            TitleNormalized = "datos de calidad del aire",
+                            TitleSortKey = new byte[] { 100, 97, 116, 111, 115, 32, 100, 101, 32, 99, 97, 108, 105, 100, 97, 100, 32, 100, 101, 108, 32, 97, 105, 114, 101 },
                             Type = "challenge",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 10, 22, 14, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Visibility = "private"
@@ -342,10 +385,14 @@ namespace InnovationHub.ServidorNet.Migrations
                             EstimatedMembers = 5,
                             OwnerId = new Guid("11111111-1111-4111-8111-111111111111"),
                             Problem = "Existen libros sin uso y poca oferta de intercambio comunitario.",
+                            PublicSearchText = "lectura compartida organizar intercambio de libros entre vecinos y estudiantes.",
                             Revision = 0,
+                            SearchText = "lectura compartida organizar intercambio de libros entre vecinos y estudiantes. lectura",
                             State = "draft",
                             Summary = "Organizar intercambio de libros entre vecinos y estudiantes.",
                             Title = "Lectura compartida",
+                            TitleNormalized = "lectura compartida",
+                            TitleSortKey = new byte[] { 108, 101, 99, 116, 117, 114, 97, 32, 99, 111, 109, 112, 97, 114, 116, 105, 100, 97 },
                             Type = "idea",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 10, 22, 15, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Visibility = "public"
@@ -360,10 +407,14 @@ namespace InnovationHub.ServidorNet.Migrations
                             EstimatedMembers = 2,
                             OwnerId = new Guid("11111111-1111-4111-8111-111111111111"),
                             Problem = "Las personas sin experiencia requieren apoyo para preparar sus postulaciones.",
+                            PublicSearchText = "orientacion laboral crear recursos y practicas guiadas para entrevistas laborales.",
                             Revision = 0,
+                            SearchText = "orientacion laboral crear recursos y practicas guiadas para entrevistas laborales. empleo entrevistas",
                             State = "converted",
                             Summary = "Crear recursos y prácticas guiadas para entrevistas laborales.",
                             Title = "Orientación laboral",
+                            TitleNormalized = "orientacion laboral",
+                            TitleSortKey = new byte[] { 111, 114, 105, 101, 110, 116, 97, 99, 105, 111, 110, 32, 108, 97, 98, 111, 114, 97, 108 },
                             Type = "need",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 10, 28, 14, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Visibility = "public"

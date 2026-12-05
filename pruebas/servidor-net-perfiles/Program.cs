@@ -30,7 +30,7 @@ connection.InitialCatalog=testName;
 var options=new DbContextOptionsBuilder<InnovationHubContext>().UseSqlServer(connection.ConnectionString).Options;
 await using var db=new InnovationHubContext(options);
 Require(db.Database.GetDbConnection().Database==testName,"Destino exclusivo Test.");
-Require((await db.Database.GetAppliedMigrationsAsync()).SequenceEqual(db.Database.GetMigrations()),"Dos migraciones aplicadas.");
+Require((await db.Database.GetAppliedMigrationsAsync()).SequenceEqual(db.Database.GetMigrations()),"Migraciones finales completas.");
 Require(await db.Users.CountAsync()==5&&await db.Skills.CountAsync()==10&&await db.Sessions.CountAsync()==0
     &&!await db.Users.AnyAsync(u=>u.PasswordHash!=null),"Test limpio; no se borra actividad ajena.");
 var prefix="ef06."+Guid.NewGuid().ToString("N");

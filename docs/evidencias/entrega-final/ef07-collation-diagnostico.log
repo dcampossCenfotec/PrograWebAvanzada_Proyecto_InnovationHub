@@ -1,0 +1,6 @@
+SQL CI_AI: Æ = AE: 1
+SQL CI_AI: ø = o: 1
+SQL CI_AI: ß = ss: 1
+SQL CI_AI: a-b = ab: 0
+SQL CI_AI: á = a: 1
+SQL CI_AI: ñ = n: 1

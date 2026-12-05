@@ -1,0 +1,1 @@
+PASS normalización: 3983 cadenas comparadas con la función real de Express; Latin/Greek, Final_Sigma, NFD, signos, emoji y Hangul.

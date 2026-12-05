@@ -37,7 +37,7 @@ Cada criterio vale hasta 4 puntos. Producto: criterios 1–8, máximo 32 puntos 
 | Filtrar/paginar en base | Autorización antes de total; Skip/Take antes de ToListAsync | EF06/07/12/14/15 |
 | Catálogo competencias sembrado | Conservar seed; no CRUD administrativo | EF04/06 |
 | Secretos de conexión y token | User Secrets, clave realmente utilizada | EF05/17 |
-| Migrations o sql | Dos migraciones existentes; nuevas solo por cambios reales | EF04/17 |
+| Migrations o sql | Dos originales intactas y dos nuevas de derivados internos EF07; cuatro vigentes | EF04/17 |
 | Datos de uso inmediato | Cuentas con hash y escenarios utilizables | EF04/05 |
 | Ambas implementaciones | Preservar Express; renombrar servidor-js sin cambiar lógica | EF02 |
 | GitHub permanece en cliente | Sin integración nueva en servidor | EF01/16 |
@@ -103,6 +103,8 @@ Estado EF04: DB01/DB03/DB04 y la idempotencia/verificación de hashes de DB02 se
 
 Estado EF06: DB05 (SELECT SQL paginado y actualización/rollback) y DT02 (privacidad propia/tercero) verificados con [87 HTTP/SQL y React real](evidencias/entrega-final/ef06-verificacion.md). AU06 parcial hasta formulario/envío de solicitud; UI04 parcial hasta completar iniciativas/reinicio final. Catálogo de 65 comprobado en formulario de iniciativas y selector de propietario verificado por separado. Perfil/directorio conservan el límite heredado de 50; no se alteró React. Los demás criterios siguen su estado anterior.
 
+Estado EF07: IN03/IN04 y CT02/03/05/06 pertinentes a lecturas ejecutados con 111 HTTP/SQL + 111 comparaciones Express/Mongo. DB05 amplía la evidencia de SELECT paginado/orden SQL sin N+1; DTO de iniciativas sin campos internos. Actualización/backfill preserva campos originales de las 14 tablas; reconstrucción final repetida e idempotente. UI02 parcial: catálogo, detalle, mine, filtros y páginas desde React, con nueve capturas. Crear/editar/archivar/eliminar y el flujo B siguen pendientes. [Evidencia EF07](evidencias/entrega-final/ef07-verificacion.md).
+
 ## 4. Cinco respuestas y capturas
 
 | Evidencia | Qué incluir | Validación |
@@ -119,6 +121,6 @@ Capturas auténticas previstas en `docs/capturas/entrega-final/`; nombres descri
 
 Por cada caso ejecutado, registrar: ID, tarea/commit, fecha, versiones/ambiente, comando o acciones, esperado, observado, estado y ruta de evidencia. Para capturas incluir contexto y resultado; no añadir credenciales al registro.
 
-Si algo no concuerda, informar el caso, requisito y archivo, reproducción, esperado/observado, alcance e hipótesis/propuesta. Esperar aprobación antes de corregir. Un fallo no se convierte en PASS ajustando la prueba o cambiando los datos sin decisión aprobada.
+Si algo no concuerda, informar el caso, requisito y archivo, reproducción, esperado/observado, alcance e hipótesis/propuesta. Por indicación de Daniel del 4 de diciembre de 2026, corregir sin pedir confirmación y repetir las comprobaciones afectadas. Un fallo no se convierte en PASS debilitando una aserción, ocultando diferencias o cambiando datos para evitar el caso. Compilar con exit 0 antes de ejecutar --no-build.
 
 Comprobaciones documentales del incremento EF01 se reportan en la conversación; no implican haber ejecutado los casos funcionales de este catálogo.

@@ -20,7 +20,7 @@
 
 El 4 de diciembre de 2026 se aprobó migrar **registro/login, iniciativas (A) y solicitudes de participación (B)** a ASP.NET Core, EF Core y SQL Server, con autorización completa y el React del Avance 2 sin cambios de código. Se incluyen las rutas auxiliares que necesitan sus pantallas. La entrega es el **9 de diciembre de 2026, 23:55, Costa Rica**.
 
-**Estado actual:** .NET conserva el modelo relacional y dos migraciones. EF03 añadió health por controlador/servicio, records y compatibilidad HTTP compartida, con 39 + 18 comprobaciones aprobadas sin SQL. EF04 comprobó reconstrucción SQL, aislamiento de Baseline/Dev/Test y credenciales demo scrypt idempotentes; el verificador es portable y permite añadir la comparación histórica mediante `--verify-legacy`. EF05 añadió las cuatro rutas auth, tokens opacos con HMAC y comprobaciones reales de HTTP/SQL/React; EF06 añadió catálogos, directorio y perfiles con actualización transaccional, 87 HTTP/SQL y React real; CRUD de iniciativas/solicitudes siguen pendientes. El trabajo conservado se hizo para una consigna anterior de Tarea 3 que no fue evaluada ni necesaria para la verdadera Tarea 3; se reutiliza por utilidad técnica.
+**Estado actual:** .NET tiene cuatro migraciones y conserva el modelo relacional original. EF03–06 completaron infraestructura HTTP, reconstrucción/cuentas SQL, autenticación y perfiles/catálogos. EF07 añade catálogo, iniciativas propias y detalle con visibilidad, proyección segura, filtros/paginación SQL y orden compatible con Express; se verificaron 111 HTTP/SQL + 111 comparaciones con Express/Mongo, regresiones y React real con capturas. Creación/edición son EF08; archivo/borrado EF09; solicitudes/equipo EF12–14. El trabajo conservado de una versión anterior de Tarea 3 nunca fue evaluado ni necesario para su consigna verdadera; se reutiliza por utilidad técnica.
 
 Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la aclaración comunicada por Daniel, las respuestas y screenshots sustituyen presentación/defensa. El código debe comprobarse y la evidencia debe obtenerse realmente; no se consideran aprobadas las funciones por estar planificadas.
 
@@ -37,6 +37,8 @@ Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la ac
 | [Verificación EF05](docs/evidencias/entrega-final/ef05-verificacion.md) | HTTP/SQL, React real, capturas y limpieza verificadas |
 | [Catálogos y perfiles .NET](docs/perfiles-catalogos-net.md) | Rutas auxiliares, privacidad, PUT y pruebas reproducibles |
 | [Verificación EF06](docs/evidencias/entrega-final/ef06-verificacion.md) | 87 HTTP/SQL, regresiones, seis capturas reales y límites heredados |
+| [Consultas de iniciativas .NET](docs/iniciativas-consultas-net.md) | Rutas, filtros, visibilidad, cuatro migraciones y backfill |
+| [Verificación EF07](docs/evidencias/entrega-final/ef07-verificacion.md) | 111 HTTP/SQL, 111 comparaciones, reconstrucción y nueve capturas genuinas |
 | [Contrato HTTP](docs/api-contract.md) | Referencia que permanece sin cambios |
 | [Modelo de datos](docs/modelo-datos.md) | Persistencia existente y sección relacional |
 

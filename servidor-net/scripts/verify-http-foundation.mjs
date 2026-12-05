@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { randomBytes } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { fileURLToPath } from 'node:url'
@@ -37,6 +38,7 @@ try {
     '--environment=Testing', '--urls=http://127.0.0.1:0', '--Client:Origin=' + origin,
   ], { cwd, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env,
     ASPNETCORE_ENVIRONMENT: 'Testing', DOTNET_ENVIRONMENT: 'Testing',
+    Token__Key: randomBytes(48).toString('base64'), // Clave efímera del host aislado; no usa secretos reales.
     ConnectionStrings__InnovationHub: 'Server=127.0.0.1,1;Database=InnovationHub_EF03_Unused;Integrated Security=true;Connect Timeout=1;Encrypt=false',
   } })
   host.stdout.on('data', data => { output += data.toString() })
@@ -84,7 +86,7 @@ try {
     ['/api/categories?extra=1&extra=2', 400],
     ['/api/initiatives/invalido', 400],
     ['/api/initiatives/invalido?extra=1', 400],
-    ['/api/initiatives/invalido', 401, { headers: { Authorization: 'Bearer token-invalido-de-prueba' } }],
+    ['/api/initiatives/invalido', 401, { headers: { Authorization: 'Bearer roto' } }],
   ]) {
     const actual = await response(base, path, options)
     assert.equal(actual.status, status)

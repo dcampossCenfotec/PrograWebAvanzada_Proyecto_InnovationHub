@@ -1,0 +1,61 @@
+{
+  "passed": 106,
+  "issues": [
+    {
+      "path": "/api/initiatives?sort=title&order=asc&size=50",
+      "actor": "owner",
+      "expressStatus": 200,
+      "netStatus": 200,
+      "difference": {
+        "path": "body.data.47.id",
+        "express": "137f5fdc-4aa4-4adb-8014-05a03cd79750",
+        "net": "da7703c7-9d09-4463-b1dd-8823064c7343"
+      }
+    },
+    {
+      "path": "/api/initiatives?sort=title&order=desc&size=50",
+      "actor": "owner",
+      "expressStatus": 200,
+      "netStatus": 200,
+      "difference": {
+        "path": "body.data.0.id",
+        "express": "da7703c7-9d09-4463-b1dd-8823064c7343",
+        "net": "137f5fdc-4aa4-4adb-8014-05a03cd79750"
+      }
+    },
+    {
+      "path": "/api/initiatives/mine?sort=title&order=desc&size=50",
+      "actor": "owner",
+      "expressStatus": 200,
+      "netStatus": 200,
+      "difference": {
+        "path": "body.data.0.id",
+        "express": "da7703c7-9d09-4463-b1dd-8823064c7343",
+        "net": "137f5fdc-4aa4-4adb-8014-05a03cd79750"
+      }
+    },
+    {
+      "path": "/api/initiatives?page=9007199254740991&size=50",
+      "actor": "owner",
+      "expressStatus": 400,
+      "netStatus": 400,
+      "difference": {
+        "path": "body.error.fields.page",
+        "express": "La página excede el rango de desplazamiento seguro.",
+        "net": "La página solicitada excede el rango permitido."
+      }
+    },
+    {
+      "path": "/api/initiatives/b21665f0-d59f-40ab-96e1-477d5b1fdb84?extra=1",
+      "actor": "owner",
+      "expressStatus": 400,
+      "netStatus": 400,
+      "difference": {
+        "path": "body.error.fields.extra",
+        "express": "Este campo no está permitido.",
+        "net": "Este parámetro no está permitido."
+      }
+    }
+  ]
+}
+DIAGNOSTIC EF07: 106 respuestas reales de Express/Mongo equivalentes a los casos .NET/SQL, sin normalizar diferencias.

@@ -1,0 +1,3 @@
+PASS auditoría final: 78 archivos de texto nuevos/modificados sin valores privados locales; enlaces locales existentes; fuente/documentación sin espacios finales.
+PASS nueve capturas JPEG con SHA-256 idéntico al original.
+PASS primeras tres migraciones aplicadas intactas; React y contrato sin cambios; diff --check correcto.

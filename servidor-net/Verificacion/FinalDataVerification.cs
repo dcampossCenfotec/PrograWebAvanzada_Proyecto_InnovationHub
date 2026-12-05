@@ -25,10 +25,11 @@ internal static class FinalDataVerification
         if (operation == "migrate")
         {
             // Una base preexistente debe pertenecer al modelo conocido antes de modificarla.
-            if (await ExistsAsync(context)) await RequireKnownDatabaseAsync(context);
+            if (await ExistsAsync(context)) await RequireKnownDatabaseAsync(context, allowPending: true);
             await context.Database.MigrateAsync();
             await RequireKnownDatabaseAsync(context);
-            Console.WriteLine($"MIGRATED {name}; dos migraciones aplicadas.");
+            var indexed=await InitiativeSearchBackfill.RunAsync(context);
+            Console.WriteLine($"MIGRATED {name}; cuatro migraciones aplicadas; índices normalizados rellenados: {indexed}.");
             return;
         }
         if (operation == "reset-test")
@@ -37,7 +38,7 @@ internal static class FinalDataVerification
                 throw new InvalidOperationException("El borrado exige Final_Test y --confirm=InnovationHub_Final_Test.");
             if (await ExistsAsync(context))
             {
-                await RequireKnownDatabaseAsync(context);
+                await RequireKnownDatabaseAsync(context, allowPending: true);
                 await context.Database.EnsureDeletedAsync();
             }
             Console.WriteLine($"RESET {name}; solo base desechable.");
@@ -45,7 +46,7 @@ internal static class FinalDataVerification
         }
         if (operation is not ("baseline" or "fingerprint" or "demo" or "verify-demo"))
             throw new InvalidOperationException("Operación final desconocida; no se ejecutó ninguna escritura.");
-        await RequireKnownDatabaseAsync(context);
+        await RequireKnownDatabaseAsync(context, allowPending: operation == "fingerprint");
         if (operation == "baseline")
         {
             if (name is not (FinalDatabaseTarget.Baseline or FinalDatabaseTarget.Test))
@@ -99,12 +100,14 @@ internal static class FinalDataVerification
         return await command.ExecuteScalarAsync() is not DBNull;
     }
 
-    private static async Task RequireKnownDatabaseAsync(InnovationHubContext context)
+    private static async Task RequireKnownDatabaseAsync(InnovationHubContext context, bool allowPending=false)
     {
         var expected = context.Database.GetMigrations().ToArray();
         var applied = (await context.Database.GetAppliedMigrationsAsync()).ToArray();
-        CoreVerification.Require(expected.Length == 2 && expected.SequenceEqual(applied),
-            "Historial final: exactamente las dos migraciones conocidas, en orden.");
+        CoreVerification.Require(expected.Length == 4
+            && (applied.Length == 4 || (allowPending && applied.Length is 2 or 3))
+            && expected.Take(applied.Length).SequenceEqual(applied),
+            "Historial final conocido: cuatro migraciones, o un prefijo de dos/tres antes de migrar.");
         await context.Database.OpenConnectionAsync();
         try
         {

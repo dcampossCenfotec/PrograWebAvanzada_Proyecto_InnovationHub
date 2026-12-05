@@ -1,0 +1,4 @@
+Unhandled exception. System.InvalidOperationException: Verificador HTTP en preparación; usar --verify-migration.
+   at ReadChecks.RunAsync(String connection, IConfiguration config, String[] args) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/pruebas/servidor-net-iniciativas/ReadChecks.cs:line 5
+   at Program.<Main>$(String[] args) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/pruebas/servidor-net-iniciativas/Program.cs:line 20
+   at Program.<Main>(String[] args)
