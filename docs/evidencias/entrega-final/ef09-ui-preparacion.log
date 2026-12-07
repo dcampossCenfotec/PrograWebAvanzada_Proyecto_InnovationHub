@@ -1,0 +1,18 @@
+PASS Cinco migraciones completas.
+PASS Sin preparación previa ni sesiones ajenas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+ELIGIBLE c24c3015-d66c-4ff1-aa63-16df87a21cf3 EF09 UI f00bb780d6 eliminable
+HISTORY 963a3377-dc2a-4899-bfbf-7a5ea38faa0b EF09 UI f00bb780d6 con historial

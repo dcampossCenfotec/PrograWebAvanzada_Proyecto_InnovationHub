@@ -11,3 +11,8 @@ Exigir build correcto antes de --no-build. La paridad de lecturas no implica CRU
 EF08: `--verify-writes --confirm=InnovationHub_Final_Test` ejecuta creación/edición con límites, permisos, estados, rollback SQL y dos PUT concurrentes. `--write-export=<archivo>` y `--write-sql=<archivo>` guardan datos sintéticos de paridad y comandos sin parámetros secretos. El script `verify-initiative-writes.mjs` compara 94 casos secuenciales en Mongo replica set efímero; no presenta rollback/carreras SQL como paridad de concurrencia Mongo. [Guía](../../docs/iniciativas-escrituras-net.md).
 
 `--write-ui=prepare|verify|cleanup --confirm=InnovationHub_Final_Dev` audita exclusivamente una iniciativa sintética creada/editada desde React y su sesión Ana. Su estado privado está en el directorio temporal del sistema; no usar cleanup para cuentas o iniciativas propias.
+
+
+EF09: --verify-removal --confirm=InnovationHub_Final_Test ejecuta 79 respuestas y SQL con archivo/DELETE independientes, historia, rollback y carreras forzadas. --removal-export=<ruta> genera los fixtures/casos sintéticos para scripts/verify-initiative-removal.mjs: 73 comparaciones secuenciales exactas. [Guía y límites](../../docs/iniciativas-archivo-net.md).
+
+--removal-ui=prepare|verify|cleanup --confirm=InnovationHub_Final_Dev prepara/audita dos fixtures propios para el recorrido React. --removal-ui=cancel solo retira una preparación nunca utilizada, con cero sesiones y estado inicial exacto. Prepare/cancel fueron ejecutados tras fallar el host del navegador; verify/cleanup están compilados y siguen pendientes del recorrido auténtico. No usar estos modos como limpiadores generales.

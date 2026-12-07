@@ -18,3 +18,6 @@ coverage/
 # Caché del asistente local de configuración (Python)
 __pycache__/
 *.pyc
+
+# Handoff final: distribución personal fuera de Git (decisión de Daniel).
+/docs/handoff-francisco-entrega-final.md

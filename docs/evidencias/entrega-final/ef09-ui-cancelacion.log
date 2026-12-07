@@ -1,0 +1,21 @@
+PASS Cinco migraciones completas.
+PASS Preparación nunca utilizada: cero sesiones.
+PASS Dos fixtures sin acciones posteriores a la preparación.
+PASS Sin relaciones adicionales en fixtures no usados.
+PASS IDs y relaciones iniciales conocidos.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS 14 tablas originales idénticas tras cancelar preparación no usada.
+OK EF09 UI CANCEL: fixtures retirados; recorrido React no ejecutado.

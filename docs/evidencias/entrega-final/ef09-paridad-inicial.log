@@ -1,0 +1,45 @@
+PASS paridad 401: DELETE /api/initiatives/074c05e0-494a-44ed-9955-26f0ba45d926
+PASS paridad 403: DELETE /api/initiatives/074c05e0-494a-44ed-9955-26f0ba45d926
+PASS paridad 400: DELETE /api/initiatives/invalido
+PASS paridad 404: DELETE /api/initiatives/6d679cc0-10ff-4e2e-ba71-f44f6898f5c9
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: JSON distinto: DELETE /api/initiatives/074c05e0-494a-44ed-9955-26f0ba45d926?force=true
++ actual - expected
+
+  {
+    error: {
+      code: 'INVALID_QUERY',
+      fields: {
++       force: 'Este campo no está permitido.'
+-       force: 'Este parámetro no está permitido.'
+      },
+      message: 'Revisa los parámetros de consulta.'
+    }
+  }
+
+    at file:///Users/danielcampos/Documents/Universidad/Progra%20Web%20Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-net/scripts/verify-initiative-removal.mjs:77:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    error: {
+      code: 'INVALID_QUERY',
+      message: 'Revisa los parámetros de consulta.',
+      fields: { force: 'Este campo no está permitido.' }
+    }
+  },
+  expected: {
+    error: {
+      code: 'INVALID_QUERY',
+      message: 'Revisa los parámetros de consulta.',
+      fields: { force: 'Este parámetro no está permitido.' }
+    }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0

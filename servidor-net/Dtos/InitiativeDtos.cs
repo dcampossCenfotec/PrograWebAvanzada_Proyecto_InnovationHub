@@ -17,3 +17,5 @@ public sealed record InitiativeDto(Guid Id,string Title,string Type,string Summa
     [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? Description,
     [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? Problem,
     [property:JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] string? Beneficiaries);
+
+public sealed record InitiativeArchiveDto(Guid Id,string State,string Operation);

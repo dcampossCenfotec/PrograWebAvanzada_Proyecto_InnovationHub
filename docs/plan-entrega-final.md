@@ -8,7 +8,7 @@ La fuente es [la consigna ajustada conservada en texto](fuentes/consigna-entrega
 
 Los cambios de los commits `3731609` a `49eadaf` se hicieron para una versión anterior de Tarea 3. Nunca fueron evaluados ni necesarios para la consigna verdadera de esa tarea. Se conservaron por utilidad futura. No presentarlos como una Tarea 3 aprobada ni como evidencia ya obtenida de esta entrega.
 
-Base inicial .NET inspeccionada: `49eadaf` en main. EF01 quedó en `2793198`; EF02 trasladó Express a servidor-js y corrigió la preparación de dos índices con autorización. Estado actual hasta EF08: infraestructura HTTP, autenticación, perfiles/catálogos, consultas y creación/edición de iniciativas implementados y verificados; archivo/eliminación y solicitudes/equipo continúan en las tareas siguientes. Las pruebas históricas no constituyen por sí solas resultados actuales de la entrega final.
+Base inicial .NET inspeccionada: `49eadaf` en main. EF01 quedó en `2793198`; EF02 trasladó Express a servidor-js y corrigió la preparación de dos índices con autorización. Estado actual hasta EF08: infraestructura HTTP, autenticación, perfiles/catálogos, consultas y creación/edición de iniciativas implementados y verificados; archivo/eliminación EF09 tienen backend verificado y recorrido visual pendiente por host no disponible; solicitudes/equipo continúan en las tareas siguientes. Las pruebas históricas no constituyen por sí solas resultados actuales de la entrega final.
 
 Selección aprobada:
 
@@ -78,7 +78,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Implementada y verificada: 87 HTTP/SQL, regresiones y React real; límites heredados registrados |
 | EF07 Consultas de iniciativas | Daniel | EF06 | Implementada y verificada: 111 HTTP/SQL + 111 paridad, cuatro migraciones/backfill, regresiones y React real |
 | EF08 Crear y editar iniciativas | Daniel | EF07 | Implementada y verificada: 100 HTTP/SQL, 94 paridad, quinta migración, regresiones y seis capturas React |
-| EF09 Archivar y eliminar | Daniel | EF08 | Pendiente |
+| EF09 Archivar y eliminar | Daniel | EF08 | Backend verificado: 79 HTTP/SQL + 73 paridad y regresiones; cierre React bloqueado por host del navegador |
 | EF10 Respuestas y capturas | Daniel | EF09 | Pendiente |
 | EF11 Handoff ejecutable | Daniel | EF10 | Guía inicial preparada; recepción técnica pendiente |
 | EF12 Consultas de solicitudes | Francisco | EF11 | Pendiente |
@@ -273,15 +273,19 @@ Cambios: POST archive idempotente con representación; DELETE físico solo sin h
 
 Pruebas y checklist:
 
-- [ ] Archive 200 {id,state:archived,operation:archived}; segunda ejecución no cambia fecha/revisión.
-- [ ] DELETE elegible 204 vacío; deja de existir iniciativa y relaciones iniciales.
-- [ ] Una archivada elegible también se puede eliminar.
-- [ ] Haber tenido solicitud, otro miembro/evento o proyecto bloquea DELETE con 409 INITIATIVE_HAS_HISTORY sin mutaciones.
-- [ ] Carrera creación de relación/DELETE revalida; no deja huérfanos ni borra historia.
-- [ ] Archivo bloquea edición, nuevas solicitudes y aceptación; no bloquea cancelación/rechazo de pendientes existentes.
-- [ ] React conserva botones y diálogos separados; permisos 401/403/404 siguen contrato.
+- [x] Archive 200 {id,state:archived,operation:archived}; segunda ejecución no cambia fecha/revisión.
+- [x] DELETE elegible 204 vacío; deja de existir iniciativa y relaciones iniciales.
+- [x] Una archivada elegible también se puede eliminar.
+- [x] Haber tenido solicitud, otro miembro/evento o proyecto bloquea DELETE con 409 INITIATIVE_HAS_HISTORY sin mutaciones.
+- [x] Carrera creación de relación/DELETE revalida; no deja huérfanos ni borra historia.
+- [x] Archivo bloquea PUT de iniciativa; sale del catálogo y conserva consulta propia.
+- [ ] Completar/verificar bloqueo de nuevas solicitudes/aceptación y permisos de cancelar/rechazar con EF12–15; sus rutas HTTP siguen pendientes.
+- [x] Permisos/entradas/errores 401/403/404/400 por HTTP; dos acciones y DTO/204 independientes.
+- [ ] Recorrido React y capturas: host nativo no disponible tras dos intentos; sin interacción ni capturas de EF09.
 
-README: tabla de acciones y condiciones de bloqueo.
+Resultado parcial ejecutado el 6 de diciembre de 2026: 79 respuestas HTTP/SQL, 73 comparaciones secuenciales exactas con Express, rollback tardío de DELETE y archivo, carreras relación/DELETE en ambos órdenes y archive/PUT. Regresiones 100/111/51/87/39/18 aprobadas; sin sexta migración ni cambios en React/Express/contrato. Se corrigió diferencia del texto de query y se repitieron pruebas; fallo inicial conservado. Preparación React cancelada de forma protegida ante indisponibilidad del host; 14 tablas originales idénticas. EF09 permanece abierta hasta obtener verificación/capturas reales. [Guía](iniciativas-archivo-net.md), [evidencia](evidencias/entrega-final/ef09-verificacion.md).
+
+README: tabla de acciones, condiciones de bloqueo y límite de verificación visual.
 
 ### EF10 — Cinco respuestas y capturas auténticas
 
@@ -306,7 +310,7 @@ README: enlaces a respuestas y ubicación de evidencia, solo cuando esos archivo
 
 Commit: `docs(handoff): preparar continuidad de solicitudes y cierre de la entrega final`.
 
-Cambios: completar la guía inicial con hash real del bloque, servicios/records disponibles, comandos realmente comprobados, datos seguros, pruebas y evidencias del bloque Daniel, y pendientes exactos de Francisco. La guía debe quedar incluida en Git, sin excepciones de ignore. No afirmar recibido por Francisco hasta su recepción real.
+Cambios: completar la guía inicial con hash real del bloque, servicios/records disponibles, comandos realmente comprobados, datos seguros, pruebas y evidencias del bloque Daniel, y pendientes exactos de Francisco. Por decisión posterior de Daniel, la guía final se entrega personalmente fuera de Git; la ruta local queda ignorada y deja de estar rastreada. No afirmar recibido por Francisco hasta su recepción real.
 
 Pruebas y checklist:
 
@@ -314,10 +318,10 @@ Pruebas y checklist:
 - [ ] Ejecutar instrucciones de recepción usando el estado entregado; registrar salida segura.
 - [ ] Handoff identifica hash real, archivos, estado, alcance y discrepancias pendientes.
 - [ ] Cada tarea de Francisco tiene contrato, pruebas, resultado esperado y prompt propio.
-- [ ] Verificar git ls-files del handoff una vez registrado y ausencia de reglas que lo excluyan.
+- [ ] Verificar que el handoff final no aparezca en git ls-files y que exista una copia personal portable fuera del repositorio.
 - [ ] Ningún dato necesario depende de esta conversación o de rutas privadas del equipo de Daniel.
 
-README: índice vigente y vínculo al handoff finalizado.
+README: índice vigente e indicación de entrega personal del handoff; sin enlace roto a un archivo excluido.
 
 ## 8. Tareas de Francisco
 

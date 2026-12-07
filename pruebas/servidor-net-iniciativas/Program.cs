@@ -10,6 +10,7 @@ if(args.Contains("--normalize-lines"))
     var input=JsonSerializer.Deserialize<string[]>(await Console.In.ReadToEndAsync())??throw new InvalidOperationException("Entrada requerida.");
     Console.WriteLine(JsonSerializer.Serialize(input.Select(InitiativeSearch.Normalize)));return;
 }
+if(args.Any(a=>a.StartsWith("--removal-ui="))){await RemovalUiAudit.RunAsync(args);return;}
 if(args.Any(a=>a.StartsWith("--write-ui="))){await WriteUiAudit.RunAsync(args);return;}
 if(args.Any(a=>a.StartsWith("--ui-audit="))){await UiReadAudit.RunAsync(args);return;}
 if(args.Any(a=>a.StartsWith("--verify-upgrade="))){await UpgradeAudit.RunAsync(args);return;}
@@ -21,4 +22,5 @@ if(connection.InitialCatalog is not ("InnovationHub_Tarea3_Dev" or "InnovationHu
 connection.InitialCatalog=target;
 if(args.Contains("--verify-migration")){await MigrationCheck.RunAsync(connection.ConnectionString);return;}
 if(args.Contains("--verify-writes")){await WriteChecks.RunAsync(connection.ConnectionString,config,args);return;}
+if(args.Contains("--verify-removal")){await RemovalChecks.RunAsync(connection.ConnectionString,config,args);return;}
 await ReadChecks.RunAsync(connection.ConnectionString,config,args);

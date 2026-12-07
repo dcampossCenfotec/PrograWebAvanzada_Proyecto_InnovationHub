@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace InnovationHub.ServidorNet.Controllers;
 
 [Route("api/initiatives")]
-public sealed class InitiativesController(IInitiativeQueriesService initiatives,IInitiativeWritesService writes,CurrentActor actor):ContractControllerBase
+public sealed class InitiativesController(IInitiativeQueriesService initiatives,IInitiativeWritesService writes,IInitiativeRemovalService removal,CurrentActor actor):ContractControllerBase
 {
     [OptionalSession,HttpGet]
     public async Task<ActionResult<PagedResponse<InitiativeDto>>> List(CancellationToken cancellationToken)
@@ -26,4 +26,12 @@ public sealed class InitiativesController(IInitiativeQueriesService initiatives,
     [RequireSession,HttpPut("{id}")]
     public async Task<ActionResult<DataResponse<InitiativeDto>>> Update(string id,UpdateInitiativeDto input,CancellationToken cancellationToken)
         =>FromResult(await writes.UpdateAsync(id,actor.Require().UserId,input,cancellationToken));
+    [RequireSession,HttpPost("{id}/archive")]
+    public async Task<ActionResult<DataResponse<InitiativeArchiveDto>>> Archive(string id,CancellationToken cancellationToken)
+        =>FromResult(await removal.ArchiveAsync(id,actor.Require().UserId,ContractQuery.Read(Request),HasBody(),cancellationToken));
+    [RequireSession,HttpDelete("{id}")]
+    public async Task<ActionResult<DataResponse<bool>>> Delete(string id,CancellationToken cancellationToken)
+        =>FromResult(await removal.DeleteAsync(id,actor.Require().UserId,ContractQuery.Read(Request),HasBody(),cancellationToken),StatusCodes.Status204NoContent);
+    private bool HasBody()=>HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpRequestBodyDetectionFeature>()?.CanHaveBody
+        ?? (Request.ContentLength>0||Request.Headers.ContainsKey("Transfer-Encoding"));
 }

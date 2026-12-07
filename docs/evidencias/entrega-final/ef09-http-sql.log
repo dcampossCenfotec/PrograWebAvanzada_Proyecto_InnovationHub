@@ -1,0 +1,767 @@
+PASS Cinco migraciones completas.
+PASS Test limpia; sin actividad ajena.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 401 DELETE /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80; observado 401
+PASS fields siempre objeto.
+PASS HTTP 403 DELETE /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80; observado 403
+PASS fields siempre objeto.
+PASS HTTP 400 DELETE /api/initiatives/invalido; observado 400
+PASS Código VALIDATION_ERROR
+PASS fields siempre objeto.
+PASS HTTP 404 DELETE /api/initiatives/a40d1ea7-836a-47db-8134-1af70e1ac857; observado 404
+PASS Código NOT_FOUND
+PASS fields siempre objeto.
+PASS HTTP 400 DELETE /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80?force=true; observado 400
+PASS Código INVALID_QUERY
+PASS fields siempre objeto.
+PASS HTTP 400 DELETE /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80?a=1&a=2; observado 400
+PASS Código INVALID_QUERY
+PASS fields siempre objeto.
+PASS HTTP 400 DELETE /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80; observado 400
+PASS Código VALIDATION_ERROR
+PASS fields siempre objeto.
+PASS HTTP 400 DELETE /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80; observado 400
+PASS Código VALIDATION_ERROR
+PASS fields siempre objeto.
+PASS HTTP 400 DELETE /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80; observado 400
+PASS Código VALIDATION_ERROR
+PASS fields siempre objeto.
+PASS HTTP 400 DELETE /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80; observado 400
+PASS Código INVALID_JSON
+PASS fields siempre objeto.
+PASS HTTP 401 POST /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80/archive; observado 401
+PASS fields siempre objeto.
+PASS HTTP 403 POST /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80/archive; observado 403
+PASS fields siempre objeto.
+PASS HTTP 400 POST /api/initiatives/invalido/archive; observado 400
+PASS Código VALIDATION_ERROR
+PASS fields siempre objeto.
+PASS HTTP 404 POST /api/initiatives/492b371b-37db-4091-b572-b0e8f0a72e23/archive; observado 404
+PASS Código NOT_FOUND
+PASS fields siempre objeto.
+PASS HTTP 400 POST /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80/archive?force=true; observado 400
+PASS Código INVALID_QUERY
+PASS fields siempre objeto.
+PASS HTTP 400 POST /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80/archive?a=1&a=2; observado 400
+PASS Código INVALID_QUERY
+PASS fields siempre objeto.
+PASS HTTP 400 POST /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80/archive; observado 400
+PASS Código VALIDATION_ERROR
+PASS fields siempre objeto.
+PASS HTTP 400 POST /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80/archive; observado 400
+PASS Código VALIDATION_ERROR
+PASS fields siempre objeto.
+PASS HTTP 400 POST /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80/archive; observado 400
+PASS Código VALIDATION_ERROR
+PASS fields siempre objeto.
+PASS HTTP 400 POST /api/initiatives/5307dc1a-3d0b-44d5-a0a5-089db9b46d80/archive; observado 400
+PASS Código INVALID_JSON
+PASS fields siempre objeto.
+PASS HTTP 200 POST /api/initiatives/45405520-f24c-42ed-b4c9-323b6d0e9a08/archive; observado 200
+PASS Archivo tiene DTO exacto de tres campos.
+PASS Archivo cambia solo estado/fecha/revisión una vez: published
+PASS Archivo conserva todas las relaciones: published
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 200 POST /api/initiatives/45405520-f24c-42ed-b4c9-323b6d0e9a08/archive; observado 200
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Repetir archivo no cambia fecha/revisión ni filas.
+PASS HTTP 200 GET /api/initiatives/45405520-f24c-42ed-b4c9-323b6d0e9a08; observado 200
+PASS Capacidades tras archivo son contractuales.
+PASS HTTP 404 GET /api/initiatives/45405520-f24c-42ed-b4c9-323b6d0e9a08; observado 404
+PASS fields siempre objeto.
+PASS HTTP 409 PUT /api/initiatives/45405520-f24c-42ed-b4c9-323b6d0e9a08; observado 409
+PASS Código STATE_CONFLICT
+PASS fields siempre objeto.
+PASS HTTP 200 GET /api/initiatives?ownerId=11111111-1111-4111-8111-111111111111&size=50; observado 200
+PASS Archivada sale del catálogo.
+PASS HTTP 200 POST /api/initiatives/60db8521-928f-4d71-b8d5-925407e8e314/archive; observado 200
+PASS Archivo tiene DTO exacto de tres campos.
+PASS Archivo cambia solo estado/fecha/revisión una vez: forming_team
+PASS Archivo conserva todas las relaciones: forming_team
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 200 POST /api/initiatives/60db8521-928f-4d71-b8d5-925407e8e314/archive; observado 200
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Repetir archivo no cambia fecha/revisión ni filas.
+PASS HTTP 200 GET /api/initiatives/60db8521-928f-4d71-b8d5-925407e8e314; observado 200
+PASS Capacidades tras archivo son contractuales.
+PASS HTTP 404 GET /api/initiatives/60db8521-928f-4d71-b8d5-925407e8e314; observado 404
+PASS fields siempre objeto.
+PASS HTTP 409 PUT /api/initiatives/60db8521-928f-4d71-b8d5-925407e8e314; observado 409
+PASS Código STATE_CONFLICT
+PASS fields siempre objeto.
+PASS HTTP 200 GET /api/initiatives?ownerId=11111111-1111-4111-8111-111111111111&size=50; observado 200
+PASS Archivada sale del catálogo.
+PASS HTTP 200 POST /api/initiatives/de670d2c-541a-4287-b14f-120bd3921d38/archive; observado 200
+PASS Archivo tiene DTO exacto de tres campos.
+PASS Archivo cambia solo estado/fecha/revisión una vez: converted
+PASS Archivo conserva todas las relaciones: converted
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 200 POST /api/initiatives/de670d2c-541a-4287-b14f-120bd3921d38/archive; observado 200
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Repetir archivo no cambia fecha/revisión ni filas.
+PASS HTTP 200 GET /api/initiatives/de670d2c-541a-4287-b14f-120bd3921d38; observado 200
+PASS Capacidades tras archivo son contractuales.
+PASS HTTP 404 GET /api/initiatives/de670d2c-541a-4287-b14f-120bd3921d38; observado 404
+PASS fields siempre objeto.
+PASS HTTP 409 PUT /api/initiatives/de670d2c-541a-4287-b14f-120bd3921d38; observado 409
+PASS Código STATE_CONFLICT
+PASS fields siempre objeto.
+PASS HTTP 200 GET /api/initiatives?ownerId=11111111-1111-4111-8111-111111111111&size=50; observado 200
+PASS Archivada sale del catálogo.
+PASS HTTP 200 POST /api/initiatives/4bb50709-4871-4877-b9ce-8be62d1c6de7/archive; observado 200
+PASS Archivo tiene DTO exacto de tres campos.
+PASS Archivo cambia solo estado/fecha/revisión una vez: draft
+PASS Archivo conserva todas las relaciones: draft
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 200 POST /api/initiatives/4bb50709-4871-4877-b9ce-8be62d1c6de7/archive; observado 200
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Repetir archivo no cambia fecha/revisión ni filas.
+PASS HTTP 200 GET /api/initiatives/4bb50709-4871-4877-b9ce-8be62d1c6de7; observado 200
+PASS Capacidades tras archivo son contractuales.
+PASS HTTP 404 GET /api/initiatives/4bb50709-4871-4877-b9ce-8be62d1c6de7; observado 404
+PASS fields siempre objeto.
+PASS HTTP 409 PUT /api/initiatives/4bb50709-4871-4877-b9ce-8be62d1c6de7; observado 409
+PASS Código STATE_CONFLICT
+PASS fields siempre objeto.
+PASS HTTP 200 GET /api/initiatives?ownerId=11111111-1111-4111-8111-111111111111&size=50; observado 200
+PASS Archivada sale del catálogo.
+PASS HTTP 200 POST /api/initiatives/40554a02-1994-4edc-8b3e-b462df1f3d12/archive; observado 200
+PASS Archivo tiene DTO exacto de tres campos.
+PASS Archivo cambia solo estado/fecha/revisión una vez: archived
+PASS Archivo conserva todas las relaciones: archived
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 200 POST /api/initiatives/40554a02-1994-4edc-8b3e-b462df1f3d12/archive; observado 200
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Repetir archivo no cambia fecha/revisión ni filas.
+PASS HTTP 200 GET /api/initiatives/40554a02-1994-4edc-8b3e-b462df1f3d12; observado 200
+PASS Capacidades tras archivo son contractuales.
+PASS HTTP 404 GET /api/initiatives/40554a02-1994-4edc-8b3e-b462df1f3d12; observado 404
+PASS fields siempre objeto.
+PASS HTTP 409 PUT /api/initiatives/40554a02-1994-4edc-8b3e-b462df1f3d12; observado 409
+PASS Código STATE_CONFLICT
+PASS fields siempre objeto.
+PASS HTTP 200 GET /api/initiatives?ownerId=11111111-1111-4111-8111-111111111111&size=50; observado 200
+PASS Archivada sale del catálogo.
+PASS HTTP 204 DELETE /api/initiatives/6c24f6cc-cefb-43af-9468-cd935f59ec45; observado 204
+PASS 204 sin cuerpo ni envoltorio.
+PASS DELETE retira agregado inicial completo: delete-public
+PASS HTTP 404 GET /api/initiatives/6c24f6cc-cefb-43af-9468-cd935f59ec45; observado 404
+PASS fields siempre objeto.
+PASS HTTP 404 DELETE /api/initiatives/6c24f6cc-cefb-43af-9468-cd935f59ec45; observado 404
+PASS fields siempre objeto.
+PASS HTTP 204 DELETE /api/initiatives/c06c192b-52f7-4144-92dc-503ddf4f0118; observado 204
+PASS 204 sin cuerpo ni envoltorio.
+PASS DELETE retira agregado inicial completo: delete-private
+PASS HTTP 404 GET /api/initiatives/c06c192b-52f7-4144-92dc-503ddf4f0118; observado 404
+PASS fields siempre objeto.
+PASS HTTP 404 DELETE /api/initiatives/c06c192b-52f7-4144-92dc-503ddf4f0118; observado 404
+PASS fields siempre objeto.
+PASS HTTP 204 DELETE /api/initiatives/c257f08f-6727-4dc8-bd16-36e406fc671e; observado 204
+PASS 204 sin cuerpo ni envoltorio.
+PASS DELETE retira agregado inicial completo: delete-draft
+PASS HTTP 404 GET /api/initiatives/c257f08f-6727-4dc8-bd16-36e406fc671e; observado 404
+PASS fields siempre objeto.
+PASS HTTP 404 DELETE /api/initiatives/c257f08f-6727-4dc8-bd16-36e406fc671e; observado 404
+PASS fields siempre objeto.
+PASS HTTP 204 DELETE /api/initiatives/15a37f05-a45e-4cc1-9e1f-96508dcb81c5; observado 204
+PASS 204 sin cuerpo ni envoltorio.
+PASS DELETE retira agregado inicial completo: delete-archived
+PASS HTTP 404 GET /api/initiatives/15a37f05-a45e-4cc1-9e1f-96508dcb81c5; observado 404
+PASS fields siempre objeto.
+PASS HTTP 404 DELETE /api/initiatives/15a37f05-a45e-4cc1-9e1f-96508dcb81c5; observado 404
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/238375db-de9f-4b4b-abc9-e39db98c873c; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: request-pending
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/2d114a59-fe79-4bcc-88a4-bdfcb191e37f; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: request-accepted
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/8dd79efe-2180-4df7-992e-67394ab7c4ec; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: request-rejected
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/529d87d9-c614-446e-badd-c5c11ab715ea; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: request-cancelled
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/8e98a618-c72e-4e64-9f60-4f3e06f25489; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: retired-member
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/0b1d14da-2bd9-46d5-9679-4bbef639b2b7; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: extra-event
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/220f807a-93e9-447c-8ccf-dc18451741ab; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: wrong-actor
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/882b1ea6-b601-4308-ae39-10c0d2a479d8; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: missing-event
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/498f69c6-e7b7-4146-be70-60af4ccdfef3; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: missing-period
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/26030289-e704-4726-8cfa-9590d08bb8a8; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: converted-alone
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 409 DELETE /api/initiatives/06a3df29-222f-4fd8-b3e3-1511c1631d43; observado 409
+PASS Código INITIATIVE_HAS_HISTORY
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Historial rechaza sin archivar ni cambiar fechas/revisión: project-alone
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 500 DELETE /api/initiatives/1c691796-2b5c-4a5a-8dae-8881be64590a; observado 500
+PASS Código INTERNAL_ERROR
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Fallo SQL posterior a borrar hijos revierte evento, periodo, listas, iniciativa y revisión.
+PASS HTTP 500 POST /api/initiatives/1f475628-1a96-414e-8dc8-0f08aa09abe2/archive; observado 500
+PASS Código INTERNAL_ERROR
+PASS fields siempre objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Fallo SQL de archivo revierte estado/fecha/revisión.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Relación confirma primero: DELETE revalida y conserva historia.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS DELETE perdedor no cambia ninguna fila confirmada por relación.
+PASS DELETE confirma primero con 204 vacío.
+PASS Escritor con revisión anterior pierde; ninguna relación huérfana.
+PASS Archive/PUT misma revisión: un 200 y un 409.
+PASS Carrera usa conflicto contractual.
+OK EF09 HTTP/SQL: 79 respuestas; archivo, DELETE, historial, rollback y carreras reales.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Limpieza exacta: 14 tablas originales idénticas; sin residuos.

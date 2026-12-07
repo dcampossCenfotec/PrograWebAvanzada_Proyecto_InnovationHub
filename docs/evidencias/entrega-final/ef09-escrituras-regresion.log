@@ -1,0 +1,1616 @@
+PASS Migraciones completas antes de escribir.
+PASS Test seed limpio; no borrar actividad ajena.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 201: POST  / owner; observado=201
+PASS POST guarda iniciativa, periodo y evento inicial coherentes.
+PASS Orden de competencias y etiquetas persistido.
+PASS Representación POST cuenta propietario y espacios.
+PASS Cuatro derivados correctos en la misma escritura, sin backfill.
+PASS HTTP 200: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=200
+PASS PUT conserva inmutables y guarda fecha/revisión.
+PASS PUT no duplica periodo ni evento.
+PASS PUT reemplaza listas, admite reordenar y elimina valores antiguos.
+PASS Cuatro derivados correctos en la misma escritura, sin backfill.
+PASS HTTP 200: GET ?q=EF08%201732e806d7%20edici%C3%B3n / owner; observado=200
+PASS Búsqueda refleja edición sin backfill posterior.
+PASS HTTP 404: GET /daedf39a-8d1a-45da-a68d-7839e01b9675 / outsider; observado=404
+PASS Error mantiene fields objeto.
+PASS HTTP 403: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / outsider; observado=403
+PASS Error mantiene fields objeto.
+PASS HTTP 404: PUT /de54dc06-afc0-4767-ade4-beb531fa9ffd / owner; observado=404
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /invalido / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 401: POST  / visitor; observado=401
+PASS Error mantiene fields objeto.
+PASS HTTP 401: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / visitor; observado=401
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: title
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: title
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: title
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: summary
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: summary
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: summary
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: description
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: description
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: description
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: problem
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: problem
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: problem
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: beneficiaries
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: beneficiaries
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: beneficiaries
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: title
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: summary
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: description
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: problem
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: beneficiaries
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: type
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: type
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: categoryId
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: visibility
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: estimatedMembers
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: estimatedMembers
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: estimatedMembers
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: estimatedMembers
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: estimatedMembers
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: skillIds
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: skillIds
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: skillIds
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: skillIds
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: skillIds
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: skillIds
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: tags
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: tags
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: tags
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: tags
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: tags
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: tags
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Validación señala campo: tags
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Entrada inválida no escribe filas.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Referencias inválidas acumulan errores antes de escribir.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 400: POST  / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS HTTP 200: PUT /10000000-0000-4000-8000-000000000008 / owner; observado=200
+PASS PUT conserva estado converted
+PASS HTTP 400: PUT /10000000-0000-4000-8000-000000000008 / owner; observado=400
+PASS Código VALIDATION_ERROR
+PASS Error mantiene fields objeto.
+PASS Edición conserva equipo y proyecto vinculado.
+PASS HTTP 200: PUT /10000000-0000-4000-8000-000000000008 / owner; observado=200
+PASS HTTP 200: PUT /10000000-0000-4000-8000-000000000007 / owner; observado=200
+PASS PUT conserva estado draft
+PASS HTTP 409: PUT /10000000-0000-4000-8000-000000000005 / owner; observado=409
+PASS Código STATE_CONFLICT
+PASS Error mantiene fields objeto.
+PASS HTTP 201: POST  / owner; observado=201
+PASS HTTP 201: POST  / owner; observado=201
+PASS HTTP 201: POST  / owner; observado=201
+PASS HTTP 201: POST  / owner; observado=201
+PASS HTTP 201: POST  / owner; observado=201
+PASS HTTP 201: POST  / owner; observado=201
+PASS Trim elimina BOM como Express.
+PASS HTTP 201: POST  / owner; observado=201
+PASS Trim conserva NEXT LINE como Express.
+PASS HTTP 201: POST  / owner; observado=201
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS HTTP 500: POST  / owner; observado=500
+PASS Código INTERNAL_ERROR
+PASS Error mantiene fields objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Fallo SQL del evento revierte creación completa.
+PASS HTTP 500: PUT /daedf39a-8d1a-45da-a68d-7839e01b9675 / owner; observado=500
+PASS Código INTERNAL_ERROR
+PASS Error mantiene fields objeto.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Fallo SQL al reinsertar etiquetas revierte escalares, revisión y ambas listas.
+PASS Dos PUT con misma revisión: un ganador 200 y un conflicto 409.
+PASS Conflicto devuelve código contractual.
+PASS SQL conserva exactamente al ganador; no mezcla escrituras.
+PASS Cuatro derivados correctos en la misma escritura, sin backfill.
+OK EF08 HTTP/SQL: 100 respuestas verificadas; creación/edición, validación, límites, rollback real y revisión concurrente.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Limpieza exacta deja las 14 tablas originales idénticas, sin sesiones ni datos efímeros.

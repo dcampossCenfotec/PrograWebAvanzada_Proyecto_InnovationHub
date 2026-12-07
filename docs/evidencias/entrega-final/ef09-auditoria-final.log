@@ -1,0 +1,7 @@
+PASS enlaces, formato y ausencia de valores privados configurados en archivos nuevos/modificados.
+PASS React y contrato intactos frente a EF08 publicado.
+PASS Express intactos frente a EF08 publicado.
+PASS migraciones y esquema intactos frente a EF08 publicado.
+PASS huellas Dev/Baseline/Test iguales a EF08; sin residuos de EF09.
+PASS git diff --check; compilación estricta y regresiones finalizadas con exit 0.
+PENDIENTE recorrido React/capturas EF09: host del navegador no disponible. No se declara PASS visual.

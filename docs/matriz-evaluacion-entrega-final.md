@@ -107,6 +107,8 @@ Estado EF07: IN03/IN04 y CT02/03/05/06 pertinentes a lecturas ejecutados con 111
 
 Estado EF08: IN01/IN02 ejecutados; IN08 verificado para estimación superada/reducción y dos PUT concurrentes (200/409), sin extender ese resultado a carreras de solicitudes todavía pendientes. DB05 demuestra tracking, UPDATE con Revision y rollback de listas; DT01 comprueba records separados y respuestas sin entidades/campos internos. CT02/03/04/06 pertinentes a POST/PUT: 100 HTTP/SQL y 94 comparaciones secuenciales exactas con Express/Mongo. Quinta migración, actualización no destructiva y reconstrucción doble aprobadas; regresiones 111/51/87/39/18. UI02 amplía el recorrido con creación/edición/recarga y tarjeta privada en seis capturas auténticas; archivo/eliminación siguen pendientes. No se declara completo el criterio 2 ni el CRUD A. [Evidencia EF08](evidencias/entrega-final/ef08-verificacion.md).
 
+Estado EF09 parcial: IN05 para archivo idempotente/bloqueo de PUT/ocultamiento, IN06/IN07 y parte relacional de IN08 ejecutados con 79 HTTP/SQL. Dos fallos SQL prueban rollback completo; DB03/DB05 y DTO de archivo/204 verificados. CT06 amplía 73 comparaciones secuenciales exactas con Express; regresiones 100/111/51/87/39/18. UI02 de archivo/eliminación sigue pendiente: acceso nativo y host del navegador no disponibles, cero capturas. Bloqueos de solicitudes/aceptación y cancelación/rechazo se verificarán con EF12–15, no se dan por cumplidos. No declarar completo el criterio 2 ni el cierre de EF09. [Evidencia EF09](evidencias/entrega-final/ef09-verificacion.md).
+
 ## 4. Cinco respuestas y capturas
 
 | Evidencia | Qué incluir | Validación |

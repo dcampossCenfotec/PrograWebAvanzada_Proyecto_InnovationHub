@@ -1,0 +1,8 @@
+Intento 1: cua.getApp("Google Chrome")
+Observado: Sky Computer Use native pipe startup failed.
+Intento 2: cua.getApp("Google Chrome")
+Observado: Sky Computer Use native pipe startup failed.
+Inventario posterior: apps=[], browsers=[].
+Errores: Native apps: Error: Sky Computer Use native pipe startup failed.
+Browsers: Error: The browser access host is unavailable.
+Resultado: no interacción React, no sesión iniciada, no capturas EF09.

@@ -1,0 +1,225 @@
+PASS Migraciones vigentes completas.
+PASS Test limpio para datos efímeros.
+PASS HTTP 200: ?q=Matriz%20EF07 / visitor
+PASS Visitante solo cuenta iniciativa pública antes de paginar.
+PASS HTTP 200: ?q=Matriz%20EF07 / outsider
+PASS Ajeno ve pública, institucional y resumen restringido, no privada.
+PASS Resumen restringido omite todas las propiedades privadas y conserva capacidades seguras.
+PASS HTTP 200: /357444ab-1074-4ab3-9679-c040baae4620 / visitor
+PASS HTTP 200: /357444ab-1074-4ab3-9679-c040baae4620 / outsider
+PASS HTTP 200: /357444ab-1074-4ab3-9679-c040baae4620 / owner
+PASS Conteo activo supera estimación sin espacios negativos.
+PASS Capacidades por propietario o miembro.
+PASS HTTP 200: /357444ab-1074-4ab3-9679-c040baae4620 / member
+PASS Conteo activo supera estimación sin espacios negativos.
+PASS Capacidades por propietario o miembro.
+PASS HTTP 401: /d1e08afd-47cc-4c2c-97be-af33c5b1894a / visitor
+PASS Error con envelope contractual.
+PASS HTTP 200: /d1e08afd-47cc-4c2c-97be-af33c5b1894a / outsider
+PASS HTTP 200: /d1e08afd-47cc-4c2c-97be-af33c5b1894a / owner
+PASS Conteo activo supera estimación sin espacios negativos.
+PASS Capacidades por propietario o miembro.
+PASS HTTP 200: /d1e08afd-47cc-4c2c-97be-af33c5b1894a / member
+PASS Conteo activo supera estimación sin espacios negativos.
+PASS Capacidades por propietario o miembro.
+PASS HTTP 401: /4e51a2a9-de38-46c8-aa37-2318622f7880 / visitor
+PASS Error con envelope contractual.
+PASS HTTP 403: /4e51a2a9-de38-46c8-aa37-2318622f7880 / outsider
+PASS Error con envelope contractual.
+PASS HTTP 200: /4e51a2a9-de38-46c8-aa37-2318622f7880 / owner
+PASS Conteo activo supera estimación sin espacios negativos.
+PASS Capacidades por propietario o miembro.
+PASS HTTP 200: /4e51a2a9-de38-46c8-aa37-2318622f7880 / member
+PASS Conteo activo supera estimación sin espacios negativos.
+PASS Capacidades por propietario o miembro.
+PASS HTTP 404: /5bd922ac-7e61-491e-8605-538aa2325872 / visitor
+PASS Error con envelope contractual.
+PASS HTTP 404: /5bd922ac-7e61-491e-8605-538aa2325872 / outsider
+PASS Error con envelope contractual.
+PASS HTTP 200: /5bd922ac-7e61-491e-8605-538aa2325872 / owner
+PASS Conteo activo supera estimación sin espacios negativos.
+PASS Capacidades por propietario o miembro.
+PASS HTTP 200: /5bd922ac-7e61-491e-8605-538aa2325872 / member
+PASS Conteo activo supera estimación sin espacios negativos.
+PASS Capacidades por propietario o miembro.
+PASS HTTP 404: /89e86404-e9dc-4cc9-9433-2b4f8a71e0c2 / visitor
+PASS Error con envelope contractual.
+PASS HTTP 404: /89e86404-e9dc-4cc9-9433-2b4f8a71e0c2 / member
+PASS Error con envelope contractual.
+PASS HTTP 404: /89e86404-e9dc-4cc9-9433-2b4f8a71e0c2 / outsider
+PASS Error con envelope contractual.
+PASS HTTP 200: /89e86404-e9dc-4cc9-9433-2b4f8a71e0c2 / owner
+PASS Propietario conserva permiso DELETE; no implica ausencia de historia.
+PASS HTTP 404: /577ee641-11dc-428a-a8a3-a0128688997b / visitor
+PASS Error con envelope contractual.
+PASS HTTP 404: /577ee641-11dc-428a-a8a3-a0128688997b / member
+PASS Error con envelope contractual.
+PASS HTTP 404: /577ee641-11dc-428a-a8a3-a0128688997b / outsider
+PASS Error con envelope contractual.
+PASS HTTP 200: /577ee641-11dc-428a-a8a3-a0128688997b / owner
+PASS Propietario conserva permiso DELETE; no implica ausencia de historia.
+PASS HTTP 404: /f34da790-f029-46f4-9645-9d42f77b4a2c / member
+PASS Error con envelope contractual.
+PASS HTTP 200: ?q=Matriz%20EF07 / member
+PASS Miembro activo accede a privada en catálogo autorizado.
+PASS HTTP 200: ?q=EtiquetaOcultarestricted / outsider
+PASS Etiqueta restringida no filtra filas para ajeno.
+PASS HTTP 200: ?q=EtiquetaOcultarestricted / owner
+PASS Propietario sí busca sus etiquetas.
+PASS HTTP 200: ?q=TextoSecretoDescripcion / owner
+PASS Descripción no integra índice de búsqueda.
+PASS HTTP 200: ?q=Matriz%20EF07&ownerId=11111111-1111-4111-8111-111111111111 / outsider
+PASS Filtrar dueño no revela propietario del resumen restringido.
+PASS HTTP 200: ?q=HUERTOS&type=idea&category=sustainability&skill=aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2&state=published&hasSpaces=true&ownerId=11111111-1111-4111-8111-111111111111 / visitor
+PASS Todos los filtros combinados conservan resultado seed.
+PASS HTTP 200: ?q=%C3%86ther%20EF07 / visitor
+PASS Búsqueda binaria mantiene distinción: Æther
+PASS HTTP 200: ?q=AEther%20EF07 / visitor
+PASS Búsqueda binaria mantiene distinción: AEther
+PASS HTTP 200: ?q=%C3%B8pera%20EF07 / visitor
+PASS Búsqueda binaria mantiene distinción: øpera
+PASS HTTP 200: ?q=opera%20EF07 / visitor
+PASS Búsqueda binaria mantiene distinción: opera
+PASS HTTP 200: ?q=Stra%C3%9Fe%20EF07 / visitor
+PASS Búsqueda binaria mantiene distinción: Straße
+PASS HTTP 200: ?q=Strasse%20EF07 / visitor
+PASS Búsqueda binaria mantiene distinción: Strasse
+PASS HTTP 200: ?q=a-b%20EF07 / visitor
+PASS Búsqueda binaria mantiene distinción: a-b
+PASS HTTP 200: ?q=ab%20EF07 / visitor
+PASS Búsqueda binaria mantiene distinción: ab
+PASS HTTP 200: ?q=ARBOL%20EF07 / visitor
+PASS Tildes precompuestas y descompuestas equivalentes.
+PASS HTTP 200: ?q=.%2A / visitor
+PASS Metacaracteres buscados literalmente.
+PASS HTTP 200: ?q=%25_ / visitor
+PASS Metacaracteres buscados literalmente.
+PASS HTTP 200: ?category=no-existe / visitor
+PASS Categoría válida inexistente produce vacío.
+PASS HTTP 200: ?skill=7f152322-4d5a-4626-933d-9eb3dced2228 / visitor
+PASS Competencia válida inexistente produce vacío.
+PASS HTTP 200: ?hasSpaces=false&size=50 / owner
+PASS hasSpaces=false incluye estimación igual o superada.
+PASS HTTP 200: /357444ab-1074-4ab3-9679-c040baae4620 / outsider
+PASS Pendiente impide otra solicitud en capacidades.
+PASS HTTP 200: /10000000-0000-4000-8000-000000000001 / outsider
+PASS Ajeno habilitado puede solicitar pública.
+PASS HTTP 200: /10000000-0000-4000-8000-000000000008 / applicant
+PASS Convertida acepta solicitudes; periodo retirado no cuenta como activo.
+PASS HTTP 401: /mine / visitor
+PASS Error con envelope contractual.
+PASS HTTP 400: /mine?ownerId=otro / owner
+PASS Error con envelope contractual.
+PASS HTTP 200: /mine?size=50 / owner
+PASS Mine contiene solo propiedad e incluye borradores/archivadas.
+PASS HTTP 200: /mine / member
+PASS Mine no significa pertenencia al equipo.
+PASS HTTP 200: ?sort=createdAt&order=asc&size=50 / owner
+PASS HTTP 200: ?sort=createdAt&order=desc&size=50 / owner
+PASS HTTP 200: ?sort=updatedAt&order=asc&size=50 / owner
+PASS HTTP 200: ?sort=updatedAt&order=desc&size=50 / owner
+PASS HTTP 200: ?sort=title&order=asc&size=50 / owner
+PASS HTTP 200: ?sort=title&order=desc&size=50 / owner
+PASS HTTP 200: ?sort=memberCount&order=asc&size=50 / owner
+PASS HTTP 200: ?sort=memberCount&order=desc&size=50 / owner
+PASS HTTP 200: /mine?sort=createdAt&order=asc&size=50 / owner
+PASS HTTP 200: /mine?sort=createdAt&order=desc&size=50 / owner
+PASS HTTP 200: /mine?sort=updatedAt&order=asc&size=50 / owner
+PASS HTTP 200: /mine?sort=updatedAt&order=desc&size=50 / owner
+PASS HTTP 200: /mine?sort=title&order=asc&size=50 / owner
+PASS HTTP 200: /mine?sort=title&order=desc&size=50 / owner
+PASS HTTP 200: /mine?sort=state&order=asc&size=50 / owner
+PASS HTTP 200: /mine?sort=state&order=desc&size=50 / owner
+PASS HTTP 200: ?q=PAGINACION%20estable%20EF07&sort=title&order=asc&page=1&size=10 / visitor
+PASS Totales calculados antes de paginación.
+PASS Página correcta o vacía fuera de rango.
+PASS HTTP 200: ?q=PAGINACION%20estable%20EF07&sort=title&order=asc&page=2&size=10 / visitor
+PASS Totales calculados antes de paginación.
+PASS Página correcta o vacía fuera de rango.
+PASS HTTP 200: ?q=PAGINACION%20estable%20EF07&sort=title&order=asc&page=3&size=10 / visitor
+PASS Totales calculados antes de paginación.
+PASS Página correcta o vacía fuera de rango.
+PASS HTTP 200: ?q=PAGINACION%20estable%20EF07&sort=title&order=asc&page=4&size=10 / visitor
+PASS Totales calculados antes de paginación.
+PASS Página correcta o vacía fuera de rango.
+PASS Empate ordenado por UUID textual en asc
+PASS HTTP 200: ?q=PAGINACION%20estable%20EF07&sort=title&order=desc&page=1&size=10 / visitor
+PASS Totales calculados antes de paginación.
+PASS Página correcta o vacía fuera de rango.
+PASS HTTP 200: ?q=PAGINACION%20estable%20EF07&sort=title&order=desc&page=2&size=10 / visitor
+PASS Totales calculados antes de paginación.
+PASS Página correcta o vacía fuera de rango.
+PASS HTTP 200: ?q=PAGINACION%20estable%20EF07&sort=title&order=desc&page=3&size=10 / visitor
+PASS Totales calculados antes de paginación.
+PASS Página correcta o vacía fuera de rango.
+PASS HTTP 200: ?q=PAGINACION%20estable%20EF07&sort=title&order=desc&page=4&size=10 / visitor
+PASS Totales calculados antes de paginación.
+PASS Página correcta o vacía fuera de rango.
+PASS Empate ordenado por UUID textual en desc
+PASS HTTP 200: ?page=9007199254740991&size=1 / visitor
+PASS HTTP 400: ?page=0 / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?page=01 / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?size=51 / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?page=9007199254740991&size=50 / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?sort=email / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?order=ASC / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?state=archived / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?type=otro / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?hasSpaces=yes / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?ownerId=mal / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?skill=mal / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?category=Bad_ID / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?q=x / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?q=uno&q=dos / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?q[$ne]=x / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?visibility=private / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: ?from=2026-11-03 / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: /invalido / owner
+PASS Error con envelope contractual.
+PASS HTTP 400: /invalido?extra=1 / visitor
+PASS Error con envelope contractual.
+PASS HTTP 404: /1d1d5772-8f51-45dd-9886-ed4f51baa563 / visitor
+PASS Error con envelope contractual.
+PASS HTTP 400: /357444ab-1074-4ab3-9679-c040baae4620?extra=1 / owner
+PASS Error con envelope contractual.
+PASS HTTP 401:  / invalid
+PASS Error con envelope contractual.
+PASS HTTP 401: /invalido / invalid
+PASS Error con envelope contractual.
+PASS HTTP 401:  / inactive
+PASS Error con envelope contractual.
+PASS HTTP 401: /invalido / inactive
+PASS Error con envelope contractual.
+PASS HTTP 401:  / expired
+PASS Error con envelope contractual.
+PASS HTTP 401: /invalido / expired
+PASS Error con envelope contractual.
+PASS HTTP 401:  / revoked
+PASS Error con envelope contractual.
+PASS HTTP 401: /invalido / revoked
+PASS Error con envelope contractual.
+PASS HTTP 401:  / empty
+PASS Error con envelope contractual.
+PASS HTTP 401: /invalido / empty
+PASS Error con envelope contractual.
+PASS HTTP 200: ?q=Matriz%20EF07&hasSpaces=false&sort=memberCount&size=2 / outsider
+PASS Sesión/count/SELECT paginado: tres comandos, sin N+1.
+OK EF07 HTTP/SQL: 111 respuestas verificadas; permisos, estados, filtros, búsquedas, capacidades y paginación reales.
+PASS Limpieza exacta: ocho iniciativas seed, doce periodos, cinco solicitudes y cero sesiones.

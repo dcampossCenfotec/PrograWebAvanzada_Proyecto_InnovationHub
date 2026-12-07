@@ -20,7 +20,7 @@
 
 El 4 de diciembre de 2026 se aprobó migrar **registro/login, iniciativas (A) y solicitudes de participación (B)** a ASP.NET Core, EF Core y SQL Server, con autorización completa y el React del Avance 2 sin cambios de código. Se incluyen las rutas auxiliares que necesitan sus pantallas. La entrega es el **9 de diciembre de 2026, 23:55, Costa Rica**.
 
-**Estado actual:** .NET tiene cinco migraciones y conserva el modelo relacional original. EF03–06 completaron infraestructura HTTP, reconstrucción/cuentas SQL, autenticación y perfiles/catálogos. EF07 añade catálogo, iniciativas propias y detalle con visibilidad, proyección segura, filtros/paginación SQL y orden compatible con Express; se verificaron 111 HTTP/SQL + 111 comparaciones con Express/Mongo, regresiones y React real con capturas. EF08 completa creación/edición transaccional: 100 HTTP/SQL, 94 comparaciones exactas con Express/Mongo y seis capturas React; quinta migración para claves internas de etiquetas Unicode. Archivo/borrado sigue en EF09; solicitudes/equipo en EF12–14. El trabajo conservado de una versión anterior de Tarea 3 nunca fue evaluado ni necesario para su consigna verdadera; se reutiliza por utilidad técnica.
+**Estado actual:** .NET tiene cinco migraciones y conserva el modelo relacional original. EF03–06 completaron infraestructura HTTP, reconstrucción/cuentas SQL, autenticación y perfiles/catálogos. EF07 añade catálogo, iniciativas propias y detalle con visibilidad, proyección segura, filtros/paginación SQL y orden compatible con Express; se verificaron 111 HTTP/SQL + 111 comparaciones con Express/Mongo, regresiones y React real con capturas. EF08 completa creación/edición transaccional: 100 HTTP/SQL, 94 comparaciones exactas con Express/Mongo y seis capturas React; quinta migración para claves internas de etiquetas Unicode. EF09 implementa archivo/borrado independientes: 79 HTTP/SQL y 73 comparaciones exactas aprobadas; su recorrido React/capturas está pendiente por indisponibilidad del host del navegador. Solicitudes/equipo siguen en EF12–14. El trabajo conservado de una versión anterior de Tarea 3 nunca fue evaluado ni necesario para su consigna verdadera; se reutiliza por utilidad técnica.
 
 Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la aclaración comunicada por Daniel, las respuestas y screenshots sustituyen presentación/defensa. El código debe comprobarse y la evidencia debe obtenerse realmente; no se consideran aprobadas las funciones por estar planificadas.
 
@@ -28,7 +28,7 @@ Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la ac
 | --- | --- |
 | [Plan de entrega final](docs/plan-entrega-final.md) | 17 commits, distribución, dependencias, cambios, pruebas y checklist |
 | [Matriz de evaluación](docs/matriz-evaluacion-entrega-final.md) | 13 criterios, instrucciones adicionales y evidencias |
-| [Handoff para Francisco](docs/handoff-francisco-entrega-final.md) | Guía inicial, recepción y prompts; se completa al terminar Daniel |
+| Handoff para Francisco (entrega personal) | Archivo externo al repositorio; Daniel lo comparte por separado |
 | [Consigna final conservada](docs/fuentes/consigna-entrega-final.md) | Texto por páginas, procedencia y aclaraciones separadas |
 | [Verificación EF03](docs/evidencias/entrega-final/ef03-verificacion.md) | Capas, JSON, errores, CORS y resultados HTTP realmente ejecutados |
 | [SQL y cuentas demo](docs/datos-sql-entrega-final.md) | Bases finales, comandos, resultados esperados y configuración privada |
@@ -41,6 +41,8 @@ Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la ac
 | [Verificación EF07](docs/evidencias/entrega-final/ef07-verificacion.md) | 111 HTTP/SQL, 111 comparaciones, reconstrucción y nueve capturas genuinas |
 | [Crear y editar iniciativas .NET](docs/iniciativas-escrituras-net.md) | Body, validaciones, transacciones, Revision y quinta migración |
 | [Verificación EF08](docs/evidencias/entrega-final/ef08-verificacion.md) | HTTP/SQL, paridad, seis capturas, regresiones y limpieza real |
+| [Archivo y eliminación .NET](docs/iniciativas-archivo-net.md) | Acciones independientes, historia, concurrencia y recorrido React pendiente |
+| [Verificación EF09](docs/evidencias/entrega-final/ef09-verificacion.md) | 79 HTTP/SQL, 73 paridad, regresiones y bloqueo visual registrado |
 | [Contrato HTTP](docs/api-contract.md) | Referencia que permanece sin cambios |
 | [Modelo de datos](docs/modelo-datos.md) | Persistencia existente y sección relacional |
 
