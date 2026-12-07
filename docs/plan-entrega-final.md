@@ -79,7 +79,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | EF07 Consultas de iniciativas | Daniel | EF06 | Implementada y verificada: 111 HTTP/SQL + 111 paridad, cuatro migraciones/backfill, regresiones y React real |
 | EF08 Crear y editar iniciativas | Daniel | EF07 | Implementada y verificada: 100 HTTP/SQL, 94 paridad, quinta migración, regresiones y seis capturas React |
 | EF09 Archivar y eliminar | Daniel | EF08 | Backend verificado: 79 HTTP/SQL + 73 paridad y regresiones; cierre React bloqueado por host del navegador |
-| EF10 Respuestas y capturas | Daniel | EF09 | Pendiente |
+| EF10 Respuestas y capturas | Daniel | EF09 backend | Cinco respuestas documentadas; 18 extractos y capturas auténticas EF07/EF08 verificadas; EF09 visual sigue pendiente |
 | EF11 Handoff ejecutable | Daniel | EF10 | Guía inicial preparada; recepción técnica pendiente |
 | EF12 Consultas de solicitudes | Francisco | EF11 | Pendiente |
 | EF13 Enviar, editar y cancelar | Francisco | EF12 | Pendiente |
@@ -295,16 +295,18 @@ Cambios: crear docs/respuestas.md y docs/capturas/entrega-final con contenido re
 
 Pruebas y checklist:
 
-- [ ] P1 recorre controlador → servicio → contexto/entidad → DTO → HTTP.
-- [ ] P2 relaciona migración/tabla, entidades/contexto, consulta, SQL real y momento de ejecución; explica tracking y SaveChangesAsync.
-- [ ] P3 compara entidad y records de una misma ruta, mapping, campos distintos y riesgos de exponer entidades.
-- [ ] P4 muestra dos records reales, miembros posicionales, igualdad/inmutabilidad superficial y motivo de clases para entidades EF.
-- [ ] P5 compara la misma operación de ambos servidores y una relación Mongo/SQL con ganancias y costos concretos.
-- [ ] Fragmentos coinciden con repositorio; capturas legibles muestran fuentes y comportamiento reales.
-- [ ] Capturas no incluyen secretos, hashes ni Authorization completo.
-- [ ] No sustituir explicación/código por un diagrama ER ni por screenshots aislados.
+- [x] P1 recorre controlador → servicio → contexto/entidad → DTO → HTTP.
+- [x] P2 relaciona migración/tabla, entidades/contexto, consulta, SQL real y momento de ejecución; explica tracking y SaveChangesAsync.
+- [x] P3 compara entidad y records de una misma ruta, mapping, campos distintos y riesgos de exponer entidades.
+- [x] P4 muestra dos records reales, miembros posicionales, igualdad/inmutabilidad superficial y motivo de clases para entidades EF.
+- [x] P5 compara la misma operación de ambos servidores y una relación Mongo/SQL con ganancias y costos concretos.
+- [x] Fragmentos coinciden con repositorio; capturas legibles muestran fuentes y comportamiento reales.
+- [x] Capturas no incluyen secretos, hashes ni Authorization completo.
+- [x] No sustituir explicación/código por un diagrama ER ni por screenshots aislados.
 
-README: enlaces a respuestas y ubicación de evidencia, solo cuando esos archivos existan.
+Resultado: docs/respuestas.md contiene las cinco respuestas con 18 extractos contrastados por archivo/línea/SHA-256 y capturas funcionales auténticas EF07/EF08. No hay nuevas capturas EF09 porque el host de navegador sigue indisponible. Su recorrido permanece abierto en EF09/aceptación final; no se sustituye por imágenes artificiales. [Control documental](evidencias/entrega-final/ef10-verificacion.log). Francisco revisa la vigencia en EF16.
+
+README: enlaces a respuestas y ubicación de evidencia existentes.
 
 ### EF11 — Handoff técnico de Daniel
 

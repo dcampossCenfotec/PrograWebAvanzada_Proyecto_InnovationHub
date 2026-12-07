@@ -43,6 +43,7 @@ Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la ac
 | [Verificación EF08](docs/evidencias/entrega-final/ef08-verificacion.md) | HTTP/SQL, paridad, seis capturas, regresiones y limpieza real |
 | [Archivo y eliminación .NET](docs/iniciativas-archivo-net.md) | Acciones independientes, historia, concurrencia y recorrido React pendiente |
 | [Verificación EF09](docs/evidencias/entrega-final/ef09-verificacion.md) | 79 HTTP/SQL, 73 paridad, regresiones y bloqueo visual registrado |
+| [Cinco respuestas](docs/respuestas.md) | Arquitectura, EF, DTO, records y comparación con código/capturas reales |
 | [Contrato HTTP](docs/api-contract.md) | Referencia que permanece sin cambios |
 | [Modelo de datos](docs/modelo-datos.md) | Persistencia existente y sección relacional |
 

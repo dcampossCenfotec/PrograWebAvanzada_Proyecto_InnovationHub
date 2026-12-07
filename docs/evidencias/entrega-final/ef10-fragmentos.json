@@ -1,0 +1,128 @@
+[
+  {
+    "id": "F01",
+    "file": "servidor-net/Controllers/InitiativesController.cs",
+    "line": 20,
+    "lines": 6,
+    "sha256": "6c0d2aece566c2dcdc6c4f40879e6211247587204426a6a22f7b0fd7cb41b545"
+  },
+  {
+    "id": "F02",
+    "file": "servidor-net/Servicios/InitiativeWritesService.cs",
+    "line": 30,
+    "lines": 7,
+    "sha256": "88f4291ad03194a116f1e70c32e3d51f654e7abbb6591da8a4dba597b2a25ac1"
+  },
+  {
+    "id": "F03",
+    "file": "servidor-net/Datos/InnovationHubContext.cs",
+    "line": 15,
+    "lines": 2,
+    "sha256": "86be055c9ea0c251c7213be5ecce6bb63d682266c55e480f457a43e1676fb7dc"
+  },
+  {
+    "id": "F04",
+    "file": "servidor-net/Dtos/InitiativeDtos.cs",
+    "line": 21,
+    "lines": 1,
+    "sha256": "8e85c596c4e6259ced446e1eddaa014e0a8f2b98737a6e3ee5b1138eadb42ccb"
+  },
+  {
+    "id": "F05",
+    "file": "servidor-net/Migrations/20261113021734_InicialUsuariosIniciativas.cs",
+    "line": 216,
+    "lines": 15,
+    "sha256": "faa288c8d248f0f206474a10434ddf33171396e62cc98a6710f2b9eb886b531f"
+  },
+  {
+    "id": "F06",
+    "file": "servidor-net/Modelos/InitiativeSkill.cs",
+    "line": 3,
+    "lines": 8,
+    "sha256": "e4f6aa178b05375a8140544a5df5a40b881bd6119a733bf5694398e1f3c4d1e7"
+  },
+  {
+    "id": "F07",
+    "file": "servidor-net/Servicios/InitiativeQueriesService.cs",
+    "line": 59,
+    "lines": 4,
+    "sha256": "b94d81c2dce37b6e65f4113dccd1cbee030b9af04926d5124ca94be586d30c38"
+  },
+  {
+    "id": "F08",
+    "file": "servidor-net/Servicios/InitiativeQueriesService.cs",
+    "line": 95,
+    "lines": 3,
+    "sha256": "43ba7132a4a1234d063aa1e744980c8e7465619586461d7ce9ed46c1738f7faf"
+  },
+  {
+    "id": "F09",
+    "file": "servidor-net/Servicios/InitiativeWritesService.cs",
+    "line": 59,
+    "lines": 5,
+    "sha256": "64f3ae12618b2683d85bb74347c152f6702c80b8dc393cd1778d2f047c8587d7"
+  },
+  {
+    "id": "F10",
+    "file": "docs/evidencias/entrega-final/ef08-escritura.sql",
+    "line": 18,
+    "lines": 3,
+    "sha256": "d6c6c4eb95dc695ea6d10f272add846771b9d0fde85bb7f7472527729c6b4deb"
+  },
+  {
+    "id": "F11",
+    "file": "servidor-net/Modelos/Initiative.cs",
+    "line": 5,
+    "lines": 9,
+    "sha256": "e13f96ee1817d93dec7ae8d043a684ab28836532f47ea1a4b59a8a09ced0359e"
+  },
+  {
+    "id": "F12",
+    "file": "servidor-net/Dtos/InitiativeWriteDtos.cs",
+    "line": 15,
+    "lines": 1,
+    "sha256": "9a075e550cded687ff771902102b0674ae09ef437a70ac0ccaf915bcb986cbe4"
+  },
+  {
+    "id": "F13",
+    "file": "servidor-net/Dtos/InitiativeDtos.cs",
+    "line": 10,
+    "lines": 10,
+    "sha256": "421181d3556e74f8d6932b2c58cff86955b42598d0983eeff6908e7a9ce5222d"
+  },
+  {
+    "id": "F14",
+    "file": "servidor-net/Servicios/InitiativeQueriesService.cs",
+    "line": 104,
+    "lines": 7,
+    "sha256": "043cda1dc188f33e89e45602c3895df2132f787f8492a90d9cc3f6e68f90ea26"
+  },
+  {
+    "id": "F15",
+    "file": "servidor-net/Dtos/InitiativeDtos.cs",
+    "line": 5,
+    "lines": 1,
+    "sha256": "7e194be79e56c5315a113107ea19c12ca5bf61f1ec3b915b12351921327d778a"
+  },
+  {
+    "id": "F16",
+    "file": "servidor-js/src/controllers/initiatives.controller.js",
+    "line": 57,
+    "lines": 7,
+    "sha256": "24c0e5ca3658734d272453ec9b457ef566dfa22a7d071e7f3a3515f32fbd5254"
+  },
+  {
+    "id": "F17",
+    "file": "servidor-js/src/repositories/initiatives.repository.js",
+    "line": 11,
+    "lines": 6,
+    "sha256": "9941e0c7f527d59227dc4a8fd7d262a10c0a0b8fd68c6f976172e0290b596ea6"
+  },
+  {
+    "id": "F18",
+    "file": "servidor-js/src/models/initiative.models.js",
+    "line": 16,
+    "lines": 5,
+    "sha256": "c31d94dc3c0a506ecedd944d26cd2220581fa1789ea2338843e2c6bfdcad9438"
+  }
+]

@@ -1,0 +1,7 @@
+PASS 18 fragmentos contrastados con fuente publicada: ruta, línea, longitud y SHA-256.
+PASS Código de los bloques idéntico; solo dedent y saltos de argumentos declarados.
+PASS Cinco respuestas cubren arquitectura, EF, DTO, records y comparación de servidores/bases.
+PASS Enlaces relativos existentes y capturas EF07/EF08 auténticas contrastadas por SHA-256.
+PASS Cuatro capturas funcionales incrustadas; otras enlazadas con procedencia explícita.
+PENDIENTE capturas/recorrido de archivo y eliminación EF09 por host de navegador no disponible.
+No se afirma que el CRUD B ni la aceptación integral de la entrega estén terminados.
