@@ -448,7 +448,7 @@ Unicidad: PK `(InitiativeId, SkillId)` y `(InitiativeId, Position)`. Índice ord
 | InitiativeId | uniqueidentifier | N | PK compuesta y FK Initiatives.Id. |
 | Position | int | N | PK compuesta; CHECK 0–9. |
 | Value | nvarchar(40) | N | Texto presentado; CHECK longitud 1–40. |
-| NormalizedValue | nvarchar(40) | N | Sin diacríticos y minúsculas; CHECK longitud 1–40. |
+| NormalizedValue | nvarchar(161) | N | Clave interna: NFD/Diacritic/minúsculas + terminador U+0001 en escrituras EF08; CHECK 1–161. HasData conserva sus claves previas. |
 
 Unicidad: PK `(InitiativeId, Position)` y `(InitiativeId, NormalizedValue)`. No se copian competencias en etiquetas: son conceptos distintos.
 
@@ -638,3 +638,9 @@ Las bases finales tienen cuatro migraciones: las dos originales intactas más `2
 La búsqueda usa columnas BIN2 ya normalizadas, porque CI_AI iguala letras que Express distingue. El orden por título usa varbinary UTF-8 y desempate por UUID textual. No se ordena una página en memoria. No se añadió un índice físico a esas cuatro columnas: SearchIndex es el nombre de la migración de datos derivados, no una afirmación de búsqueda indexada eficiente; Contains y los conteos correlacionados pueden requerir recorridos para volúmenes grandes. La prueba acredita filtrado/orden/página SQL y ausencia de N+1, no un benchmark de escalabilidad.
 
 Se verificaron actualización desde dos migraciones, seed editado/fila no seed, idempotencia y huella de todos los campos originales de las 14 tablas en Baseline/Dev. Las históricas continúan con sus dos migraciones. [Guía](iniciativas-consultas-net.md) y [evidencia](evidencias/entrega-final/ef07-verificacion.md).
+
+## Actualización final EF08: clave de etiquetas y escritura
+
+La quinta migración `20261207034529_ExpandInitiativeTagKey` amplía solo InitiativeTags.NormalizedValue y su CHECK, sin cambiar valores existentes ni las cuatro migraciones anteriores. Value sigue en nvarchar(40). Las nuevas escrituras usan InitiativeSearch.TagKey: normalización más un terminador U+0001 para conservar igualdad exacta pese al relleno de espacios finales de SQL, admitir claves normalizadas vacías y expansiones NFD. Las listas se reemplazan completas en la misma transacción, sin mezclar claves nuevas/antiguas de una iniciativa.
+
+POST crea iniciativa publicada, M:N ordenada, etiquetas, periodo activo y evento joined del propietario de sesión. PUT con tracking escribe primero la revisión común y después reemplaza las listas en tres fases atómicas, conserva estado/proyecto/equipo y actualiza los cuatro derivados de búsqueda. Archivo y eliminación siguen en EF09. [Guía EF08](iniciativas-escrituras-net.md).

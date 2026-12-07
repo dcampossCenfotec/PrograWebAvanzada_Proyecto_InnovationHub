@@ -30,7 +30,7 @@ La actualización carga la entidad con tracking y listas, modifica campos y llam
 
 Usar la configuración privada y arranque de la [guía auth](autenticacion-net.md) y las bases de la [guía SQL](datos-sql-entrega-final.md). API http://127.0.0.1:5080, React http://localhost:5173. No modificar .env ni usar mock como evidencia de .NET.
 
-Desde servidor-net, con Final_Test limpia (cuatro migraciones vigentes tras EF07, cinco usuarios sin hashes y cero sesiones):
+Desde servidor-net, con Final_Test limpia (cinco migraciones vigentes tras EF08, cinco usuarios sin hashes y cero sesiones):
 
 ```sh
 dotnet restore ../pruebas/servidor-net-perfiles/InnovationHub.VerificacionPerfiles.csproj --locked-mode
@@ -70,4 +70,4 @@ Esperado verify confirma campos/listas en SQL y dos sesiones revocadas; cleanup 
 
 ProfilePages y UserDirectoryPage cargan solo las primeras 50 competencias del cliente heredado. El formulario de iniciativas sí recorre totalPages y fue verificado con 65. No se presenta la prueba del formulario como carga completa del perfil/directorio. Resolver este límite exige una decisión sobre la restricción de conservar React; no se cambió el cliente ni se excedió size=50 en la API.
 
-Escrituras de iniciativas (EF08–09), solicitudes/equipo (EF12–14), formulario de solicitud con la competencia recién guardada y paridad exhaustiva (EF15) siguen pendientes. Guardar una competencia en el perfil deja sus datos listos, pero no demuestra todavía el flujo completo de solicitud AU06.
+Archivo/eliminación de iniciativas (EF09), solicitudes/equipo (EF12–14), formulario de solicitud con la competencia recién guardada y paridad exhaustiva (EF15) siguen pendientes. Guardar una competencia en el perfil deja sus datos listos, pero no demuestra todavía el flujo completo de solicitud AU06.

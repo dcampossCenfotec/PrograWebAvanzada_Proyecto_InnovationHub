@@ -26,10 +26,10 @@ internal static class UpgradeAudit
         builder.InitialCatalog=target;var connection=builder.ConnectionString;
         await using var db=new InnovationHubContext(new DbContextOptionsBuilder<InnovationHubContext>().UseSqlServer(connection).Options);
         var expected=db.Database.GetMigrations().ToArray();var applied=(await db.Database.GetAppliedMigrationsAsync()).ToArray();
-        Require(expected.Length==4&&applied.Length is 2 or 3 or 4&&expected.Take(applied.Length).SequenceEqual(applied),"Historial conocido antes de actualizar.");
+        Require(expected.Length==5&&applied.Length is 2 or 3 or 4 or 5&&expected.Take(applied.Length).SequenceEqual(applied),"Historial conocido antes de actualizar.");
         var before=await Fingerprint(connection);Console.WriteLine("ORIGINAL_DATA_BEFORE "+target+" "+before);
         await db.Database.MigrateAsync();var filled=await InitiativeSearchBackfill.RunAsync(db);
-        Require((await db.Database.GetAppliedMigrationsAsync()).SequenceEqual(expected),"Cuatro migraciones aplicadas, sin alterar las anteriores.");
+        Require((await db.Database.GetAppliedMigrationsAsync()).SequenceEqual(expected),"Cinco migraciones aplicadas, sin alterar las anteriores.");
         var after=await Fingerprint(connection);Require(before==after,"Todos los datos originales de las 14 tablas conservados; solo campos derivados/historial nuevo cambian.");
         Require(!await db.Initiatives.AnyAsync(i=>i.TitleNormalized==null||i.PublicSearchText==null||i.SearchText==null||i.TitleSortKey==null),"Ninguna iniciativa sin índice derivado.");
         var entries=await db.Initiatives.AsNoTracking().Include(i=>i.Tags).AsSplitQuery().ToListAsync();

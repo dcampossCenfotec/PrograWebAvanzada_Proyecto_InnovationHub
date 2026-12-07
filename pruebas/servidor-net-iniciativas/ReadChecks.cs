@@ -20,7 +20,7 @@ internal static class ReadChecks
     internal static async Task RunAsync(string connection,IConfiguration config,string[] args)
     {
         await using var db=new InnovationHubContext(new DbContextOptionsBuilder<InnovationHubContext>().UseSqlServer(connection).Options);
-        Require((await db.Database.GetAppliedMigrationsAsync()).SequenceEqual(db.Database.GetMigrations()),"Cuatro migraciones aplicadas.");
+        Require((await db.Database.GetAppliedMigrationsAsync()).SequenceEqual(db.Database.GetMigrations()),"Migraciones vigentes completas.");
         Require(await db.Users.CountAsync()==5&&await db.Sessions.CountAsync()==0&&await db.Initiatives.CountAsync()==8
             &&!await db.Users.AnyAsync(u=>u.PasswordHash!=null),"Test limpio para datos efímeros.");
         var owner=Guid.Parse("11111111-1111-4111-8111-111111111111");var member=Guid.Parse("55555555-5555-4555-8555-555555555555");

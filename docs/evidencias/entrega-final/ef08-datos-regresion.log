@@ -1,0 +1,182 @@
+PASS scrypt: Express valida .NET, .NET valida Express, Unicode/espacios, sal aleatoria y entradas inválidas.
+INFO comparación histórica adicional activada mediante --verify-legacy.
+FINAL_TARGET InnovationHub_Final_Dev; conexión sin abrir.
+FINAL_TARGET InnovationHub_Final_Baseline; conexión sin abrir.
+FINAL_TARGET InnovationHub_Final_Test; conexión sin abrir.
+Unhandled exception. System.InvalidOperationException: Perfil final inválido: usar demo, baseline o test.
+   at InnovationHub.ServidorNet.Datos.FinalDatabaseTarget.Select(String connectionString, String profile, Boolean development) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-net/Datos/FinalDatabaseTarget.cs:line 19
+   at Program.<Main>$(String[] args) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-net/Program.cs:line 25
+   at Program.<Main>(String[] args)
+El borrado exige Final_Test y --confirm=InnovationHub_Final_Test.
+El borrado exige Final_Test y --confirm=InnovationHub_Final_Test.
+Unhandled exception. System.InvalidOperationException: Los perfiles finales locales requieren Development.
+   at InnovationHub.ServidorNet.Datos.FinalDatabaseTarget.Select(String connectionString, String profile, Boolean development) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-net/Datos/FinalDatabaseTarget.cs:line 15
+   at Program.<Main>$(String[] args) in /Users/danielcampos/Documents/Universidad/Progra Web Avanzada/Proyecto/PrograWebAvanzada_Proyecto_InnovationHub/servidor-net/Program.cs:line 25
+   at Program.<Main>(String[] args)
+PASS guardas: perfiles exactos, Development, confirmación y rechazo de borrado de Dev.
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+MIGRATED InnovationHub_Final_Baseline; cinco migraciones aplicadas; índices normalizados rellenados: 0.
+SNAPSHOT InnovationHub_Final_Baseline C76FD72AAB02331D70FE3E5109CFCBD133061A09D2A2EE172768BEDFB59B3627
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+MIGRATED InnovationHub_Final_Baseline; cinco migraciones aplicadas; índices normalizados rellenados: 0.
+Destino permitido: InnovationHub_Final_Baseline. No se ha ejecutado ninguna consulta.
+PASS: siembra completa del núcleo (74 filas, 9 tablas).
+PASS: competencias M:N, nivel y orden persistidos.
+PASS: correo duplicado rechazado por SQL Server (2601).
+PASS: referencia a propietario inexistente rechazado por SQL Server (547).
+PASS: nivel inválido rechazado por SQL Server (547).
+PASS: visibilidad inválida rechazado por SQL Server (547).
+PASS: enum distingue mayúsculas rechazado por SQL Server (547).
+PASS: título demasiado largo rechazado por SQL Server (2628).
+PASS: título demasiado corto rechazado por SQL Server (547).
+PASS: estimado fuera de rango rechazado por SQL Server (547).
+PASS: misma competencia duplicada rechazado por SQL Server (2627).
+PASS: posición repetida rechazado por SQL Server (2601).
+PASS: máximo de competencias por posiciones rechazado por SQL Server (547).
+PASS: nombre normalizado de catálogo duplicado rechazado por SQL Server (2601).
+PASS: interés duplicado por clave normalizada rechazado por SQL Server (2601).
+PASS: catálogo referenciado protegido al borrar rechazado por SQL Server (547).
+PASS: fechas de sesión incoherentes rechazado por SQL Server (547).
+PASS: límite mínimo UTF-16 aceptado sin perder Unicode.
+PASS: Cascade elimina listas propias del usuario temporal sin eliminar competencias.
+OK T3B-02: siembra, M:N, 15 rechazos esperados, Unicode y borrado; cambios revertidos.
+PASS: dominio completo, 107 filas; proyecto comparte equipo, estimación flexible e historial.
+PASS: dos solicitudes pendientes rechazado por SQL Server (2601).
+PASS: dos periodos activos simultáneos rechazado por SQL Server (2601).
+PASS: estado de solicitud inválido rechazado por SQL Server (547).
+PASS: aceptación sin fecha de decisión rechazado por SQL Server (547).
+PASS: retiro sin fecha rechazado por SQL Server (547).
+PASS: solicitud de origen de otra persona o iniciativa rechazado por SQL Server (547).
+PASS: una solicitud aceptada no crea dos periodos rechazado por SQL Server (2601).
+PASS: tipo de evento inválido rechazado por SQL Server (547).
+PASS: actor de evento inexistente rechazado por SQL Server (547).
+PASS: iniciativa con historia protegida rechazado por SQL Server (547).
+PASS: periodo con eventos protegido rechazado por SQL Server (547).
+PASS: segundo proyecto para la misma iniciativa rechazado por SQL Server (2601).
+PASS: estado de proyecto inválido rechazado por SQL Server (547).
+PASS: fecha final anterior al inicio rechazado por SQL Server (547).
+PASS: fecha calendario inexistente rechazado por SQL Server (241).
+PASS: tecnología repetida por clave normalizada rechazado por SQL Server (2601).
+PASS: posición de tecnología fuera del máximo rechazado por SQL Server (547).
+PASS: solicitudes históricas repetidas permitidas sin perder intentos previos.
+PASS: reincorporación con otro ID tras conversión; equipo vinculado crece y conserva historia.
+OK T3B-03: 14 tablas, 107 filas, 17 rechazos adicionales y reincorporación verificada; sin cambios persistentes.
+SNAPSHOT InnovationHub_Final_Baseline C76FD72AAB02331D70FE3E5109CFCBD133061A09D2A2EE172768BEDFB59B3627
+Las credenciales demo solo se inicializan en Final_Dev o Final_Test.
+SNAPSHOT InnovationHub_Final_Baseline C76FD72AAB02331D70FE3E5109CFCBD133061A09D2A2EE172768BEDFB59B3627
+RESET InnovationHub_Final_Test; solo base desechable.
+ABSENT InnovationHub_Final_Test
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261113021734_InicialUsuariosIniciativas'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261113035919_AgregarSolicitudesEquiposProyectos'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261204233733_InitiativeSearchIndex'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261205000907_InitiativeTitleSortKey'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261207034529_ExpandInitiativeTagKey'.
+MIGRATED InnovationHub_Final_Test; cinco migraciones aplicadas; índices normalizados rellenados: 0.
+SNAPSHOT InnovationHub_Final_Test C76FD72AAB02331D70FE3E5109CFCBD133061A09D2A2EE172768BEDFB59B3627
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+MIGRATED InnovationHub_Final_Test; cinco migraciones aplicadas; índices normalizados rellenados: 0.
+Destino permitido: InnovationHub_Final_Test. No se ha ejecutado ninguna consulta.
+PASS: siembra completa del núcleo (74 filas, 9 tablas).
+PASS: competencias M:N, nivel y orden persistidos.
+PASS: correo duplicado rechazado por SQL Server (2601).
+PASS: referencia a propietario inexistente rechazado por SQL Server (547).
+PASS: nivel inválido rechazado por SQL Server (547).
+PASS: visibilidad inválida rechazado por SQL Server (547).
+PASS: enum distingue mayúsculas rechazado por SQL Server (547).
+PASS: título demasiado largo rechazado por SQL Server (2628).
+PASS: título demasiado corto rechazado por SQL Server (547).
+PASS: estimado fuera de rango rechazado por SQL Server (547).
+PASS: misma competencia duplicada rechazado por SQL Server (2627).
+PASS: posición repetida rechazado por SQL Server (2601).
+PASS: máximo de competencias por posiciones rechazado por SQL Server (547).
+PASS: nombre normalizado de catálogo duplicado rechazado por SQL Server (2601).
+PASS: interés duplicado por clave normalizada rechazado por SQL Server (2601).
+PASS: catálogo referenciado protegido al borrar rechazado por SQL Server (547).
+PASS: fechas de sesión incoherentes rechazado por SQL Server (547).
+PASS: límite mínimo UTF-16 aceptado sin perder Unicode.
+PASS: Cascade elimina listas propias del usuario temporal sin eliminar competencias.
+OK T3B-02: siembra, M:N, 15 rechazos esperados, Unicode y borrado; cambios revertidos.
+PASS: dominio completo, 107 filas; proyecto comparte equipo, estimación flexible e historial.
+PASS: dos solicitudes pendientes rechazado por SQL Server (2601).
+PASS: dos periodos activos simultáneos rechazado por SQL Server (2601).
+PASS: estado de solicitud inválido rechazado por SQL Server (547).
+PASS: aceptación sin fecha de decisión rechazado por SQL Server (547).
+PASS: retiro sin fecha rechazado por SQL Server (547).
+PASS: solicitud de origen de otra persona o iniciativa rechazado por SQL Server (547).
+PASS: una solicitud aceptada no crea dos periodos rechazado por SQL Server (2601).
+PASS: tipo de evento inválido rechazado por SQL Server (547).
+PASS: actor de evento inexistente rechazado por SQL Server (547).
+PASS: iniciativa con historia protegida rechazado por SQL Server (547).
+PASS: periodo con eventos protegido rechazado por SQL Server (547).
+PASS: segundo proyecto para la misma iniciativa rechazado por SQL Server (2601).
+PASS: estado de proyecto inválido rechazado por SQL Server (547).
+PASS: fecha final anterior al inicio rechazado por SQL Server (547).
+PASS: fecha calendario inexistente rechazado por SQL Server (241).
+PASS: tecnología repetida por clave normalizada rechazado por SQL Server (2601).
+PASS: posición de tecnología fuera del máximo rechazado por SQL Server (547).
+PASS: solicitudes históricas repetidas permitidas sin perder intentos previos.
+PASS: reincorporación con otro ID tras conversión; equipo vinculado crece y conserva historia.
+OK T3B-03: 14 tablas, 107 filas, 17 rechazos adicionales y reincorporación verificada; sin cambios persistentes.
+SNAPSHOT InnovationHub_Final_Test C76FD72AAB02331D70FE3E5109CFCBD133061A09D2A2EE172768BEDFB59B3627
+Configura Demo:Password en User Secrets (10–128 caracteres, letra y número).
+SNAPSHOT InnovationHub_Final_Test C76FD72AAB02331D70FE3E5109CFCBD133061A09D2A2EE172768BEDFB59B3627
+DEMO InnovationHub_Final_Test; credenciales inicializadas: 5; las existentes se conservan.
+VERIFIED_DEMO InnovationHub_Final_Test; sin imprimir credenciales ni hashes.
+SNAPSHOT InnovationHub_Final_Test 147905280B13AAA22CC29CC50A3348C893709F4AB637E7978A2B9007853D2B5B
+DEMO InnovationHub_Final_Test; credenciales inicializadas: 0; las existentes se conservan.
+SNAPSHOT InnovationHub_Final_Test 147905280B13AAA22CC29CC50A3348C893709F4AB637E7978A2B9007853D2B5B
+DEMO InnovationHub_Final_Test; credenciales inicializadas: 0; las existentes se conservan.
+SNAPSHOT InnovationHub_Final_Test 147905280B13AAA22CC29CC50A3348C893709F4AB637E7978A2B9007853D2B5B
+VERIFIED_DEMO InnovationHub_Final_Test; sin imprimir credenciales ni hashes.
+RESET InnovationHub_Final_Test; solo base desechable.
+ABSENT InnovationHub_Final_Test
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261113021734_InicialUsuariosIniciativas'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261113035919_AgregarSolicitudesEquiposProyectos'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261204233733_InitiativeSearchIndex'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261205000907_InitiativeTitleSortKey'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261207034529_ExpandInitiativeTagKey'.
+MIGRATED InnovationHub_Final_Test; cinco migraciones aplicadas; índices normalizados rellenados: 0.
+SNAPSHOT InnovationHub_Final_Test C76FD72AAB02331D70FE3E5109CFCBD133061A09D2A2EE172768BEDFB59B3627
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+MIGRATED InnovationHub_Final_Dev; cinco migraciones aplicadas; índices normalizados rellenados: 0.
+DEMO InnovationHub_Final_Dev; credenciales inicializadas: 0; las existentes se conservan.
+VERIFIED_DEMO InnovationHub_Final_Dev; sin imprimir credenciales ni hashes.
+SNAPSHOT InnovationHub_Final_Dev 0514427CBED1E7EBF0A2C689A764A05A994EF184FE9017AC1B478957BD5D73DF
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+MIGRATED InnovationHub_Final_Dev; cinco migraciones aplicadas; índices normalizados rellenados: 0.
+DEMO InnovationHub_Final_Dev; credenciales inicializadas: 0; las existentes se conservan.
+SNAPSHOT InnovationHub_Final_Dev 0514427CBED1E7EBF0A2C689A764A05A994EF184FE9017AC1B478957BD5D73DF
+Las comprobaciones estáticas rechazan la base demo.
+SNAPSHOT InnovationHub_Final_Dev 0514427CBED1E7EBF0A2C689A764A05A994EF184FE9017AC1B478957BD5D73DF
+SNAPSHOT InnovationHub_Final_Baseline C76FD72AAB02331D70FE3E5109CFCBD133061A09D2A2EE172768BEDFB59B3627
+PASS comparación histórica adicional: Dev permanece intacta.
+OK EF04: reconstrucción doble, migraciones/credenciales idempotentes, restricciones SQL y aislamiento.

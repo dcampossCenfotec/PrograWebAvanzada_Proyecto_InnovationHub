@@ -1,6 +1,6 @@
 # Innovation Hub — servidor .NET
 
-## Estado vigente: EF07 — consultas de iniciativas verificadas
+## Estado vigente: EF08 — creación y edición verificadas
 
 Las cuatro rutas auth están implementadas con controlador/servicios/records, filtro de sesión y SQL real. Tokens opacos, HMAC-SHA-256 con Token:Key privada, expiración, revocación y sesiones independientes. Se verificaron 51 respuestas HTTP más aserciones SQL, regresión 39 + 18 y recorrido real desde React con capturas.
 
@@ -8,11 +8,11 @@ Configurar Token:Key solo si falta mediante `python3 scripts/configure-token-key
 
 Registro/login ya inician sesión y /perfil carga y guarda mediante EF06. Catálogos públicos, directorio y perfiles propios/terceros están implementados; PUT reemplaza campos/listas de forma atómica y el correo de terceros no se expone. Ver [guía EF06](../docs/perfiles-catalogos-net.md) y [evidencia EF06](../docs/evidencias/entrega-final/ef06-verificacion.md): 87 HTTP/SQL, regresiones 51 + 39 + 18, seis capturas React y limpieza. Perfil/directorio heredados solo piden 50 competencias; el formulario de iniciativas sí carga todas.
 
-Catálogo, mine y detalle de iniciativas usan InitiativesController → IInitiativeQueriesService → SQL → records. Visibilidad, resumen restringido seguro, conteos activos, espacios max0, filtros y paginación SQL. [Guía EF07](../docs/iniciativas-consultas-net.md) y [evidencia](../docs/evidencias/entrega-final/ef07-verificacion.md): 111 HTTP/SQL, 111 comparaciones Express/Mongo, cuatro migraciones con backfill, regresiones y nueve capturas React. Creación/edición siguen en EF08, archivo/borrado en EF09 y solicitudes/equipo en EF12–14. React y contrato sin cambios.
+Catálogo, mine y detalle de iniciativas usan InitiativesController → IInitiativeQueriesService → SQL → records. Visibilidad, resumen restringido seguro, conteos activos, espacios max0, filtros y paginación SQL. [Guía EF07](../docs/iniciativas-consultas-net.md) y [evidencia](../docs/evidencias/entrega-final/ef07-verificacion.md): 111 HTTP/SQL, 111 comparaciones Express/Mongo, cuatro migraciones con backfill, regresiones y nueve capturas React. EF08 completa POST 201/Location y PUT 200 mediante IInitiativeWritesService, validaciones contractuales y transacciones: 100 HTTP/SQL, 94 comparaciones exactas, seis capturas React y limpieza comprobada. Ver [guía EF08](../docs/iniciativas-escrituras-net.md) y [evidencia](../docs/evidencias/entrega-final/ef08-verificacion.md). Archivo/borrado sigue en EF09 y solicitudes/equipo en EF12–14. React y contrato sin cambios.
 
 ## SQL y cuentas EF04 conservados
 
-EF04 separa `InnovationHub_Final_Dev`, `InnovationHub_Final_Baseline` e `InnovationHub_Final_Test`, preservando las bases históricas y las dos migraciones originales. EF07 suma dos migraciones de derivados internos, cuatro en las bases finales; usar migrate de la guía para aplicar también el backfill. El inicializador privado completa cinco hashes scrypt y no restablece contraseñas existentes. Cuatro cuentas activas y una inactiva; autenticación HTTP completada y verificada en EF05.
+EF04 separa `InnovationHub_Final_Dev`, `InnovationHub_Final_Baseline` e `InnovationHub_Final_Test`, preservando las bases históricas y las dos migraciones originales. EF07 suma dos migraciones de derivados internos, EF08 añade una quinta para ampliar solo la clave normalizada de etiquetas Unicode; usar migrate de la guía para aplicar también el backfill. El inicializador privado completa cinco hashes scrypt y no restablece contraseñas existentes. Cuatro cuentas activas y una inactiva; autenticación HTTP completada y verificada en EF05.
 
 **Usar la [guía SQL final](../docs/datos-sql-entrega-final.md)** para crear/migrar/inicializar y ver resultados esperados. Para la aplicación final, después de preparar demo:
 
@@ -26,7 +26,7 @@ La [evidencia EF04](../docs/evidencias/entrega-final/ef04-verificacion.md) regis
 
 ## Infraestructura EF03 conservada
 
-Se implementó la base de la entrega final: HealthController → IHealthService → HealthDto, resultados tipados, records de respuestas, errores JSON compartidos, X-Request-Id, parseo JSON y CORS explícito. Categorías se migró a CatalogsController en EF06 e iniciativas a InitiativesController en EF07; se retiró PublicReadEndpoints. Auth y perfiles/catálogos están implementados; escrituras de iniciativas y solicitudes siguen pendientes.
+Se implementó la base de la entrega final: HealthController → IHealthService → HealthDto, resultados tipados, records de respuestas, errores JSON compartidos, X-Request-Id, parseo JSON y CORS explícito. Categorías se migró a CatalogsController en EF06 e iniciativas a InitiativesController en EF07; se retiró PublicReadEndpoints. Auth y perfiles/catálogos están implementados; creación/edición de iniciativas está completada en EF08; archivo/borrado y solicitudes siguen pendientes.
 
 `Client:Origin` está en appsettings.json y usa por defecto `http://localhost:5173`. Para abrir React mediante `http://127.0.0.1:5173`, configurar ese origen exacto mediante `Client__Origin` o configuración local; no usar comodines. Sin Origin la API responde normalmente: CORS no sustituye autenticación.
 
@@ -65,7 +65,7 @@ Esperado: 39 y 18 comprobaciones aprobadas. El comparador usa las dependencias d
 
 ## Antecedentes técnicos conservados
 
-> Referencia histórica: las secciones siguientes reflejan el código de `49eadaf` y las pruebas de noviembre; no son instrucciones vigentes sobre las bases históricas con el código actual. El host actual tiene cuatro migraciones y lecturas nuevas: usar las guías finales enlazadas arriba y siempre `--final-database=demo` para HTTP. No ejecutar los antiguos database update/rebuild/read-contract sobre las bases históricas con esta versión. Esas bases se conservan con dos migraciones. El trabajo actual y sus verificaciones están en el [plan final](../docs/plan-entrega-final.md), [matriz](../docs/matriz-evaluacion-entrega-final.md) y [handoff](../docs/handoff-francisco-entrega-final.md).
+> Referencia histórica: las secciones siguientes reflejan el código de `49eadaf` y las pruebas de noviembre; no son instrucciones vigentes sobre las bases históricas con el código actual. El host actual tiene cinco migraciones, lecturas y creación/edición nuevas: usar las guías finales enlazadas arriba y siempre `--final-database=demo` para HTTP. No ejecutar los antiguos database update/rebuild/read-contract sobre las bases históricas con esta versión. Esas bases se conservan con dos migraciones. El trabajo actual y sus verificaciones están en el [plan final](../docs/plan-entrega-final.md), [matriz](../docs/matriz-evaluacion-entrega-final.md) y [handoff](../docs/handoff-francisco-entrega-final.md).
 
 Estado: **T3B-05 verificado en el equipo de Daniel; bloque listo para revisión y commit**. Modelo relacional completo, dos migraciones/HasData, dos GET públicos y reconstrucción comprobada en SQL Server. La recepción en el equipo de Francisco y sus tareas 06–08 siguen pendientes. Esta API parcial no sustituye Express ni cambia el cliente React. No incluye Swagger porque la consigna no lo exige.
 

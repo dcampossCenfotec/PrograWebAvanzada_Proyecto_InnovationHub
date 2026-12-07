@@ -1,4 +1,4 @@
-# SQL Server y cuentas de demostración — estado EF07
+# SQL Server y cuentas de demostración — estado EF08
 
 ## Separación y seguridad de los destinos
 
@@ -53,7 +53,7 @@ dotnet run --no-build --launch-profile http -- --final-database=demo
 Esperado, por comando:
 
 1. `FINAL_TARGET InnovationHub_Final_Dev; conexión sin abrir.` No consulta SQL.
-2. `MIGRATED InnovationHub_Final_Dev; cuatro migraciones aplicadas; índices normalizados rellenados: N.` Crea desde cero o actualiza un prefijo conocido de dos/tres; ejecuta después el backfill de búsqueda. N puede ser cero. No modifica migraciones aplicadas ni textos, fechas, Revision o relaciones existentes.
+2. `MIGRATED InnovationHub_Final_Dev; cinco migraciones aplicadas; índices normalizados rellenados: N.` Crea desde cero o actualiza un prefijo conocido de dos/tres/cuatro; ejecuta después el backfill de búsqueda. N puede ser cero. No modifica migraciones aplicadas ni textos, fechas, Revision o relaciones existentes.
 3. Primera ejecución: cinco credenciales inicializadas. Repeticiones: cero; conserva hashes, fechas y filas existentes. No inserta usuarios nuevos.
 4. Cinco hashes comprobados sin imprimirlos; cuatro usuarios activos y uno inactivo. Una clave incorrecta se rechaza.
 5. API en `http://127.0.0.1:5080`; health devuelve 200. No abre Swagger. El ingreso HTTP se implementó y comprobó en EF05: ver [evidencia](evidencias/entrega-final/ef05-verificacion.md); este comando aislado sigue comprobando solo los hashes.
@@ -82,7 +82,7 @@ dotnet run --no-build --launch-profile http -- --final-database=baseline --final
 dotnet run --no-build --launch-profile http -- --final-database=baseline --final-operation=fingerprint
 ```
 
-Esperado: cuatro migraciones, 14 tablas de dominio más historial, 107 filas y cero sesiones. Se comprueban relaciones M:N, historial, 15 + 17 rechazos SQL y casos positivos con rollback. La huella incluye esquema/índices/restricciones/filas/historial; antes y después debe coincidir. Nunca inicializar credenciales ni usar esta base para actividad HTTP.
+Esperado: cinco migraciones, 14 tablas de dominio más historial, 107 filas y cero sesiones. Se comprueban relaciones M:N, historial, 15 + 17 rechazos SQL y casos positivos con rollback. La huella incluye esquema/índices/restricciones/filas/historial; antes y después debe coincidir. Nunca inicializar credenciales ni usar esta base para actividad HTTP.
 
 Test se reconstruye exclusivamente con confirmación. Después del verificador queda con HasData limpio y sin credenciales; no se conecta React a Test para demostración. Los datasets nuevos de integración se preparan en Test o transacciones propias, sin reinterpretar actividad de Dev como corrupción del seed.
 
@@ -118,3 +118,5 @@ dotnet ef migrations has-pending-model-changes --no-build -- --environment=Devel
 ```
 
 Esperado: no hay cambios pendientes. EF04 conservó el modelo original; EF07 añadió dos migraciones reales con cuatro derivados internos, sin editar las dos originales. Ver [guía de consultas](iniciativas-consultas-net.md) para búsqueda, orden UTF-8 y backfill. Usar la operación migrate protegida: EF database update aislado no rellena derivados de las filas no seed. Las bases históricas conservan dos migraciones y no se actualizan con estos comandos.
+
+EF08 añade `20261207034529_ExpandInitiativeTagKey`, que amplía solo la clave interna de etiquetas; el texto visible mantiene su límite de cuarenta. La actualización conserva los valores existentes y las cuatro migraciones anteriores. Ver [escrituras de iniciativas](iniciativas-escrituras-net.md) para el motivo Unicode, el terminador interno y la prueba de rollback/concurrencia. El estado actual tiene cinco migraciones; los resultados históricos de EF04/EF07 mantienen sus cantidades originales.

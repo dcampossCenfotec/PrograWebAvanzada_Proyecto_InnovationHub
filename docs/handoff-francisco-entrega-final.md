@@ -1,6 +1,6 @@
 # Handoff para Francisco — entrega final Innovation Hub
 
-Estado: **guía inicial del plan aprobado; el bloque de Daniel está en progreso; no está completo**. No iniciar EF12 a partir de este archivo sin comprobar recepción de EF02–EF11. Fecha: 4 de diciembre de 2026.
+Estado: **guía inicial del plan aprobado; el bloque de Daniel está en progreso; no está completo**. No iniciar EF12 a partir de este archivo sin comprobar recepción de EF02–EF11. Fecha de actualización: 6 de diciembre de 2026.
 
 Este archivo debe conservarse en Git y publicarse con el repositorio. No excluirlo mediante .gitignore. Es independiente de los handoffs históricos de Avance 2 y Tarea 3.
 
@@ -18,9 +18,9 @@ Daniel: EF01–EF11. Francisco: EF12–EF17. Dependencias permitidas. Un autor r
 
 - Base de código inspeccionada: `49eadaf`, rama `main`.
 - Commit real de cierre Daniel/EF11: pendiente de producir y comunicar.
-- Pruebas Daniel: EF02–EF07 ejecutadas y enlazadas; EF08–EF11 pendientes. No confundir con pruebas históricas del 13 de noviembre.
-- Autenticación final: EF05 implementada y verificada. Consultas de iniciativas: EF07 verificadas; escrituras EF08–EF09 pendientes.
-- Respuestas escritas: EF10 pendiente. Capturas auténticas parciales: auth, perfiles y lecturas EF05–EF07 disponibles; faltan los demás flujos.
+- Pruebas Daniel: EF02–EF08 ejecutadas y enlazadas; EF09–EF11 pendientes. No confundir con pruebas históricas del 13 de noviembre.
+- Autenticación final: EF05 implementada y verificada. Consultas de iniciativas: EF07 verificadas; creación/edición EF08 verificadas; archivo/borrado EF09 pendientes.
+- Respuestas escritas: EF10 pendiente. Capturas auténticas parciales: auth, perfiles, lecturas y creación/edición EF05–EF08 disponibles; faltan los demás flujos.
 - EF02 trasladó Express a `servidor-js/` y quedó verificada: 91 pruebas generales; después de la corrección autorizada de dos nombres de índice, API07 aislada aprobó 12 resultados y la suite completa 19 contando subpruebas, sin omisiones. Lógica y dependencias intactas; cinco alertas audit pendientes de decisión separada. Ver [evidencia EF02](evidencias/entrega-final/ef02-verificacion.md).
 - EF03 añadió health por controlador/servicio, records y base HTTP compartida; 39 + 18 comprobaciones aprobadas sin SQL. Se conservan los dos GET anteriores, que se refactorizan en EF06/EF07. Auth se completó después en EF05; los CRUD siguen pendientes. Ver [evidencia EF03](evidencias/entrega-final/ef03-verificacion.md).
 
@@ -48,7 +48,11 @@ Documento futuro: `docs/respuestas.md` se desarrolla en EF10. `docs/capturas/ent
 
 EF07 completó catálogo, mine y detalle: 111 HTTP/SQL + 111 paridad Express/Mongo, regresiones, reconstrucción y nueve capturas React; datos temporales retirados y huellas intactas. [Guía de consultas](iniciativas-consultas-net.md) y [evidencia](evidencias/entrega-final/ef07-verificacion.md). Disponibles `IInitiativeQueriesService.ListAsync/GetAsync`, `InitiativeAccess.CanRead/RequireDetails/Capabilities`, `OptionalSessionAttribute` y records `InitiativeDto/InitiativeAccessDto/InitiativeOwnerDto`. Las consultas cuentan activos y calculan espacios max0; resumen restringido omite propietario/tags/fechas. No reutilizar una proyección completa para un resumen.
 
-Los cuatro campos internos se calculan con `InitiativeSearch.Apply(initiative, tagsEnOrden)` en creación/edición (obligación EF08) y nunca se aceptan por body. El backfill es migración explícita, no sustituto del cálculo al guardar. El orden por título usa TitleSortKey UTF-8 en SQL y desempata por UUID textual. Los flags access conservan capacidades reales aunque la ruta correspondiente aún esté pendiente; no equivale a haber migrado equipo/proyectos.
+Los cuatro campos internos se calculan con `InitiativeSearch.Apply(initiative, tagsEnOrden)` en creación/edición (implementado y verificado en EF08) y nunca se aceptan por body. El backfill es migración explícita, no sustituto del cálculo al guardar. El orden por título usa TitleSortKey UTF-8 en SQL y desempata por UUID textual. Los flags access conservan capacidades reales aunque la ruta correspondiente aún esté pendiente; no equivale a haber migrado equipo/proyectos.
+
+EF08 completó POST/PUT de iniciativas: [guía](iniciativas-escrituras-net.md) y [evidencia](evidencias/entrega-final/ef08-verificacion.md). Disponibles IInitiativeWritesService.CreateAsync/UpdateAsync, CreateInitiativeDto/UpdateInitiativeDto y validación manual compatible con Express. Creación guarda iniciativa, listas, periodo y evento inicial en una transacción. Edición escribe primero la Revision común con tracking, luego reemplaza listas dentro de la misma transacción. EF09 y las decisiones de solicitudes deben competir por esa fila antes de modificar relaciones; no basta releer y guardar sin revisión.
+
+La quinta migración amplía InitiativeTags.NormalizedValue a 161. Guardar nuevas claves mediante InitiativeSearch.TagKey (normalización + U+0001); nunca Normalize directamente. Cada edición reemplaza el conjunto completo. HasData anterior y migraciones aplicadas no cambian. Se verificaron 100 HTTP/SQL, 94 paridad secuencial y seis capturas; dos fallos SQL revierten todo y dos PUT producen 200/409. La paridad secuencial no demuestra equivalencia de todas las carreras Mongo/SQL: EF15 sigue pendiente. Los helpers --write-ui auditan únicamente su fixture sintético; no son mantenimiento general.
 
 ## 3. Código disponible y responsabilidades
 
@@ -60,7 +64,7 @@ Los cuatro campos internos se calculan con `InitiativeSearch.Apply(initiative, t
 | servidor-net/Datos/InnovationHubContext.cs | DbSets y configuración del modelo |
 | servidor-net/Datos/Configuraciones/ | FK, CHECK, índices, nulabilidad, revisión |
 | servidor-net/Datos/CoreSeed.cs y DomainSeed.cs | HasData sintético sin credenciales |
-| servidor-net/Migrations/ | Cuatro en las bases finales; las dos originales y ambas de EF07 se conservan una vez aplicadas |
+| servidor-net/Migrations/ | Cinco en las bases finales; dos originales, dos de EF07 y una de EF08; no editar las aplicadas |
 | servidor-net/Controllers/InitiativesController.cs y Servicios/InitiativeQueriesService.cs | Catálogo/mine/detalle SQL con autorización y DTO seguros; PublicReadEndpoints retirado |
 | servidor-net/Verificacion/ | Guardas y pruebas históricas de esquema/seed |
 | servidor-net/scripts/verify-read-contract.mjs | Comparación de lecturas que EF15 amplía |
@@ -147,8 +151,9 @@ Migraciones:
 - `20261113035919_AgregarSolicitudesEquiposProyectos`.
 - `20261204233733_InitiativeSearchIndex`.
 - `20261205000907_InitiativeTitleSortKey`.
+- `20261207034529_ExpandInitiativeTagKey`.
 
-Solo las bases finales se actualizan a las cuatro; las históricas conservan dos. La operación migrate protegida aplica MigrateAsync y el backfill transaccional de derivados. No basta database update aislado para una base con filas no seed.
+Solo las bases finales se actualizan a las cinco; las históricas conservan dos. La operación migrate protegida aplica MigrateAsync y el backfill transaccional de derivados. No basta database update aislado para una base con filas no seed.
 
 Baseline HasData: 107 filas; cinco usuarios sin password, cero sesiones, ocho iniciativas, cinco solicitudes, doce periodos, trece eventos y un proyecto. No confundir con cantidades esperadas después de utilizar la aplicación.
 

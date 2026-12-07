@@ -20,6 +20,10 @@ public static partial class InitiativeSearch
         }
         return result.ToString();
     }
+    // SQL compara NVARCHAR rellenando espacios finales. Un terminador no blanco
+    // conserva la igualdad exacta de las claves y permite una normalización vacía.
+    public static string TagKey(string value)=>Normalize(value)+"\u0001";
+
     public static void Apply(Initiative initiative,IEnumerable<string> orderedTags)
     {
         initiative.TitleNormalized=Normalize(initiative.Title);

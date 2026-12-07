@@ -8,7 +8,7 @@ La fuente es [la consigna ajustada conservada en texto](fuentes/consigna-entrega
 
 Los cambios de los commits `3731609` a `49eadaf` se hicieron para una versión anterior de Tarea 3. Nunca fueron evaluados ni necesarios para la consigna verdadera de esa tarea. Se conservaron por utilidad futura. No presentarlos como una Tarea 3 aprobada ni como evidencia ya obtenida de esta entrega.
 
-Base inicial .NET inspeccionada: `49eadaf` en main. EF01 quedó en `2793198`; EF02 trasladó Express a servidor-js y corrigió la preparación de dos índices con autorización. Estado actual hasta EF07: infraestructura HTTP, autenticación, perfiles/catálogos y consultas de iniciativas implementados y verificados; escrituras de iniciativas y solicitudes/equipo continúan en las tareas siguientes. Las pruebas históricas no constituyen por sí solas resultados actuales de la entrega final.
+Base inicial .NET inspeccionada: `49eadaf` en main. EF01 quedó en `2793198`; EF02 trasladó Express a servidor-js y corrigió la preparación de dos índices con autorización. Estado actual hasta EF08: infraestructura HTTP, autenticación, perfiles/catálogos, consultas y creación/edición de iniciativas implementados y verificados; archivo/eliminación y solicitudes/equipo continúan en las tareas siguientes. Las pruebas históricas no constituyen por sí solas resultados actuales de la entrega final.
 
 Selección aprobada:
 
@@ -77,7 +77,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | EF05 Autenticación | Daniel | EF04 | Implementada y verificada: HTTP/SQL, React y capturas reales |
 | EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Implementada y verificada: 87 HTTP/SQL, regresiones y React real; límites heredados registrados |
 | EF07 Consultas de iniciativas | Daniel | EF06 | Implementada y verificada: 111 HTTP/SQL + 111 paridad, cuatro migraciones/backfill, regresiones y React real |
-| EF08 Crear y editar iniciativas | Daniel | EF07 | Pendiente |
+| EF08 Crear y editar iniciativas | Daniel | EF07 | Implementada y verificada: 100 HTTP/SQL, 94 paridad, quinta migración, regresiones y seis capturas React |
 | EF09 Archivar y eliminar | Daniel | EF08 | Pendiente |
 | EF10 Respuestas y capturas | Daniel | EF09 | Pendiente |
 | EF11 Handoff ejecutable | Daniel | EF10 | Guía inicial preparada; recepción técnica pendiente |
@@ -248,15 +248,22 @@ Cambios: records de entrada separados; propietario desde sesión; validación an
 
 Pruebas y checklist:
 
-- [ ] POST válido 201/Location; published y propietario de sesión.
-- [ ] SQL contiene relaciones de competencias, tags ordenados, membresía y evento inicial.
-- [ ] PUT válido 200; conserva IDs/campos inmutables y actualiza listas sin duplicados.
-- [ ] Título/resumen/longitudes/enums/UUID/categoría/competencias inválidos: 400 y sin escritura parcial.
-- [ ] Propietario falsificado en body: 400; ajeno en PUT: 403; inexistente: 404.
-- [ ] Regla de estimación: permitir mantener 2 si ya hay 3 miembros; impedir reducción a 1 en ese caso.
-- [ ] Cambios concurrentes usan Revision y dan conflicto contractual, sin pérdida silenciosa.
+- [x] POST válido 201/Location; published y propietario de sesión.
+- [x] SQL contiene relaciones de competencias, tags ordenados, membresía y evento inicial.
+- [x] PUT válido 200; conserva IDs/campos inmutables y actualiza listas sin duplicados.
+- [x] Título/resumen/longitudes/enums/UUID/categoría/competencias inválidos: 400 y sin escritura parcial.
+- [x] Propietario falsificado en body: 400; ajeno en PUT: 403; inexistente: 404.
+- [x] Regla de estimación: permitir mantener 2 si ya hay 3 miembros; impedir reducción a 1 en ese caso.
+- [x] Cambios concurrentes usan Revision y dan conflicto contractual, sin pérdida silenciosa.
 
-README: body editable, publicación, validaciones y ejemplo seguro.
+- [x] Cuatro derivados calculados al guardar; privacidad y búsqueda inmediata.
+- [x] Etiquetas Unicode de 40 caracteres, normalización vacía, espacios, BOM/NEXT LINE y 4.0 válidos conservan semántica Express.
+- [x] Dos fallos SQL inducidos revierten el agregado/listas/revisión; CHECK temporales retirados.
+- [x] React real: publicar, editar, recargar y consultar tarjeta privada; seis JPEG auténticos y limpieza con huella original idéntica.
+
+Resultado ejecutado el 6 de diciembre de 2026: 100 respuestas HTTP/SQL y 94 comparaciones secuenciales exactas de status/JSON/Location con Express/Mongo. Dos PUT desde la misma revisión dejan un ganador 200 y un 409 sin mezcla. Quinta migración para ampliar la clave interna normalizada de tags a 161; las cuatro anteriores permanecen intactas y la etiqueta visible sigue limitada a 40. Migración desde dos, actualización no destructiva, reconstrucción doble y regresiones 111/51/87/39/18 aprobadas; modelo sin cambios pendientes. React y contrato congelados intactos. Dev/Baseline/Test vuelven a las huellas esperadas y no quedan datos sintéticos. [Guía](iniciativas-escrituras-net.md), [evidencia y capturas](evidencias/entrega-final/ef08-verificacion.md). Archivo/eliminación siguen en EF09; no se declara completo el CRUD A.
+
+README: body editable, publicación, validaciones y ejemplo seguro en la guía enlazada.
 
 ### EF09 — Archivo y eliminación independientes
 
@@ -428,7 +435,7 @@ README: guía definitiva para otra persona, CRUD seleccionados, autorización co
 
 ## 9. Evidencia y aceptación
 
-La matriz detallada está en [matriz-evaluacion-entrega-final.md](matriz-evaluacion-entrega-final.md). Durante implementación se registrarán caso, commit, fecha, ambiente, comando/acción, esperado, observado y evidencia. Las evidencias ejecutadas EF02–EF07 se enlazan en sus tareas; no equivalen a la aceptación completa de la entrega, todavía pendiente de los demás incrementos.
+La matriz detallada está en [matriz-evaluacion-entrega-final.md](matriz-evaluacion-entrega-final.md). Durante implementación se registrarán caso, commit, fecha, ambiente, comando/acción, esperado, observado y evidencia. Las evidencias ejecutadas EF02–EF08 se enlazan en sus tareas; no equivalen a la aceptación completa de la entrega, todavía pendiente de los demás incrementos.
 
 Directorio previsto: `docs/capturas/entrega-final/`. No crear imágenes falsas, capturas de placeholders ni archivos de respuestas que aparenten explicar código futuro. Las evidencias deben permitir identificar el flujo, archivo o consulta; ocultar secretos desde el encuadre, sin falsear el resultado.
 

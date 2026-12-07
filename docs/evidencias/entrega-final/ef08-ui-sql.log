@@ -1,0 +1,9 @@
+PASS Migraciones demo completas.
+PASS Creación y única edición React persistidas con inmutables, revisión y privacidad esperadas.
+PASS Dos competencias y etiquetas ordenadas guardadas.
+PASS Solo periodo inicial del propietario.
+PASS Solo evento inicial; editar no duplica historia.
+PASS Sin solicitudes, proyecto o historia ajenos a la prueba.
+PASS Cuatro derivados correctos después de editar desde React.
+PASS Claves internas de etiquetas válidas.
+OK EF08 UI VERIFY: datos guardados en SQL; falta cerrar sesión y retirar fixture.

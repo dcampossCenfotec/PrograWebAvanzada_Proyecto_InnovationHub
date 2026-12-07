@@ -37,7 +37,7 @@ Cada criterio vale hasta 4 puntos. Producto: criterios 1–8, máximo 32 puntos 
 | Filtrar/paginar en base | Autorización antes de total; Skip/Take antes de ToListAsync | EF06/07/12/14/15 |
 | Catálogo competencias sembrado | Conservar seed; no CRUD administrativo | EF04/06 |
 | Secretos de conexión y token | User Secrets, clave realmente utilizada | EF05/17 |
-| Migrations o sql | Dos originales intactas y dos nuevas de derivados internos EF07; cuatro vigentes | EF04/17 |
+| Migrations o sql | Dos originales intactas, dos de derivados internos EF07 y una de claves de etiquetas EF08; cinco vigentes | EF04/17 |
 | Datos de uso inmediato | Cuentas con hash y escenarios utilizables | EF04/05 |
 | Ambas implementaciones | Preservar Express; renombrar servidor-js sin cambiar lógica | EF02 |
 | GitHub permanece en cliente | Sin integración nueva en servidor | EF01/16 |
@@ -104,6 +104,8 @@ Estado EF04: DB01/DB03/DB04 y la idempotencia/verificación de hashes de DB02 se
 Estado EF06: DB05 (SELECT SQL paginado y actualización/rollback) y DT02 (privacidad propia/tercero) verificados con [87 HTTP/SQL y React real](evidencias/entrega-final/ef06-verificacion.md). AU06 parcial hasta formulario/envío de solicitud; UI04 parcial hasta completar iniciativas/reinicio final. Catálogo de 65 comprobado en formulario de iniciativas y selector de propietario verificado por separado. Perfil/directorio conservan el límite heredado de 50; no se alteró React. Los demás criterios siguen su estado anterior.
 
 Estado EF07: IN03/IN04 y CT02/03/05/06 pertinentes a lecturas ejecutados con 111 HTTP/SQL + 111 comparaciones Express/Mongo. DB05 amplía la evidencia de SELECT paginado/orden SQL sin N+1; DTO de iniciativas sin campos internos. Actualización/backfill preserva campos originales de las 14 tablas; reconstrucción final repetida e idempotente. UI02 parcial: catálogo, detalle, mine, filtros y páginas desde React, con nueve capturas. Crear/editar/archivar/eliminar y el flujo B siguen pendientes. [Evidencia EF07](evidencias/entrega-final/ef07-verificacion.md).
+
+Estado EF08: IN01/IN02 ejecutados; IN08 verificado para estimación superada/reducción y dos PUT concurrentes (200/409), sin extender ese resultado a carreras de solicitudes todavía pendientes. DB05 demuestra tracking, UPDATE con Revision y rollback de listas; DT01 comprueba records separados y respuestas sin entidades/campos internos. CT02/03/04/06 pertinentes a POST/PUT: 100 HTTP/SQL y 94 comparaciones secuenciales exactas con Express/Mongo. Quinta migración, actualización no destructiva y reconstrucción doble aprobadas; regresiones 111/51/87/39/18. UI02 amplía el recorrido con creación/edición/recarga y tarjeta privada en seis capturas auténticas; archivo/eliminación siguen pendientes. No se declara completo el criterio 2 ni el CRUD A. [Evidencia EF08](evidencias/entrega-final/ef08-verificacion.md).
 
 ## 4. Cinco respuestas y capturas
 

@@ -77,11 +77,11 @@ internal sealed class InitiativeTagConfiguration : IEntityTypeConfiguration<Init
         {
             table.HasCheckConstraint("CK_InitiativeTags_Position", "[Position] BETWEEN 0 AND 9");
             table.HasCheckConstraint("CK_InitiativeTags_Value", ModelRules.Length("Value", 1, 40));
-            table.HasCheckConstraint("CK_InitiativeTags_NormalizedValue", ModelRules.Length("NormalizedValue", 1, 40));
+            table.HasCheckConstraint("CK_InitiativeTags_NormalizedValue", ModelRules.Length("NormalizedValue", 1, 161));
         });
         entity.HasKey(x => new { x.InitiativeId, x.Position });
         ModelRules.Text(entity.Property(x => x.Value), 40);
-        ModelRules.FixedValue(entity.Property(x => x.NormalizedValue), 40);
+        ModelRules.FixedValue(entity.Property(x => x.NormalizedValue), 161);
         entity.HasIndex(x => new { x.InitiativeId, x.NormalizedValue }).IsUnique();
         entity.HasOne(x => x.Initiative).WithMany(x => x.Tags)
             .HasForeignKey(x => x.InitiativeId).OnDelete(DeleteBehavior.Cascade);

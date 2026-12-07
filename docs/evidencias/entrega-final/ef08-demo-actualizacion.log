@@ -1,0 +1,58 @@
+PASS Historial conocido antes de actualizar.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+ORIGINAL_DATA_BEFORE InnovationHub_Final_Dev 345137C279FE43B8334E1DFA1F93D2EA387060B637774BE9CAE60984DBD2C60F
+PASS Cinco migraciones aplicadas, sin alterar las anteriores.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Todos los datos originales de las 14 tablas conservados; solo campos derivados/historial nuevo cambian.
+PASS Ninguna iniciativa sin índice derivado.
+PASS Índice derivado corresponde a textos y etiquetas actuales.
+PASS Índice derivado corresponde a textos y etiquetas actuales.
+PASS Índice derivado corresponde a textos y etiquetas actuales.
+PASS Índice derivado corresponde a textos y etiquetas actuales.
+PASS Índice derivado corresponde a textos y etiquetas actuales.
+PASS Índice derivado corresponde a textos y etiquetas actuales.
+PASS Índice derivado corresponde a textos y etiquetas actuales.
+PASS Índice derivado corresponde a textos y etiquetas actuales.
+PASS Backfill idempotente.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS Repetición no cambia ningún dato original.
+OK EF07 UPGRADE InnovationHub_Final_Dev; filas rellenadas=0; ORIGINAL_DATA_AFTER 345137C279FE43B8334E1DFA1F93D2EA387060B637774BE9CAE60984DBD2C60F

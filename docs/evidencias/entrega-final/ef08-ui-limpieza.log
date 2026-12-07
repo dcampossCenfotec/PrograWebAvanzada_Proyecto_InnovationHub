@@ -1,0 +1,25 @@
+PASS Migraciones demo completas.
+PASS Creación y única edición React persistidas con inmutables, revisión y privacidad esperadas.
+PASS Dos competencias y etiquetas ordenadas guardadas.
+PASS Solo periodo inicial del propietario.
+PASS Solo evento inicial; editar no duplica historia.
+PASS Sin solicitudes, proyecto o historia ajenos a la prueba.
+PASS Cuatro derivados correctos después de editar desde React.
+PASS Claves internas de etiquetas válidas.
+PASS Solo sesión Ana revocada, más una vencida únicamente con opción explícita.
+PASS Tabla original disponible: Categories
+PASS Tabla original disponible: Skills
+PASS Tabla original disponible: Users
+PASS Tabla original disponible: Sessions
+PASS Tabla original disponible: UserSkills
+PASS Tabla original disponible: UserInterests
+PASS Tabla original disponible: Initiatives
+PASS Tabla original disponible: InitiativeSkills
+PASS Tabla original disponible: InitiativeTags
+PASS Tabla original disponible: ParticipationRequests
+PASS Tabla original disponible: Memberships
+PASS Tabla original disponible: MembershipEvents
+PASS Tabla original disponible: Projects
+PASS Tabla original disponible: ProjectTechnologies
+PASS 14 tablas originales idénticas a antes del recorrido; cero residuos.
+OK EF08 UI CLEANUP: retirados únicamente iniciativa, periodo, evento y sesión propios de esta prueba.

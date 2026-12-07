@@ -1,0 +1,8 @@
+PASS sin valores privados configurados en los archivos nuevos/modificados.
+PASS enlaces relativos de todos los Markdown modificados/nuevos.
+PASS React y contrato idénticos al baseline 49eadaf y a HEAD.
+PASS SHA-256 de cuatro migraciones aplicadas y sus designers sin cambios.
+PASS seis capturas originales JPEG con SHA-256 válido.
+PASS huellas finales Dev/Baseline/Test iguales a las previstas después de migrar/reconstruir.
+PASS git diff --check de código/documentación; logs/SQL originales sin alterar.
+PASS archivos nuevos/modificados de código y Markdown sin espacios finales.

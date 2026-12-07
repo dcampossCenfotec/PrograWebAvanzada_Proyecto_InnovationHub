@@ -553,8 +553,8 @@ namespace InnovationHub.ServidorNet.Migrations
 
                     b.Property<string>("NormalizedValue")
                         .IsRequired()
-                        .HasMaxLength(40)
-                        .HasColumnType("nvarchar(40)")
+                        .HasMaxLength(161)
+                        .HasColumnType("nvarchar(161)")
                         .UseCollation("Latin1_General_100_BIN2");
 
                     b.Property<string>("Value")
@@ -569,7 +569,7 @@ namespace InnovationHub.ServidorNet.Migrations
 
                     b.ToTable("InitiativeTags", null, t =>
                         {
-                            t.HasCheckConstraint("CK_InitiativeTags_NormalizedValue", "DATALENGTH(LTRIM(RTRIM([NormalizedValue])))/2 BETWEEN 1 AND 40");
+                            t.HasCheckConstraint("CK_InitiativeTags_NormalizedValue", "DATALENGTH(LTRIM(RTRIM([NormalizedValue])))/2 BETWEEN 1 AND 161");
 
                             t.HasCheckConstraint("CK_InitiativeTags_Position", "[Position] BETWEEN 0 AND 9");
 

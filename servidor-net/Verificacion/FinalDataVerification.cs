@@ -29,7 +29,7 @@ internal static class FinalDataVerification
             await context.Database.MigrateAsync();
             await RequireKnownDatabaseAsync(context);
             var indexed=await InitiativeSearchBackfill.RunAsync(context);
-            Console.WriteLine($"MIGRATED {name}; cuatro migraciones aplicadas; índices normalizados rellenados: {indexed}.");
+            Console.WriteLine($"MIGRATED {name}; cinco migraciones aplicadas; índices normalizados rellenados: {indexed}.");
             return;
         }
         if (operation == "reset-test")
@@ -104,10 +104,10 @@ internal static class FinalDataVerification
     {
         var expected = context.Database.GetMigrations().ToArray();
         var applied = (await context.Database.GetAppliedMigrationsAsync()).ToArray();
-        CoreVerification.Require(expected.Length == 4
-            && (applied.Length == 4 || (allowPending && applied.Length is 2 or 3))
+        CoreVerification.Require(expected.Length == 5
+            && (applied.Length == 5 || (allowPending && applied.Length is 2 or 3 or 4))
             && expected.Take(applied.Length).SequenceEqual(applied),
-            "Historial final conocido: cuatro migraciones, o un prefijo de dos/tres antes de migrar.");
+            "Historial final conocido: cinco migraciones, o un prefijo conocido de dos/tres/cuatro antes de migrar.");
         await context.Database.OpenConnectionAsync();
         try
         {

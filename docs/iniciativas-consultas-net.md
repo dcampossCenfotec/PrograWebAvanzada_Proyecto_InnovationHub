@@ -30,7 +30,7 @@ La autorización y filtros se aplican antes del total; SQL ejecuta COUNT y SELEC
 
 ## Búsqueda, orden y migraciones
 
-Conservar las dos migraciones originales. EF07 añade `20261204233733_InitiativeSearchIndex` (tres columnas de búsqueda) y `20261205000907_InitiativeTitleSortKey` (clave UTF-8). Total vigente: cuatro migraciones, sin nuevas tablas de dominio.
+Conservar las dos migraciones originales. EF07 añade `20261204233733_InitiativeSearchIndex` (tres columnas de búsqueda) y `20261205000907_InitiativeTitleSortKey` (clave UTF-8). EF08 añade una quinta migración para la clave de etiquetas, sin nuevas tablas de dominio. Los resultados históricos EF07 corresponden a cuatro; el estado vigente usa cinco.
 
 `TitleNormalized`, `PublicSearchText`, `SearchText` y `TitleSortKey` son derivados internos y nunca salen en JSON. La normalización sigue Express: NFD, eliminación de Diacritic y minúsculas españolas con Final_Sigma. No equipara Æ con AE, ø con o ni ß con ss. Las tablas Unicode se generan mediante `scripts/generate-initiative-search-unicode.mjs` y están versionadas; no requieren Node al ejecutar la API.
 
@@ -43,9 +43,9 @@ dotnet build --no-restore --warnaserror
 dotnet run --no-build --launch-profile http -- --final-database=demo --final-operation=migrate
 ```
 
-Esperado: cuatro migraciones completas y backfill explícito de derivados. Este backfill usa lotes de 100 en transacción Serializable, conserva textos originales, fechas, Revision y relaciones, y su repetición no modifica filas. `dotnet ef database update` aislado no ejecuta el backfill de filas no seed: usar el comando protegido anterior. HTTP no migra ni rellena automáticamente.
+Esperado: cinco migraciones completas y backfill explícito de derivados. Este backfill usa lotes de 100 en transacción Serializable, conserva textos originales, fechas, Revision y relaciones, y su repetición no modifica filas. `dotnet ef database update` aislado no ejecuta el backfill de filas no seed: usar el comando protegido anterior. HTTP no migra ni rellena automáticamente.
 
-**Obligación de EF08:** llamar `InitiativeSearch.Apply(initiative, tagsEnOrden)` al crear/editar, después de validar y junto con el guardado transaccional. No aceptar derivados en body ni confiar en que un backfill posterior arregle escrituras incompletas.
+**Implementado en EF08:** llamar `InitiativeSearch.Apply(initiative, tagsEnOrden)` al crear/editar, después de validar y junto con el guardado transaccional. No aceptar derivados en body ni confiar en que un backfill posterior arregle escrituras incompletas.
 
 ## Verificaciones reproducibles
 
@@ -69,7 +69,7 @@ dotnet run --project ../pruebas/servidor-net-iniciativas/InnovationHub.Verificac
 dotnet run --project ../pruebas/servidor-net-iniciativas/InnovationHub.VerificacionIniciativas.csproj --no-build -- --verify-upgrade=demo --confirm=InnovationHub_Final_Dev
 ```
 
-Esperado: cuatro migraciones completas, derivados correctos, repetición sin escrituras y huella idéntica de los campos originales de las 14 tablas antes/después. Solo permite un prefijo conocido de dos, tres o cuatro migraciones. Esta auditoría migra/rellena, pero no reconstruye ni elimina las bases.
+Esperado: cinco migraciones completas, derivados correctos, repetición sin escrituras y huella idéntica de los campos originales de las 14 tablas antes/después. Solo permite un prefijo conocido de dos, tres, cuatro o cinco migraciones. Esta auditoría migra/rellena, pero no reconstruye ni elimina las bases.
 
 ## Recorrido React y límites
 
@@ -85,6 +85,6 @@ Abrir http://localhost:5173 para coincidir con CORS. Usar la clave demo privada;
 1. Sin sesión, /iniciativas: tres públicas. Buscar HUERTOS: una; buscar MENTORÍAS: cero. Institucional/restringida por URL requiere sesión; privada ajena no disponible.
 2. Carla: catálogo con cinco resultados. Reto de reciclaje aparece como resumen restringido, sin propietario/tags. URL directa: Acceso no permitido (403). Mentorías institucional: detalle completo (200); privada: Iniciativa no disponible (404).
 3. Cerrar Carla e ingresar Ana: /mis-iniciativas contiene ocho, incluidas privada/borrador/archivada con sus indicadores. Detalles propios privados/borradores/archivados disponibles.
-4. Cerrar Ana. No ejecutar mutaciones de iniciativas: creación/edición son EF08, archivo/borrado EF09; solicitudes/equipo EF12–14. No pulsar Ver equipo ni convertir/proyectos como aceptación de EF07.
+4. Cerrar Ana. Este recorrido EF07 no ejecuta mutaciones: creación/edición tienen su recorrido en EF08; archivo/borrado siguen en EF09; solicitudes/equipo EF12–14. No pulsar Ver equipo ni convertir/proyectos como aceptación de EF07.
 
 El helper `--ui-audit=prepare|cleanup --confirm=InnovationHub_Final_Dev` guarda estado privado en el directorio temporal del sistema. Exige inicialmente cero sesiones; después exige exactamente una sesión nueva revocada de Ana y otra de Carla antes de retirarlas, y compara todos los datos originales. Si una pausa vence la primera sesión de Carla, `--include-expired-carla-session` permite exclusivamente una tercera sesión de Carla vencida sin revocar, además de las dos revocadas; los demás conteos/actores/fechas siguen siendo obligatorios. Es exclusivo de este recorrido, no una limpieza general de sesiones ni de actividad propia.

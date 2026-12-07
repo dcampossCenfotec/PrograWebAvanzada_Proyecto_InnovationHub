@@ -12,7 +12,7 @@ internal static class MigrationCheck
     {
         await using var db=new InnovationHubContext(new DbContextOptionsBuilder<InnovationHubContext>().UseSqlServer(connection).Options);
         var migrations=db.Database.GetMigrations().ToArray();var applied=(await db.Database.GetAppliedMigrationsAsync()).ToArray();
-        Require(migrations.Length==4&&applied.Length is 2 or 3 or 4&&migrations.Take(applied.Length).SequenceEqual(applied),"Historial Test conocido.");
+        Require(migrations.Length==5&&applied.Length is 2 or 3 or 4 or 5&&migrations.Take(applied.Length).SequenceEqual(applied),"Historial Test conocido.");
         Require(await Scalar(connection,"SELECT COUNT(*) FROM Users")==5&&await Scalar(connection,"SELECT COUNT(*) FROM Sessions")==0
             &&await Scalar(connection,"SELECT COUNT(*) FROM Initiatives")==8&&await Scalar(connection,"SELECT COUNT(*) FROM Users WHERE PasswordHash IS NOT NULL")==0,"Test limpio; no borrar actividad ajena.");
         var id=Guid.NewGuid();var seed=Guid.Parse("10000000-0000-4000-8000-000000000001");
@@ -50,7 +50,7 @@ internal static class MigrationCheck
             await using var cleanup=new SqlCommand("DELETE InitiativeTags WHERE InitiativeId=@id;DELETE Initiatives WHERE Id=@id;UPDATE Initiatives SET Title=@title,TitleNormalized=NULL,PublicSearchText=NULL,SearchText=NULL WHERE Id=@seed;",sql);
             cleanup.Parameters.AddWithValue("@id",id);cleanup.Parameters.AddWithValue("@seed",seed);cleanup.Parameters.AddWithValue("@title",originalTitle);
             await cleanup.ExecuteNonQueryAsync();db.ChangeTracker.Clear();await InitiativeSearchBackfill.RunAsync(db);
-            Require(await db.Initiatives.CountAsync()==8&&await db.Sessions.CountAsync()==0,"Fixture de migración retirada; seed restaurado con cuatro migraciones.");
+            Require(await db.Initiatives.CountAsync()==8&&await db.Sessions.CountAsync()==0,"Fixture de migración retirada; seed restaurado con cinco migraciones.");
         }
     }
     private static async Task<long> Scalar(string connection,string query)
