@@ -1,0 +1,26 @@
+npm notice run innovation-hub-cliente@0.0.0 test
+npm notice run npm run test:unit && npm run lint && npm run build
+npm notice run innovation-hub-cliente@0.0.0 test:unit
+npm notice run vitest run
+
+ RUN  v5.0.5 /private/tmp/innovation-hub-ef11-ngxmn_d2/cliente
+
+
+ Test Files  21 passed | 3 skipped (24)
+      Tests  211 passed | 23 skipped (234)
+   Start at  22:40:41
+   Duration  17.06s (environment 58%, tests 25%, setup 8%, transform 5%, import 3%)
+
+Environment  jsdom was created 24 times · 61.17s total, 58% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+npm notice run innovation-hub-cliente@0.0.0 lint
+npm notice run eslint .
+
+/private/tmp/innovation-hub-ef11-ngxmn_d2/cliente/src/api/external/github.js
+  158:7  error  There is no `cause` attached to the symptom error being thrown  preserve-caught-error
+  164:7  error  There is no `cause` attached to the symptom error being thrown  preserve-caught-error
+
+✖ 2 problems (2 errors, 0 warnings)
+

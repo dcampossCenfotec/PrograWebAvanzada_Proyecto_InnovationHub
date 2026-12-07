@@ -111,6 +111,8 @@ Estado EF09 parcial: IN05 para archivo idempotente/bloqueo de PUT/ocultamiento, 
 
 Estado EF10: las cinco respuestas y los 18 extractos están en [respuestas.md](respuestas.md), con fuente/línea y metadatos SHA-256. Criterios 9–13 desarrollados sobre creación de iniciativas, relación M:N, consulta/UPDATE SQL real y comparación Express/.NET. Capturas auténticas EF07/EF08 incrustadas/enlazadas; control de correspondencia y enlaces aprobado. No se simula la captura pendiente de EF09 ni se declara completa la aceptación funcional. [Verificación](evidencias/entrega-final/ef10-verificacion.log).
 
+Estado EF11: recepción en copia limpia con mismo código 0d27968 y configuración privada ya existente. .NET/SQL/HTTP, reconstrucción y build cliente comprobados. npm test no aprueba: 211 unitarias/23 omitidas y dos errores de lint heredados; informes de dependencias críticos preservados. Handoff externo preparado; recepción de Francisco aún no realizada. UI02 y aceptación integral siguen pendientes. [Resultados y límites](evidencias/entrega-final/ef11-recepcion.md).
+
 ## 4. Cinco respuestas y capturas
 
 | Evidencia | Qué incluir | Validación |

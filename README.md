@@ -44,8 +44,11 @@ Daniel desarrolla EF01–EF11; Francisco continúa con EF12–EF17. Según la ac
 | [Archivo y eliminación .NET](docs/iniciativas-archivo-net.md) | Acciones independientes, historia, concurrencia y recorrido React pendiente |
 | [Verificación EF09](docs/evidencias/entrega-final/ef09-verificacion.md) | 79 HTTP/SQL, 73 paridad, regresiones y bloqueo visual registrado |
 | [Cinco respuestas](docs/respuestas.md) | Arquitectura, EF, DTO, records y comparación con código/capturas reales |
+| [Recepción EF11](docs/evidencias/entrega-final/ef11-recepcion.md) | Copia limpia, SQL/HTTP, build y limitaciones de lint/dependencias |
 | [Contrato HTTP](docs/api-contract.md) | Referencia que permanece sin cambios |
 | [Modelo de datos](docs/modelo-datos.md) | Persistencia existente y sección relacional |
+
+**Recepción limpia EF11:** .NET/SQL y build del cliente comprobados. Las unitarias dieron 211 aprobadas y 23 omitidas; npm test falla por dos errores preserve-caught-error ya presentes en el cliente congelado. npm audit registra cuatro hallazgos en cliente y cinco en Express, incluidos críticos; se conservan sus locks y los informes en la recepción. El recorrido visual EF09 sigue pendiente por host del navegador no disponible. El handoff se comparte personalmente fuera de Git.
 
 Los documentos de Avance 2 y Tarea 3 de las secciones siguientes son antecedentes; sus listas de tareas no sustituyen el plan final. Express se conserva en `servidor-js/` después del traslado estructural verificado de EF02. Una incompatibilidad de nombres de índice en la preparación de una prueba se corrigió con aprobación de Daniel y se revalidó sin fallos. Las rutas `servidor/` en documentos históricos identifican el nombre anterior; no cambian el contrato ni la lógica conservada. Proyectos completos y el resto de la migración quedan fuera del alcance escogido.
 

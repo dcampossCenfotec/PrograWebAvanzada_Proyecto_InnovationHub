@@ -1,0 +1,8 @@
+PASS 200 /api/health; JSON y X-Request-Id correctos.
+PASS 200 /api/categories; JSON y X-Request-Id correctos.
+PASS 200 /api/skills?size=50; JSON y X-Request-Id correctos.
+PASS 200 /api/initiatives?size=50; JSON y X-Request-Id correctos.
+PASS 200 /api/initiatives/10000000-0000-4000-8000-000000000001; JSON y X-Request-Id correctos.
+PASS 401 /api/auth/me; JSON y X-Request-Id correctos.
+PASS 404 /api/ruta-no-existe; JSON y X-Request-Id correctos.
+OK EF11: siete lecturas HTTP de la copia limpia sobre .NET y SQL demo; ninguna escritura/sesión creada.

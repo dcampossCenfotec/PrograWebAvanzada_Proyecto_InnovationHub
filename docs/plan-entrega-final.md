@@ -80,7 +80,7 @@ Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarroll
 | EF08 Crear y editar iniciativas | Daniel | EF07 | Implementada y verificada: 100 HTTP/SQL, 94 paridad, quinta migración, regresiones y seis capturas React |
 | EF09 Archivar y eliminar | Daniel | EF08 | Backend verificado: 79 HTTP/SQL + 73 paridad y regresiones; cierre React bloqueado por host del navegador |
 | EF10 Respuestas y capturas | Daniel | EF09 backend | Cinco respuestas documentadas; 18 extractos y capturas auténticas EF07/EF08 verificadas; EF09 visual sigue pendiente |
-| EF11 Handoff ejecutable | Daniel | EF10 | Guía inicial preparada; recepción técnica pendiente |
+| EF11 Handoff ejecutable | Daniel | EF10 | Recepción limpia y handoff personal preparados; límites de navegador/lint/audit declarados |
 | EF12 Consultas de solicitudes | Francisco | EF11 | Pendiente |
 | EF13 Enviar, editar y cancelar | Francisco | EF12 | Pendiente |
 | EF14 Decisiones y miembros | Francisco | EF13 | Pendiente |
@@ -316,12 +316,14 @@ Cambios: completar la guía inicial con hash real del bloque, servicios/records 
 
 Pruebas y checklist:
 
-- [ ] EF02–EF10 tienen resultados observados y no solo casillas escritas.
-- [ ] Ejecutar instrucciones de recepción usando el estado entregado; registrar salida segura.
-- [ ] Handoff identifica hash real, archivos, estado, alcance y discrepancias pendientes.
-- [ ] Cada tarea de Francisco tiene contrato, pruebas, resultado esperado y prompt propio.
-- [ ] Verificar que el handoff final no aparezca en git ls-files y que exista una copia personal portable fuera del repositorio.
-- [ ] Ningún dato necesario depende de esta conversación o de rutas privadas del equipo de Daniel.
+- [x] EF02–EF10 tienen resultados observados y no solo casillas escritas.
+- [x] Ejecutar instrucciones de recepción usando el estado entregado; registrar salida segura.
+- [x] Handoff identifica hash real, archivos, estado, alcance y discrepancias pendientes.
+- [x] Cada tarea de Francisco tiene contrato, pruebas, resultado esperado y prompt propio.
+- [x] Verificar que el handoff final no aparezca en git ls-files y que exista una copia personal portable fuera del repositorio.
+- [x] Ningún dato necesario depende de esta conversación o de rutas privadas del equipo de Daniel.
+
+Resultado: copia limpia 0d27968 con SDK/EF/restore/build, reconstrucción SQL doble, 79 HTTP/SQL y siete lecturas demo aprobadas. npm ci reproducido, unitarias 211 aprobadas/23 omitidas, lint heredado falla en dos líneas y build separado aprueba; informes npm audit conservados. Handoff externo con hash real del cierre, tareas EF12–EF17, interfaces, prompts y límites; no está rastreado ni se atribuye recepción a Francisco. [Recepción y salidas](evidencias/entrega-final/ef11-recepcion.md). El bloque técnico/documental está preparado; el recorrido visual EF09 continúa pendiente.
 
 README: índice vigente e indicación de entrega personal del handoff; sin enlace roto a un archivo excluido.
 
@@ -441,7 +443,7 @@ README: guía definitiva para otra persona, CRUD seleccionados, autorización co
 
 ## 9. Evidencia y aceptación
 
-La matriz detallada está en [matriz-evaluacion-entrega-final.md](matriz-evaluacion-entrega-final.md). Durante implementación se registrarán caso, commit, fecha, ambiente, comando/acción, esperado, observado y evidencia. Las evidencias ejecutadas EF02–EF08 se enlazan en sus tareas; no equivalen a la aceptación completa de la entrega, todavía pendiente de los demás incrementos.
+La matriz detallada está en [matriz-evaluacion-entrega-final.md](matriz-evaluacion-entrega-final.md). Durante implementación se registrarán caso, commit, fecha, ambiente, comando/acción, esperado, observado y evidencia. Las evidencias ejecutadas EF02–EF11, con sus limitaciones expresas, se enlazan en sus tareas; no equivalen a la aceptación completa de la entrega, todavía pendiente de los demás incrementos.
 
 Directorio previsto: `docs/capturas/entrega-final/`. No crear imágenes falsas, capturas de placeholders ni archivos de respuestas que aparenten explicar código futuro. Las evidencias deben permitir identificar el flujo, archivo o consulta; ocultar secretos desde el encuadre, sin falsear el resultado.
 

@@ -1,0 +1,19 @@
+PASS paridad Express/.NET 200: /api/health
+PASS paridad Express/.NET 200: /api/health?q=libre
+PASS paridad Express/.NET 200: /api/health
+PASS paridad Express/.NET 404: /api/desconocido
+PASS paridad Express/.NET 404: /api/health
+PASS paridad Express/.NET 400: /api/desconocido
+PASS paridad Express/.NET 400: /api/desconocido
+PASS paridad Express/.NET 400: /api/desconocido
+PASS paridad Express/.NET 403: /api/health
+PASS paridad Express/.NET 403: /api/health
+PASS paridad Express/.NET 204: /api/health
+PASS paridad Express/.NET 404: /__verification/probe
+PASS paridad Express/.NET 404: /api/desconocido
+PASS lectura conservada sin SQL 400: /api/categories?extra=1
+PASS lectura conservada sin SQL 400: /api/categories?extra=1&extra=2
+PASS lectura conservada sin SQL 400: /api/initiatives/invalido
+PASS lectura conservada sin SQL 400: /api/initiatives/invalido?extra=1
+PASS lectura conservada sin SQL 401: /api/initiatives/invalido
+OK EF03 host principal: 18 comprobaciones; paridad de errores/CORS y rutas de prueba ausentes; sin SQL.
