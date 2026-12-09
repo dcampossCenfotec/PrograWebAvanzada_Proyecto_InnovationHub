@@ -132,3 +132,17 @@ Por cada caso ejecutado, registrar: ID, tarea/commit, fecha, versiones/ambiente,
 Si algo no concuerda, informar el caso, requisito y archivo, reproducción, esperado/observado, alcance e hipótesis/propuesta. Por indicación de Daniel del 4 de diciembre de 2026, corregir sin pedir confirmación y repetir las comprobaciones afectadas. Un fallo no se convierte en PASS debilitando una aserción, ocultando diferencias o cambiando datos para evitar el caso. Compilar con exit 0 antes de ejecutar --no-build.
 
 Comprobaciones documentales del incremento EF01 se reportan en la conversación; no implican haber ejecutado los casos funcionales de este catálogo.
+
+<!-- EF16-COMPLEMENTO:BEGIN -->
+### Estado observado EF16
+
+Ejecución 20261209200848-e2ea; complemento UTC 2026-12-09T20:36:23.386Z. 23/23 comprobaciones originales registradas en resultado.json, más 13 comprobaciones complementarias aprobadas. Se verificaron filas SQL reales, tráfico del navegador, visibilidades y comparación Git. Los 18 fragmentos de las cinco respuestas conservan su contenido SHA-256. Proyectos/GitHub quedan fuera del alcance migrado. Ver [informe EF16](evidencias/entrega-final/ef16-complemento.md).
+
+UI01: registro, login/logout y red CDP; UI02: CRUD A y bloqueo/archivo; UI03: ciclo B y equipo, con SQL; UI04: persistencia de perfil y evidencia SQL, **parcial** por reinicio/API y restantes condiciones. No se modifica retrospectivamente EF09.
+
+- No hay huellas de las 14 tablas tomadas antes del recorrido original; no se afirma igualdad histórica. Sesiones de Ana/Luis/Carla no identificadas individualmente se preservaron.
+- Evidencia de red obtenida por CDP y captura del catálogo; no es una captura de la interfaz DevTools.
+- EF09: las operaciones principales de archivo/borrado están cubiertas en la ejecución EF16 original; no se ejecutó el helper histórico prepare/verify/cleanup ni su comprobación de huellas.
+- No se reinició API/navegador para una prueba adicional completa UI04; no se ejecutó el flujo de proyectos/GitHub, fuera del alcance migrado.
+- Los hashes verifican vigencia de los 18 extractos, no implican revisión semántica exhaustiva de las cinco respuestas.
+<!-- EF16-COMPLEMENTO:END -->

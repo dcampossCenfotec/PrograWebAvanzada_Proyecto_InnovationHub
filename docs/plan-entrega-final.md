@@ -455,3 +455,17 @@ Definición de terminado de cada tarea:
 - [ ] Discrepancias explicadas, corregidas y comprobadas sin omitir casos.
 - [ ] Documentación refleja estado observado.
 - [ ] Mensaje de commit describe el cambio concreto.
+
+<!-- EF16-COMPLEMENTO:BEGIN -->
+### Complemento de aceptación EF16
+
+Ejecución 20261209200848-e2ea; complemento UTC 2026-12-09T20:36:23.386Z. 23/23 comprobaciones originales registradas en resultado.json, más 13 comprobaciones complementarias aprobadas. Se verificaron filas SQL reales, tráfico del navegador, visibilidades y comparación Git. Los 18 fragmentos de las cinco respuestas conservan su contenido SHA-256. Proyectos/GitHub quedan fuera del alcance migrado. Ver [informe EF16](evidencias/entrega-final/ef16-complemento.md).
+
+- No hay huellas de las 14 tablas tomadas antes del recorrido original; no se afirma igualdad histórica. Sesiones de Ana/Luis/Carla no identificadas individualmente se preservaron.
+- Evidencia de red obtenida por CDP y captura del catálogo; no es una captura de la interfaz DevTools.
+- EF09: las operaciones principales de archivo/borrado están cubiertas en la ejecución EF16 original; no se ejecutó el helper histórico prepare/verify/cleanup ni su comprobación de huellas.
+- No se reinició API/navegador para una prueba adicional completa UI04; no se ejecutó el flujo de proyectos/GitHub, fuera del alcance migrado.
+- Los hashes verifican vigencia de los 18 extractos, no implican revisión semántica exhaustiva de las cinco respuestas.
+
+EF17 requiere copia limpia, revisión de entrega y autorización de etiqueta/publicación.
+<!-- EF16-COMPLEMENTO:END -->

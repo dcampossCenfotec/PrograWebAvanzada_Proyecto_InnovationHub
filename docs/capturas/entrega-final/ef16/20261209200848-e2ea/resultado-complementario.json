@@ -1,0 +1,135 @@
+{
+  "run": "20261209200848-e2ea",
+  "date": "2026-12-09T20:36:23.386Z",
+  "source": "Ejecución local complementaria EF16",
+  "checks": [
+    {
+      "name": "Network CDP",
+      "result": "PASS",
+      "detail": "GET /api/initiatives HTTP 200; origen 127.0.0.1:5080"
+    },
+    {
+      "name": "26-institucional-anonimo-401",
+      "result": "PASS",
+      "detail": "GET /initiatives/10000000-0000-4000-8000-000000000004 HTTP 401"
+    },
+    {
+      "name": "27-restringida-anonimo-401",
+      "result": "PASS",
+      "detail": "GET /initiatives/10000000-0000-4000-8000-000000000003 HTTP 401"
+    },
+    {
+      "name": "28-privada-anonimo-404",
+      "result": "PASS",
+      "detail": "GET /initiatives/10000000-0000-4000-8000-000000000006 HTTP 404"
+    },
+    {
+      "name": "29-institucional-autenticado-200",
+      "result": "PASS",
+      "detail": "GET /initiatives/10000000-0000-4000-8000-000000000004 HTTP 200"
+    },
+    {
+      "name": "30-restringida-ajena-403",
+      "result": "PASS",
+      "detail": "GET /initiatives/10000000-0000-4000-8000-000000000003 HTTP 403"
+    },
+    {
+      "name": "31-privada-ajena-404",
+      "result": "PASS",
+      "detail": "GET /initiatives/10000000-0000-4000-8000-000000000006 HTTP 404"
+    },
+    {
+      "name": "32-privada-propietaria-200",
+      "result": "PASS",
+      "detail": "GET /initiatives/10000000-0000-4000-8000-000000000006 HTTP 200"
+    },
+    {
+      "name": "33-archivada-propietaria-200",
+      "result": "PASS",
+      "detail": "GET /initiatives/15233fa5-efd7-49da-8667-c2f368f1af00 HTTP 200"
+    },
+    {
+      "name": "Persistencia SQL",
+      "result": "PASS",
+      "detail": "5 solicitudes; 3 membresías; 4 eventos; temporal ausente; estado archivado"
+    },
+    {
+      "name": "Comparación Git",
+      "result": "PASS",
+      "detail": "Cliente y contrato sin diferencias frente al commit del handoff"
+    },
+    {
+      "name": "Cinco respuestas",
+      "result": "PASS",
+      "detail": "18/18 fragmentos de código siguen vigentes; cinco secciones presentes"
+    },
+    {
+      "name": "Limpieza",
+      "result": "PASS",
+      "detail": "Transacción confirmada para IDs exactos; sin reset ni borrado global."
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200,
+      "type": "Fetch",
+      "protocol": "http/1.1",
+      "remoteIPAddress": "127.0.0.1",
+      "server": "Kestrel"
+    },
+    {
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200,
+      "type": "Fetch",
+      "protocol": "http/1.1",
+      "remoteIPAddress": "127.0.0.1",
+      "server": "Kestrel"
+    },
+    {
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200,
+      "type": "Fetch",
+      "protocol": "http/1.1",
+      "remoteIPAddress": "127.0.0.1",
+      "server": "Kestrel"
+    },
+    {
+      "url": "http://127.0.0.1:5080/api/initiatives/10000000-0000-4000-8000-000000000004",
+      "status": 401,
+      "type": "Fetch",
+      "protocol": "http/1.1",
+      "remoteIPAddress": "127.0.0.1",
+      "server": "Kestrel"
+    },
+    {
+      "url": "http://127.0.0.1:5080/api/initiatives/10000000-0000-4000-8000-000000000003",
+      "status": 401,
+      "type": "Fetch",
+      "protocol": "http/1.1",
+      "remoteIPAddress": "127.0.0.1",
+      "server": "Kestrel"
+    },
+    {
+      "url": "http://127.0.0.1:5080/api/initiatives/10000000-0000-4000-8000-000000000006",
+      "status": 404,
+      "type": "Fetch",
+      "protocol": "http/1.1",
+      "remoteIPAddress": "127.0.0.1",
+      "server": "Kestrel"
+    }
+  ],
+  "limits": [
+    "No hay huellas de las 14 tablas tomadas antes del recorrido original; no se afirma igualdad histórica. Sesiones de Ana/Luis/Carla no identificadas individualmente se preservaron.",
+    "Evidencia de red obtenida por CDP y captura del catálogo; no es una captura de la interfaz DevTools.",
+    "EF09: las operaciones principales de archivo/borrado están cubiertas en la ejecución EF16 original; no se ejecutó el helper histórico prepare/verify/cleanup ni su comprobación de huellas.",
+    "No se reinició API/navegador para una prueba adicional completa UI04; no se ejecutó el flujo de proyectos/GitHub, fuera del alcance migrado.",
+    "Los hashes verifican vigencia de los 18 extractos, no implican revisión semántica exhaustiva de las cinco respuestas."
+  ],
+  "documentation": [
+    "docs/respuestas.md",
+    "docs/matriz-evaluacion-entrega-final.md",
+    "docs/plan-entrega-final.md",
+    "README.md"
+  ]
+}

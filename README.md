@@ -1686,3 +1686,17 @@ Estado T3B-05 verificado en el equipo de Daniel: modelo relacional completo, dos
 Dentro de `servidor-net`: `dotnet tool restore`, `dotnet restore --locked-mode` y `dotnet build --no-restore`. Se usa SDK **10.0.404** y EF Core **10.0.15**. La clave **`ConnectionStrings:InnovationHub`** se configura con user-secrets, nunca se versiona su valor. El README específico explica cómo. El README de .NET explica cómo comprobar el destino exclusivo, aplicar ambas migraciones, ejecutar `--verify-domain=true`, comparar Dev/Test y ejecutar `node scripts/verify-read-contract.mjs`. El README incluye `node scripts/verify-rebuild.mjs --confirm=InnovationHub_Tarea3_Test`, con comprobaciones previas a drop/update y protección de Dev. La reconstrucción SQL de cierre fue aprobada con 42 comparaciones HTTP y Dev intacta. Quedan la recepción de Francisco y sus tareas 06–08; todavía no hay etiqueta final de entrega.
 
 La [guía de Francisco para Tarea 3](docs/handoff-francisco-tarea3.md) reúne preparación, documentos, sus tres tareas, prompts y revisión de entrega. Es independiente del handoff histórico del Avance 2.
+
+<!-- EF16-COMPLEMENTO:BEGIN -->
+## Evidencias EF16 de la entrega final
+
+Ejecución 20261209200848-e2ea; complemento UTC 2026-12-09T20:36:23.386Z. 23/23 comprobaciones originales registradas en resultado.json, más 13 comprobaciones complementarias aprobadas. Se verificaron filas SQL reales, tráfico del navegador, visibilidades y comparación Git. Los 18 fragmentos de las cinco respuestas conservan su contenido SHA-256. Proyectos/GitHub quedan fuera del alcance migrado. Ver [informe EF16](docs/evidencias/entrega-final/ef16-complemento.md).
+
+[Capturas y resultados](docs/capturas/entrega-final/ef16/20261209200848-e2ea/resultado-complementario.json). Requisitos: Docker SQL Server, .NET en 5080, React real en 5173; claves privadas solo por variables de entorno y User Secrets.
+
+- No hay huellas de las 14 tablas tomadas antes del recorrido original; no se afirma igualdad histórica. Sesiones de Ana/Luis/Carla no identificadas individualmente se preservaron.
+- Evidencia de red obtenida por CDP y captura del catálogo; no es una captura de la interfaz DevTools.
+- EF09: las operaciones principales de archivo/borrado están cubiertas en la ejecución EF16 original; no se ejecutó el helper histórico prepare/verify/cleanup ni su comprobación de huellas.
+- No se reinició API/navegador para una prueba adicional completa UI04; no se ejecutó el flujo de proyectos/GitHub, fuera del alcance migrado.
+- Los hashes verifican vigencia de los 18 extractos, no implican revisión semántica exhaustiva de las cinco respuestas.
+<!-- EF16-COMPLEMENTO:END -->

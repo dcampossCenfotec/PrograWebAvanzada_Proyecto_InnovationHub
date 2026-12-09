@@ -1,0 +1,6 @@
+Eventos eliminados: 4
+Membresias eliminadas: 3
+Solicitudes eliminadas: 5
+Iniciativas eliminadas: 1
+Usuarios sinteticos eliminados: 1
+COMMIT: fixtures de la ejecucion eliminados; no se restablecio la base.

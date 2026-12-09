@@ -1,0 +1,4 @@
+Referencia handoff: 90a98950ec7b3f5002aea1f6b753aef1171ba1a3
+HEAD: a0b287957c8da68d31a0fca14cb0c470cdd5ba47
+Comparación git diff: (sin diferencias)
+Archivos no rastreados: (ninguno)

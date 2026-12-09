@@ -1,0 +1,800 @@
+{
+  "run": "20261209200848-e2ea",
+  "frontend": "http://localhost:5173",
+  "backend": "http://127.0.0.1:5080",
+  "fixtures": {
+    "email": "ef16.20261209200848-e2ea@example.test",
+    "title": "Plataforma DevOps EF16 20261209200848-e2ea",
+    "temporaryTitle": "Temporal EF16 20261209200848-e2ea",
+    "initiativeId": "15233fa5-efd7-49da-8667-c2f368f1af00",
+    "temporaryId": "f9cd79d1-e6c0-4567-925b-afa29ef9ba8b",
+    "requestIds": [
+      "15ea736b-5c56-4195-8f7a-24b89da1e70c",
+      "74bcc790-0149-4203-b817-9942c892288f",
+      "a84dd586-a637-4dc8-bf97-219dd7807d4c",
+      "41055547-7a5b-4142-bef3-78833cd55382",
+      "7d76552d-ec5e-4067-a08b-932f8393b5e6"
+    ]
+  },
+  "checks": [
+    {
+      "name": "01-api-real",
+      "result": "PASS"
+    },
+    {
+      "name": "02-registro",
+      "result": "PASS"
+    },
+    {
+      "name": "03-perfil",
+      "result": "PASS"
+    },
+    {
+      "name": "04-login",
+      "result": "PASS"
+    },
+    {
+      "name": "05-iniciativa-creada",
+      "result": "PASS"
+    },
+    {
+      "name": "06-iniciativa-detalle",
+      "result": "PASS"
+    },
+    {
+      "name": "07-iniciativa-editada",
+      "result": "PASS"
+    },
+    {
+      "name": "08-iniciativa-eliminada",
+      "result": "PASS"
+    },
+    {
+      "name": "09-solicitud-enviada",
+      "result": "PASS"
+    },
+    {
+      "name": "23-conflicto-409",
+      "result": "PASS"
+    },
+    {
+      "name": "10-solicitud-editada",
+      "result": "PASS"
+    },
+    {
+      "name": "11-solicitud-cancelada",
+      "result": "PASS"
+    },
+    {
+      "name": "12-solicitud-rechazada",
+      "result": "PASS"
+    },
+    {
+      "name": "13-solicitud-aceptada",
+      "result": "PASS"
+    },
+    {
+      "name": "14-equipo-miembros",
+      "result": "PASS"
+    },
+    {
+      "name": "15-equipo-estimacion-superada",
+      "result": "PASS"
+    },
+    {
+      "name": "16-miembro-retirado",
+      "result": "PASS"
+    },
+    {
+      "name": "17-nueva-solicitud",
+      "result": "PASS"
+    },
+    {
+      "name": "18-eliminacion-bloqueada",
+      "result": "PASS"
+    },
+    {
+      "name": "19-iniciativa-archivada",
+      "result": "PASS"
+    },
+    {
+      "name": "20-usuario-inactivo-401",
+      "result": "PASS"
+    },
+    {
+      "name": "21-acceso-no-autorizado",
+      "result": "PASS"
+    },
+    {
+      "name": "22-recurso-inexistente",
+      "result": "PASS"
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/auth/register",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:5080/api/users/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/auth/logout",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/f9cd79d1-e6c0-4567-925b-afa29ef9ba8b",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5080/api/initiatives/f9cd79d1-e6c0-4567-925b-afa29ef9ba8b",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/mine",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/requests",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/requests",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests/15ea736b-5c56-4195-8f7a-24b89da1e70c",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:5080/api/requests/15ea736b-5c56-4195-8f7a-24b89da1e70c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests/15ea736b-5c56-4195-8f7a-24b89da1e70c",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/requests/15ea736b-5c56-4195-8f7a-24b89da1e70c/cancel",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/requests",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/requests/74bcc790-0149-4203-b817-9942c892288f/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests/74bcc790-0149-4203-b817-9942c892288f",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/requests",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/requests/a84dd586-a637-4dc8-bf97-219dd7807d4c/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests/a84dd586-a637-4dc8-bf97-219dd7807d4c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/members",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/22222222-2222-4222-8222-222222222222",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/requests",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/requests/41055547-7a5b-4142-bef3-78833cd55382/decision",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/members",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/members/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users/96d60c41-9a95-4cc3-8c8f-00365402b899",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/requests",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/skills",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/initiatives/15233fa5-efd7-49da-8667-c2f368f1af00/archive",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/mine",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/auth/login",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5080/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/requests/a84dd586-a637-4dc8-bf97-219dd7807d4c",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5080/api/initiatives/83b11f4f-33cf-4c2f-8fed-fe7d6502d3f3",
+      "status": 404
+    }
+  ],
+  "manual": [
+    "Captura de DevTools Network: Playwright no captura la interfaz de DevTools.",
+    "Consulta SQL de filas reales, comprobación de visibilidad y comparación Git.",
+    "Revisar docs/respuestas.md, limpiar únicamente fixtures de esta ejecución y comprobar huellas."
+  ]
+}

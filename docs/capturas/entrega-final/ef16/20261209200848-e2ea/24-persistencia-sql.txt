@@ -1,0 +1,37 @@
+=== BASE ===
+DatabaseName
+------------
+InnovationHub_Final_Dev
+=== INICIATIVA ===
+Title|State|Visibility|EstimatedMembers
+-----|-----|----------|----------------
+Plataforma DevOps EF16 20261209200848-e2ea|archived|public|1
+=== SOLICITUDES ===
+FirstName|State|Role
+---------|-----|----
+Francisco|cancelled|Colaborador DevOps
+Francisco|rejected|Colaborador DevOps
+Francisco|accepted|Colaborador DevOps
+Luis|accepted|Colaborador DevOps
+Francisco|pending|Colaborador DevOps
+=== MEMBRESIAS ===
+FirstName|State|Role
+---------|-----|----
+Ana|active|Propietario
+Luis|active|Colaborador DevOps
+Francisco|retired|Colaborador DevOps
+=== EVENTOS ===
+FirstName|Type|OccurredAt
+---------|----|----------
+Ana|joined|2026-12-09 20:08:58.462 +00:00
+Francisco|joined|2026-12-09 20:09:08.319 +00:00
+Luis|joined|2026-12-09 20:09:10.322 +00:00
+Francisco|retired|2026-12-09 20:09:10.887 +00:00
+=== PERFIL ===
+FirstName|Email|Bio
+---------|-----|---
+Francisco|ef16.20261209200848-e2ea@example.test|Perfil sintético para comprobar persistencia EF16.
+=== BORRADO ===
+RemainingRecords
+----------------
+0

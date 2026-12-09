@@ -1,0 +1,128 @@
+[
+  {
+    "id": "F01",
+    "file": "servidor-net/Controllers/InitiativesController.cs",
+    "originalLine": 20,
+    "currentLine": 20,
+    "valid": true
+  },
+  {
+    "id": "F02",
+    "file": "servidor-net/Servicios/InitiativeWritesService.cs",
+    "originalLine": 30,
+    "currentLine": 30,
+    "valid": true
+  },
+  {
+    "id": "F03",
+    "file": "servidor-net/Datos/InnovationHubContext.cs",
+    "originalLine": 15,
+    "currentLine": 15,
+    "valid": true
+  },
+  {
+    "id": "F04",
+    "file": "servidor-net/Dtos/InitiativeDtos.cs",
+    "originalLine": 21,
+    "currentLine": 21,
+    "valid": true
+  },
+  {
+    "id": "F05",
+    "file": "servidor-net/Migrations/20261113021734_InicialUsuariosIniciativas.cs",
+    "originalLine": 216,
+    "currentLine": 216,
+    "valid": true
+  },
+  {
+    "id": "F06",
+    "file": "servidor-net/Modelos/InitiativeSkill.cs",
+    "originalLine": 3,
+    "currentLine": 3,
+    "valid": true
+  },
+  {
+    "id": "F07",
+    "file": "servidor-net/Servicios/InitiativeQueriesService.cs",
+    "originalLine": 59,
+    "currentLine": 59,
+    "valid": true
+  },
+  {
+    "id": "F08",
+    "file": "servidor-net/Servicios/InitiativeQueriesService.cs",
+    "originalLine": 95,
+    "currentLine": 95,
+    "valid": true
+  },
+  {
+    "id": "F09",
+    "file": "servidor-net/Servicios/InitiativeWritesService.cs",
+    "originalLine": 59,
+    "currentLine": 59,
+    "valid": true
+  },
+  {
+    "id": "F10",
+    "file": "docs/evidencias/entrega-final/ef08-escritura.sql",
+    "originalLine": 18,
+    "currentLine": 18,
+    "valid": true
+  },
+  {
+    "id": "F11",
+    "file": "servidor-net/Modelos/Initiative.cs",
+    "originalLine": 5,
+    "currentLine": 5,
+    "valid": true
+  },
+  {
+    "id": "F12",
+    "file": "servidor-net/Dtos/InitiativeWriteDtos.cs",
+    "originalLine": 15,
+    "currentLine": 15,
+    "valid": true
+  },
+  {
+    "id": "F13",
+    "file": "servidor-net/Dtos/InitiativeDtos.cs",
+    "originalLine": 10,
+    "currentLine": 10,
+    "valid": true
+  },
+  {
+    "id": "F14",
+    "file": "servidor-net/Servicios/InitiativeQueriesService.cs",
+    "originalLine": 104,
+    "currentLine": 104,
+    "valid": true
+  },
+  {
+    "id": "F15",
+    "file": "servidor-net/Dtos/InitiativeDtos.cs",
+    "originalLine": 5,
+    "currentLine": 5,
+    "valid": true
+  },
+  {
+    "id": "F16",
+    "file": "servidor-js/src/controllers/initiatives.controller.js",
+    "originalLine": 57,
+    "currentLine": 57,
+    "valid": true
+  },
+  {
+    "id": "F17",
+    "file": "servidor-js/src/repositories/initiatives.repository.js",
+    "originalLine": 11,
+    "currentLine": 11,
+    "valid": true
+  },
+  {
+    "id": "F18",
+    "file": "servidor-js/src/models/initiative.models.js",
+    "originalLine": 16,
+    "currentLine": 16,
+    "valid": true
+  }
+]
