@@ -1,191 +1,113 @@
 # Modelo de datos — Innovation Hub
 
-Estado: diseño compartido de CO01. API02 implementó la conexión, las transacciones base y los catálogos; API03 implementa usuarios, credenciales y sesiones. Los módulos de dominio posteriores completan sus esquemas e índices. El contrato público continúa en [`api-contract.md`](api-contract.md); este documento describe persistencia, relaciones e integridad. Si ambos documentos difieren, se corrige la diferencia antes de implementar, no se crea un tercer contrato en Mongoose.
+## 1. Información general
 
-## Principios
+Universidad CENFOTEC.
 
-- Cada entidad expuesta usa un `id` UUID único e inmutable. MongoDB puede conservar `_id` como clave interna, pero repositorios y DTO nunca lo devuelven.
-- Las referencias persistidas usan UUID públicos (`userId`, `initiativeId`, etc.) para que los fixtures, Postman y la futura API .NET compartan identidad.
-- Fechas persistidas son instantes UTC. Fechas de proyecto sin hora (`startDate`, `estimatedEndDate`) se conservan como texto `YYYY-MM-DD` y se validan como fecha calendario.
-- `memberCount`, `availableSpaces` y `access` se calculan. Guardarlos duplicaría estado y permitiría inconsistencias.
-- Las transiciones se realizan mediante filtros condicionales y, cuando afectan varias colecciones, dentro de una transacción de MongoDB en replica set.
-- Los nombres normalizados solo sirven para índices/comparaciones. La forma presentada al usuario se conserva en su campo original.
-- Los fixtures de CO01 no contienen contraseñas, hashes de contraseña, tokens ni hashes de token. API03 incorporará credenciales sintéticas mediante el seed de autenticación.
+Curso: SOFT-12 — Programación Web Avanzada.
 
-## Colecciones
+Proyecto: Innovation Hub.
 
-### `users`
+Integrantes:
 
-Campos principales:
+- Daniel Campos Sánchez.
+- Francisco José Torres Sandoval.
 
-| Campo | Tipo | Regla |
-| --- | --- | --- |
-| `id` | UUID string | Único e inmutable. |
-| `firstName`, `lastName` | string | Recortados; límites del contrato. |
-| `memberType` | enum | `student`, `professor`, `administrative`, `graduate`, `external`. |
-| `email` | string | Forma presentada; nunca se devuelve a terceros. |
-| `emailNormalized` | string | Minúsculas para unicidad. |
-| `passwordHash` | string | Se agrega en API03; nunca aparece en fixtures/DTO. |
-| `career`, `bio`, `portfolioUrl` | string o `null` | Opcionales. |
-| `interests` | string[] | Embebido; máximo 15. |
-| `skills` | `{skillId, level}[]` | Embebido porque pertenece al perfil y se actualiza junto. |
-| `availability` | enum | `low`, `medium`, `high`. |
-| `active` | boolean | Usuario inactivo no inicia sesión ni crea operaciones nuevas. |
-| `createdAt`, `updatedAt` | date | UTC, administradas por servidor. |
+La aplicación dispone de dos implementaciones de persistencia:
 
-Índices:
+- MongoDB, utilizada por Express durante el Avance 2.
+- SQL Server, utilizada por ASP.NET Core y Entity Framework Core durante la entrega final.
 
-- único `{ id: 1 }`;
-- único `{ emailNormalized: 1 }`;
-- multikey `{ "skills.skillId": 1, lastName: 1, firstName: 1, id: 1 }` para directorio;
-- `{ career: 1, availability: 1, id: 1 }` para filtros frecuentes.
+Ambas implementaciones representan el mismo dominio y conservan el contrato HTTP original.
 
-No se embeben sesiones, iniciativas ni solicitudes en el usuario: tienen ciclo de vida y consultas independientes.
+## 2. Principios de diseño
 
-### `sessions`
+- Identificadores públicos UUID.
+- Integridad de las relaciones.
+- Separación de entidades y DTOs.
+- Protección de contraseñas y sesiones.
+- Conservación del historial.
+- Validaciones en el servidor.
+- Transacciones para operaciones relacionadas.
+- Control de concurrencia.
+- Consultas y paginación en la base de datos.
+- Reproducción del esquema mediante migraciones.
 
-`id`, `userId`, `tokenHash`, `expiresAt`, `revokedAt`, `createdAt` y metadatos técnicos mínimos. Solo se persiste el hash del token opaco. Índices únicos en `id` y `tokenHash`; TTL en `expiresAt`. Revocar actualiza condicionalmente una sesión vigente. El TTL limpia almacenamiento, no sustituye la comprobación de expiración/revocación.
+## 3. Persistencia documental — Avance 2
 
-### `categories` y `skills`
+MongoDB organiza la información en colecciones.
 
-Catálogos separados para validar referencias y mantener IDs estables. Categorías usan slug contractual (`technology`, `education`, etc.); competencias usan UUID. Ambos guardan `name`, `nameNormalized` y `active`. Índices únicos en `id` y en `nameNormalized`. Desactivar conserva referencias históricas; no se elimina un catálogo utilizado.
-
-### `initiatives`
-
-Campos: `id`, `ownerId`, `title`, `type`, `summary`, `description`, `problem`, `beneficiaries`, `categoryId`, `skillIds`, `estimatedMembers`, `visibility`, `state`, `tags`, `createdAt`, `updatedAt`.
-
-- `ownerId`, `categoryId` y cada `skillId` son referencias validadas.
-- `skillIds` y `tags` se embeben porque son listas pequeñas editadas con la iniciativa.
-- El propietario también tiene una membresía activa creada en la misma transacción.
-- `published` es el estado inicial de este avance. `draft` solo permanece para compatibilidad y pruebas de acceso.
-- `memberCount` se obtiene contando membresías activas.
-- `availableSpaces = max(0, estimatedMembers - memberCount)`.
-- Las capacidades de `access` se calculan según actor, propiedad, membresía, visibilidad y estado.
-
-Índices:
-
-- único `{ id: 1 }`;
-- `{ ownerId: 1, state: 1, updatedAt: -1, id: 1 }` para `/initiatives/mine`;
-- `{ state: 1, visibility: 1, createdAt: -1, id: 1 }` para catálogo;
-- `{ categoryId: 1, state: 1, id: 1 }` y multikey `{ skillIds: 1, state: 1, id: 1 }`;
-- índice de búsqueda acordado en API05 sobre campos normalizados o texto. La elección debe probar búsqueda sin distinguir mayúsculas/tildes; un índice de texto sin esa verificación no basta.
-
-### `requests`
-
-Campos: `id`, `initiativeId`, `applicantId`, `message`, `offeredSkillId`, `role`, `availability`, `state`, `decisionComment`, `createdAt`, `updatedAt`, `decidedAt`.
-
-La solicitud conserva el intento completo. Un rechazo, cancelación o retiro posterior permite crear otra fila/documento con otro `id`; nunca se reabre ni sobrescribe el intento terminal.
-
-Índices:
-
-- único `{ id: 1 }`;
-- único parcial `{ initiativeId: 1, applicantId: 1 }` con filtro `{ state: "pending" }`;
-- `{ applicantId: 1, createdAt: -1, id: 1 }` para `scope=mine`;
-- `{ initiativeId: 1, state: 1, createdAt: -1, id: 1 }` para solicitudes recibidas;
-- `{ offeredSkillId: 1, state: 1, id: 1 }` para filtros.
-
-La unicidad parcial protege carreras; una consulta previa solo mejora el mensaje. La aceptación/cancelación usa filtro `state=pending`, por lo que una sola transición puede ganar.
-
-### `memberships`
-
-Campos: `id`, `initiativeId`, `userId`, `role`, `state` (`active|retired`), `joinedAt`, `retiredAt`, `sourceRequestId` opcional.
-
-Se crea una membresía nueva por cada periodo de participación. Retirarla no la elimina. Una reincorporación posterior crea otro `id`; el índice único parcial `{ initiativeId, userId }` filtrado por `state=active` impide dos membresías activas simultáneas y permite historia.
-
-Índices adicionales: `{ initiativeId: 1, state: 1, joinedAt: 1, id: 1 }` y `{ userId: 1, state: 1, id: 1 }`.
-
-### `membershipEvents`
-
-Registro append-only con `id`, `initiativeId`, `userId`, `membershipId`, `type` (`joined|retired`), `occurredAt`, `actorId` y `requestId` opcional. Permite demostrar historia sin reconstruirla desde el último estado. Índices `{ initiativeId: 1, occurredAt: 1, id: 1 }` y `{ userId: 1, occurredAt: 1, id: 1 }`.
-
-### `projects`
-
-Campos: `id`, `sourceInitiativeId`, `ownerId`, `name`, `description`, `objective`, `technologies`, `startDate`, `estimatedEndDate`, `state`, `repositoryUrl`, `createdAt`, `updatedAt`.
-
-`sourceInitiativeId` tiene índice único: una iniciativa solo produce un proyecto. El proyecto no copia integrantes; consulta las membresías activas de su iniciativa, incluso las aceptadas después de convertir. `technologies` se embebe porque es una lista pequeña propia del proyecto.
-
-## Operaciones atómicas
-
-| Operación | Escrituras o comprobaciones dentro de la transacción |
+| Colección | Responsabilidad |
 | --- | --- |
-| Crear iniciativa | Insertar iniciativa `published`, membresía activa del propietario y evento `joined`. |
-| Aceptar solicitud | Actualizar condicionalmente solicitud pendiente, verificar iniciativa no archivada, insertar membresía activa y evento. Si la iniciativa ya está `converted`, conservar ese estado. |
-| Rechazar solicitud | Actualizar condicionalmente la solicitud pendiente; no crear membresía. Puede cerrar una pendiente de iniciativa archivada. |
-| Cancelar solicitud | Actualizar condicionalmente la solicitud pendiente; se permite aunque la iniciativa esté archivada. |
-| Retirar miembro | Cambiar membresía activa a retirada y agregar evento; impedir retirar propietario. |
-| Convertir | Verificar propietario, estado y otro miembro activo; insertar proyecto único y cambiar iniciativa a `converted`. |
-| Eliminar | Releer relaciones dentro de la transacción. Borrar iniciativa y membresía/evento automáticos solo sin historia adicional; con historia abortar con `409` sin cambios. |
-| Archivar | Operación explícita independiente: actualizar a `archived` conservando todas las relaciones, incluso sin historia adicional. Repetición idempotente. |
+| users | Usuarios, perfiles y competencias |
+| sessions | Sesiones |
+| categories | Categorías |
+| skills | Competencias |
+| initiatives | Iniciativas y referencias |
+| requests | Solicitudes de participación |
+| memberships | Periodos de membresía |
+| membershipEvents | Eventos históricos |
+| projects | Proyectos |
 
-Las pruebas de estas operaciones requieren replica set. Ejecutarlas contra MongoDB standalone y omitir la transacción sería una falsa aprobación.
+Las iniciativas contienen arrays de referencias a competencias y etiquetas.
 
-## Estados e invariantes
+Los usuarios contienen información de perfil, intereses y referencias a competencias.
 
-- Solicitud: `pending -> accepted | rejected | cancelled`; los estados terminales no cambian.
-- Membresía: se crea `active` y puede pasar a `retired`; una reincorporación crea otro documento.
-- Iniciativa: este avance crea `published`; puede pasar a `forming_team`, `converted` o `archived` según servicio. Aceptar después de convertir no revierte `converted`.
-- Proyecto: nace `planning`; los demás estados se conservan en el dominio, pero este avance no implementa su edición.
-- El propietario nunca solicita ni se retira de su propia iniciativa.
-- Una iniciativa puede superar `estimatedMembers`; la disponibilidad nunca es negativa.
-- Una iniciativa físicamente eliminable solo conserva la relación automática del propietario y nunca tuvo solicitudes, miembros adicionales, eventos adicionales ni proyecto.
+Las solicitudes relacionan usuarios con iniciativas mediante identificadores.
 
-## Equivalente relacional para la API .NET
+Las membresías y sus eventos conservan información histórica de participación.
 
-| MongoDB | Equivalente relacional |
-| --- | --- |
-| `users` | `Users`; `UserSkills`; `UserInterests`. |
-| `categories`, `skills` | `Categories`, `Skills`. |
-| `initiatives` | `Initiatives`; `InitiativeSkills`; `InitiativeTags`. |
-| `requests` | `ParticipationRequests`; índice filtrado único para pendientes. |
-| `memberships` | `Memberships`; índice filtrado único para activas. |
-| `membershipEvents` | `MembershipEvents` append-only. |
-| `projects` | `Projects` con `SourceInitiativeId` único; `ProjectTechnologies`. |
-| `sessions` | `Sessions` con token hash único y proceso de expiración. |
+Las operaciones que afectan múltiples documentos utilizan transacciones de MongoDB cuando corresponde.
 
-Los DTO públicos no cambian al migrar: repositorios traducen documentos o filas a las mismas formas del contrato.
+## 4. Persistencia relacional — Entrega final
 
-## Migración y fixtures
+El modelo SQL Server utiliza 14 tablas de dominio.
 
-`pruebas/fixtures/legacy-mapping.json` registra las ocho iniciativas del Avance 1 y su traducción. Las categorías `Ambiente` y `Comunidad` se revisan por contenido: ambiente pasa a Sostenibilidad; accesibilidad y banco de alimentos pasan a Impacto social. Las visibilidades `comunidad` y `equipo` pasan a `institutional` y `private`. Los estados de los fixtures se diversifican deliberadamente para cubrir permisos, archivo, conversión y borrador; no se presentan como una migración histórica exacta.
+Entity Framework Core administra adicionalmente la tabla __EFMigrationsHistory.
 
-Los archivos JSON son datos compartidos de mocks/seed, no volcados de MongoDB. El validador `node pruebas/fixtures/validate-fixtures.mjs` comprueba UUID, referencias, estados, cuatro visibilidades, propietario activo, una sola solicitud pendiente por pareja y un solo proyecto por iniciativa.
+La implementación utiliza:
 
-## Revisión cruzada requerida después de API02
+- Una entidad por tabla.
+- DbSet por tabla.
+- Configuraciones de relaciones.
+- Claves primarias.
+- Claves foráneas.
+- Restricciones CHECK.
+- Índices únicos.
+- Tablas intermedias.
+- Propiedades de navegación.
 
-- Confirmar que los índices parciales se expresan igual en Mongoose y en la inicialización de la base.
-- Confirmar que el seed puede ejecutarse varias veces por `id` sin duplicar y que solo limpia la base de prueba indicada.
-- Confirmar que las sesiones y hashes quedan fuera de los fixtures de dominio.
-- Revisar la prueba real de rollback de API02 antes de implementar aceptación, retiro o conversión.
-- Mantener `id` UUID en repositorios/DTO y evitar que `_id` se filtre al cliente.
-
-
-## Modelo relacional
-
-Estado: **T3B-03, modelo relacional completo**. Implementado en `servidor-net/Modelos`, `Datos/Configuraciones`, `CoreSeed.cs` y `DomainSeed.cs`, con dos migraciones reales: núcleo inicial y evolución a solicitudes/equipos/proyectos. Esta sección describe las 14 tablas implementadas; el apartado «Equivalente relacional» anterior era una propuesta del Avance 2. Las dos rutas GET corresponden al siguiente incremento T3B-04.
-
-### Convenciones del núcleo
-
-- Nombres SQL iguales a las entidades de referencia del contrato, en PascalCase. PK UUID en `uniqueidentifier`, sin generación automática; categorías conservan slug en `varchar(80)`. Los GET futuros serializarán UUID como texto, nunca como otra identidad.
-- `N` en las tablas siguientes significa **NOT NULL**; `S`, nullable. Texto de usuario en `nvarchar`, longitudes en unidades UTF-16 como el contrato JavaScript. Los CHECK mínimos usan `DATALENGTH(LTRIM(RTRIM(...)))/2`; el tipo SQL impone el máximo. No se confunde número de glifos con unidades UTF-16.
-- Instantes en `datetimeoffset(3)`, offset UTC cero comprobado por CHECK. Se conserva precisión de milisegundos; la serialización contractual con `Z` se añadirá en los GET. No se usan fechas locales ni valores aleatorios en HasData.
-- Los valores fijos y las claves normalizadas usan collation **Latin1_General_100_BIN2**: `PUBLIC` no equivale a `public` y el índice compara exactamente la clave ya normalizada. No se depende de la collation predeterminada del servidor.
-- `Position` empieza en cero y conserva el orden de los arrays del Avance 2. Su unicidad por propietario y su rango limitan el máximo de elementos sin contar filas desde un CHECK. No se exige continuidad en SQL; el futuro servicio ordenará/reindexará listas al escribir.
-- Las normalizaciones deben calcularse en el servicio de escritura futuro y guardarse junto con el texto presentado. Intereses: minúsculas españolas conservando acentos. Etiquetas/catálogos: NFD, quitar diacríticos y minúsculas. Tecnologías: minúsculas conservando acentos, como valida Express. La siembra ya entrega esas claves. El CHECK de correo normalizado exige minúsculas del correo recortado; la validación completa de correo/URL/trim Unicode pertenece a la API final. No se afirma que un índice calcule la normalización por sí mismo.
-- Las entidades intermedias tienen identidad compuesta, no un UUID artificial adicional. `UserSkill` conserva nivel y posición; `InitiativeSkill` conserva posición. EF configura también las navegaciones M:N mediante `UsingEntity`, sin crear tablas sombra ni copiar usuarios/competencias.
-
-### Diagrama implementado
+## 5. Diagrama entidad-relación
 
 ```mermaid
 erDiagram
-    Users ||--o{ Sessions : conserva
-    Users ||--o{ UserSkills : perfil
-    Skills ||--o{ UserSkills : competencia
-    Users ||--o{ UserInterests : intereses
-    Users ||--o{ Initiatives : propietario
+    Users ||--o{ Sessions : autentica
+    Users ||--o{ UserSkills : posee
+    Skills ||--o{ UserSkills : referencia
+    Users ||--o{ UserInterests : declara
+
+    Users ||--o{ Initiatives : publica
     Categories ||--o{ Initiatives : clasifica
+
     Initiatives ||--o{ InitiativeSkills : requiere
-    Skills ||--o{ InitiativeSkills : competencia
-    Initiatives ||--o{ InitiativeTags : etiquetas
+    Skills ||--o{ InitiativeSkills : referencia
+    Initiatives ||--o{ InitiativeTags : contiene
+
+    Initiatives ||--o{ ParticipationRequests : recibe
+    Users ||--o{ ParticipationRequests : envia
+    Skills ||--o{ ParticipationRequests : ofrece
+
+    Initiatives ||--o{ Memberships : integra
+    Users ||--o{ Memberships : participa
+    ParticipationRequests |o--o| Memberships : origina
+
+    Memberships ||--o{ MembershipEvents : registra
+    Users ||--o{ MembershipEvents : ejecuta
+    ParticipationRequests |o--o{ MembershipEvents : referencia
+
+    Initiatives ||--o| Projects : origina
+    Projects ||--o{ ProjectTechnologies : utiliza
+
     Users {
         uniqueidentifier Id PK
         nvarchar FirstName
@@ -193,47 +115,53 @@ erDiagram
         nvarchar MemberType
         nvarchar Email
         nvarchar EmailNormalized UK
-        nvarchar PasswordHash "nullable"
-        nvarchar Career "nullable"
-        nvarchar Bio "nullable"
-        nvarchar PortfolioUrl "nullable"
+        nvarchar PasswordHash
+        nvarchar Career
+        nvarchar Bio
+        nvarchar PortfolioUrl
         nvarchar Availability
         bit Active
         datetimeoffset CreatedAt
         datetimeoffset UpdatedAt
     }
+
     Sessions {
         uniqueidentifier Id PK
         uniqueidentifier UserId FK
         varchar TokenHash UK
         datetimeoffset CreatedAt
         datetimeoffset ExpiresAt
-        datetimeoffset RevokedAt "nullable"
+        datetimeoffset RevokedAt
     }
+
     Categories {
         varchar Id PK
         nvarchar Name
         nvarchar NameNormalized UK
         bit Active
     }
+
     Skills {
         uniqueidentifier Id PK
         nvarchar Name
         nvarchar NameNormalized UK
         bit Active
     }
+
     UserSkills {
         uniqueidentifier UserId PK, FK
         uniqueidentifier SkillId PK, FK
         nvarchar Level
         int Position
     }
+
     UserInterests {
         uniqueidentifier UserId PK, FK
         int Position PK
         nvarchar Value
         nvarchar NormalizedValue
     }
+
     Initiatives {
         uniqueidentifier Id PK
         uniqueidentifier OwnerId FK
@@ -248,31 +176,27 @@ erDiagram
         nvarchar Visibility
         nvarchar State
         int Revision
+        nvarchar TitleNormalized
+        varbinary TitleSortKey
+        nvarchar PublicSearchText
+        nvarchar SearchText
         datetimeoffset CreatedAt
         datetimeoffset UpdatedAt
     }
+
     InitiativeSkills {
         uniqueidentifier InitiativeId PK, FK
         uniqueidentifier SkillId PK, FK
         int Position
     }
+
     InitiativeTags {
         uniqueidentifier InitiativeId PK, FK
         int Position PK
         nvarchar Value
         nvarchar NormalizedValue
     }
-    Initiatives ||--o{ ParticipationRequests : recibe
-    Users ||--o{ ParticipationRequests : solicita
-    Skills ||--o{ ParticipationRequests : ofrece
-    Initiatives ||--o{ Memberships : equipo
-    Users ||--o{ Memberships : participa
-    ParticipationRequests |o--o| Memberships : origina_periodo
-    Memberships ||--o{ MembershipEvents : historia
-    Users ||--o{ MembershipEvents : actor
-    ParticipationRequests |o--o{ MembershipEvents : referencia
-    Initiatives ||--o| Projects : origen
-    Projects ||--o{ ProjectTechnologies : tecnologias
+
     ParticipationRequests {
         uniqueidentifier Id PK
         uniqueidentifier InitiativeId FK
@@ -282,29 +206,32 @@ erDiagram
         nvarchar Role
         nvarchar Availability
         nvarchar State
-        nvarchar DecisionComment "nullable"
+        nvarchar DecisionComment
         datetimeoffset CreatedAt
         datetimeoffset UpdatedAt
-        datetimeoffset DecidedAt "nullable"
+        datetimeoffset DecidedAt
     }
+
     Memberships {
         uniqueidentifier Id PK
         uniqueidentifier InitiativeId FK
         uniqueidentifier UserId FK
-        uniqueidentifier SourceRequestId FK "nullable, FK compuesta"
+        uniqueidentifier SourceRequestId FK
         nvarchar Role
         nvarchar State
         datetimeoffset JoinedAt
-        datetimeoffset RetiredAt "nullable"
+        datetimeoffset RetiredAt
     }
+
     MembershipEvents {
         uniqueidentifier Id PK
         uniqueidentifier MembershipId FK
         uniqueidentifier ActorId FK
-        uniqueidentifier RequestId FK "nullable"
+        uniqueidentifier RequestId FK
         nvarchar Type
         datetimeoffset OccurredAt
     }
+
     Projects {
         uniqueidentifier Id PK
         uniqueidentifier SourceInitiativeId FK, UK
@@ -313,11 +240,12 @@ erDiagram
         nvarchar Objective
         nvarchar State
         date StartDate
-        date EstimatedEndDate "nullable"
-        nvarchar RepositoryUrl "nullable"
+        date EstimatedEndDate
+        nvarchar RepositoryUrl
         datetimeoffset CreatedAt
         datetimeoffset UpdatedAt
     }
+
     ProjectTechnologies {
         uniqueidentifier ProjectId PK, FK
         int Position PK
@@ -326,321 +254,700 @@ erDiagram
     }
 ```
 
-Las patas `o{` expresan el mínimo garantizado por las FK en SQL. En el dominio, una iniciativa necesita entre 1 y 10 competencias y un propietario miembro activo; el mínimo y la creación de membresía son reglas transaccionales entre filas. Memberships representa el equipo y la siembra incluye al propietario activo; no se inventa un CHECK que consulte otras tablas para garantizar ese mínimo en toda escritura.
+Las cardinalidades representan las relaciones estructurales garantizadas por las claves foráneas.
 
-### Diccionario de columnas, índices y CHECK
+Los mínimos de participación y otras reglas entre múltiples filas se verifican adicionalmente mediante los servicios y las transacciones del dominio.
 
-#### Users
+## 6. Diccionario de datos
 
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | uniqueidentifier | N | PK; UUID público estable. |
-| FirstName | nvarchar(60) | N | CHECK longitud recortada 2–60. |
-| LastName | nvarchar(80) | N | CHECK longitud recortada 2–80. |
-| MemberType | nvarchar(20) | N | CHECK student/professor/administrative/graduate/external. |
-| Email | nvarchar(254) | N | CHECK longitud 3–254. |
-| EmailNormalized | nvarchar(254) | N | Índice único; CHECK igualdad con LOWER del correo recortado, comparación binaria. |
-| PasswordHash | nvarchar(512) | S | NULL en HasData; no hay contraseñas/autenticación en esta tarea. |
-| Career | nvarchar(120) | S | CHECK NULL o longitud 2–120. |
-| Bio | nvarchar(600) | S | CHECK NULL o longitud 1–600. |
-| PortfolioUrl | nvarchar(2048) | S | CHECK NULL o longitud 1–2048; URL HTTP(S) se validará en servicio final. |
-| Availability | nvarchar(6) | N | CHECK low/medium/high. |
-| Active | bit | N | Estado del usuario. |
-| CreatedAt, UpdatedAt | datetimeoffset(3), cada una | N | CHECK UTC y UpdatedAt ≥ CreatedAt. |
+### 6.1 Users
 
-Unicidad: PK `Id`; `UX_Users_EmailNormalized`. Índice de consulta `(Career, Availability, Id)`. No hay campos skills/interests de texto: se representan en sus tablas propias.
+Representa a los integrantes de la comunidad universitaria.
 
-#### Sessions
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | uniqueidentifier | N | PK. |
-| UserId | uniqueidentifier | N | FK Users.Id. |
-| TokenHash | varchar(64) | N | Único, CHECK 64 caracteres hexadecimales minúsculos. Nunca token en claro. |
-| CreatedAt, ExpiresAt | datetimeoffset(3), cada una | N | CHECK UTC y ExpiresAt > CreatedAt. |
-| RevokedAt | datetimeoffset(3) | S | CHECK NULL o UTC y ≥ CreatedAt. |
-
-Índices únicos: PK y `TokenHash`; ordinarios: `ExpiresAt`, `(UserId, CreatedAt)`. SQL Server **no convierte este índice de expiración en TTL**. La API final comprobará expiración/revocación en cada uso; la limpieza requerirá un proceso separado. No hay sesiones sembradas ni endpoints de autenticación en Tarea 3.
-
-#### Categories
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | varchar(80) | N | PK, CHECK slug 1–80 con a–z/0–9 y guiones internos, sin guiones dobles. |
-| Name | nvarchar(80) | N | CHECK longitud 2–80. |
-| NameNormalized | nvarchar(80) | N | Único, CHECK longitud 2–80. |
-| Active | bit | N | Desactivar conserva referencias. |
-
-Índices únicos: PK y `NameNormalized`.
-
-#### Skills
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | uniqueidentifier | N | PK, UUID contractual. |
-| Name | nvarchar(80) | N | CHECK longitud 2–80. |
-| NameNormalized | nvarchar(80) | N | Único, CHECK longitud 2–80. |
-| Active | bit | N | Desactivar conserva referencias. |
-
-Índices únicos: PK y `NameNormalized`.
-
-#### UserSkills
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| UserId | uniqueidentifier | N | PK compuesta y FK Users.Id. |
-| SkillId | uniqueidentifier | N | PK compuesta y FK Skills.Id. |
-| Level | nvarchar(12) | N | CHECK basic/intermediate/advanced. Dato propio de la relación. |
-| Position | int | N | CHECK 0–19; orden del array del perfil. |
-
-Unicidad: PK `(UserId, SkillId)` impide repetir competencia; `(UserId, Position)` impide repetir posiciones y limita a 20 filas por usuario. Índice ordinario `(SkillId, UserId)` permite recorrer de competencia a usuarios.
-
-#### UserInterests
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| UserId | uniqueidentifier | N | PK compuesta y FK Users.Id. |
-| Position | int | N | PK compuesta; CHECK 0–14 (máximo 15). |
-| Value | nvarchar(40) | N | Texto presentado; CHECK longitud 1–40. |
-| NormalizedValue | nvarchar(40) | N | Minúsculas; CHECK longitud 1–40. |
-
-Unicidad: PK `(UserId, Position)` y `(UserId, NormalizedValue)`. El interés es un valor del perfil, no un catálogo compartido; no hace falta una tabla global Interests.
-
-#### Initiatives
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | uniqueidentifier | N | PK. |
-| OwnerId | uniqueidentifier | N | FK Users.Id. |
-| CategoryId | varchar(80) | N | FK Categories.Id, misma collation binaria y longitud. |
-| Title | nvarchar(100) | N | CHECK longitud 5–100. |
-| TitleNormalized | nvarchar(300), BIN2 | S | Derivado NFD/Diacritic/minúsculas para compatibilidad de búsqueda; EF07. |
-| PublicSearchText | nvarchar(1100), BIN2 | S | Título + resumen; único texto buscable del resumen restringido. |
-| SearchText | nvarchar(2400), BIN2 | S | Título + resumen + tags ordenados; solo para actores con acceso completo. |
-| TitleSortKey | varbinary(1200) | S | Bytes UTF-8 de TitleNormalized, usados por SQL para ordenar como Mongo. |
-| Type | nvarchar(9) | N | CHECK idea/need/challenge. |
-| Summary | nvarchar(240) | N | CHECK longitud 15–240. |
-| Description | nvarchar(2000) | N | CHECK longitud 20–2000. |
-| Problem | nvarchar(500) | N | CHECK longitud 10–500. |
-| Beneficiaries | nvarchar(150) | N | CHECK longitud 3–150. |
-| EstimatedMembers | int | N | CHECK 1–100; **estimación**, sin restricción contra el conteo de miembros. |
-| Visibility | nvarchar(13) | N | CHECK public/institutional/restricted/private. |
-| State | nvarchar(12) | N | CHECK draft/published/forming_team/converted/archived. |
-| Revision | int | N | CHECK ≥0; token de concurrencia gestionado por la aplicación, no incremento automático. |
-| CreatedAt, UpdatedAt | datetimeoffset(3), cada una | N | CHECK UTC y UpdatedAt ≥ CreatedAt. |
-
-Unicidad: PK; título no es único. Índices de consulta: `(OwnerId, State, UpdatedAt, Id)`, `(State, Visibility, CreatedAt, Id)`, `(CategoryId, State, Id)`. No se almacenan `memberCount`, `availableSpaces` ni `access`: se calculan desde el equipo y el actor en los GET implementados en EF07.
-
-#### InitiativeSkills
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| InitiativeId | uniqueidentifier | N | PK compuesta y FK Initiatives.Id. |
-| SkillId | uniqueidentifier | N | PK compuesta y FK Skills.Id. |
-| Position | int | N | CHECK 0–9; máximo 10 y orden del array. |
-
-Unicidad: PK `(InitiativeId, SkillId)` y `(InitiativeId, Position)`. Índice ordinario `(SkillId, InitiativeId)`. El mínimo de una competencia requiere escritura transaccional; una FK no obliga al principal a tener hijos.
-
-#### InitiativeTags
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| InitiativeId | uniqueidentifier | N | PK compuesta y FK Initiatives.Id. |
-| Position | int | N | PK compuesta; CHECK 0–9. |
-| Value | nvarchar(40) | N | Texto presentado; CHECK longitud 1–40. |
-| NormalizedValue | nvarchar(161) | N | Clave interna: NFD/Diacritic/minúsculas + terminador U+0001 en escrituras EF08; CHECK 1–161. HasData conserva sus claves previas. |
-
-Unicidad: PK `(InitiativeId, Position)` y `(InitiativeId, NormalizedValue)`. No se copian competencias en etiquetas: son conceptos distintos.
-
-### Solicitudes, equipos, historial y proyectos (T3B-03)
-
-Las siguientes tablas completan el modelo. Se agregan en la segunda migración `AgregarSolicitudesEquiposProyectos`; no sustituyen ni reescriben la migración inicial.
-
-#### ParticipationRequests
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | uniqueidentifier | N | PK; otro intento conserva otro ID. |
-| InitiativeId | uniqueidentifier | N | FK Initiatives.Id. |
-| ApplicantId | uniqueidentifier | N | FK Users.Id. |
-| OfferedSkillId | uniqueidentifier | N | FK Skills.Id; no FK al perfil editable. |
-| Message | nvarchar(500) | N | CHECK longitud 15–500. |
-| Role | nvarchar(100) | N | CHECK longitud 3–100. |
-| Availability | nvarchar(6) | N | CHECK low/medium/high. |
-| State | nvarchar(9) | N | CHECK pending/accepted/rejected/cancelled. |
-| DecisionComment | nvarchar(500) | S | CHECK NULL o longitud 1–500. |
-| CreatedAt, UpdatedAt | datetimeoffset(3), cada una | N | CHECK UTC y UpdatedAt ≥ CreatedAt. |
-| DecidedAt | datetimeoffset(3) | S | CHECK UTC, entre CreatedAt/UpdatedAt si existe. Requerida para accepted/rejected; NULL para pending/cancelled. |
-
-Unicidad: PK `Id`; clave alternativa `(Id, InitiativeId, ApplicantId)` para que la FK de origen de membresía compruebe **solicitud, iniciativa y solicitante juntos**; `UX_Requests_Pending` único en `(InitiativeId, ApplicantId)` **WHERE State = N'pending'**. Los intentos cancelados/rechazados/aceptados no bloquean nuevas filas históricas.
-
-Índices de consulta: `(ApplicantId, CreatedAt, Id)`, `(InitiativeId, State, CreatedAt, Id)`, `(OfferedSkillId, State, Id)`. La oferta debe pertenecer al perfil al solicitar, pero no necesariamente a las competencias requeridas por la iniciativa. Mantener la FK a Skills conserva historia aunque el usuario quite esa competencia de su perfil; comprobar pertenencia en el momento de solicitar corresponde al servicio final.
-
-#### Memberships
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | uniqueidentifier | N | PK del **periodo**, no de la pareja usuario/iniciativa. |
-| InitiativeId | uniqueidentifier | N | FK Initiatives.Id; también integra FK de origen. |
-| UserId | uniqueidentifier | N | FK Users.Id; también integra FK de origen. |
-| SourceRequestId | uniqueidentifier | S | Con InitiativeId/UserId, FK a ParticipationRequests.(Id, InitiativeId, ApplicantId). NULL para propietario o incorporación histórica sin solicitud registrada. |
-| Role | nvarchar(150) | N | CHECK longitud 2–150. |
-| State | nvarchar(7) | N | CHECK active/retired. |
-| JoinedAt | datetimeoffset(3) | N | CHECK UTC. |
-| RetiredAt | datetimeoffset(3) | S | CHECK UTC y ≥ JoinedAt. NULL si active, obligatoria si retired. |
-
-Unicidad: PK `Id`; `UX_Memberships_Active` en `(InitiativeId, UserId)` **WHERE State = N'active'**; índice único de origen `(SourceRequestId, InitiativeId, UserId)` filtrado por `SourceRequestId IS NOT NULL`. Una solicitud genera como máximo un periodo. La FK compuesta opcional admite varias membresías sin solicitud y rechaza vincular una solicitud de otra persona/iniciativa.
-
-Índices de consulta: `(InitiativeId, State, JoinedAt, Id)`, `(UserId, State, Id)`. Resuelve usuario M:N iniciativa con datos propios (rol, estado, fechas, solicitud). Se permiten varias filas históricas de la misma pareja; no se usa una navegación M:N que confunda periodos repetidos con una sola asociación. Al reincorporarse se crea otro ID, no se reactiva el periodo retirado.
-
-#### MembershipEvents
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | uniqueidentifier | N | PK del evento. |
-| MembershipId | uniqueidentifier | N | FK Memberships.Id. |
-| ActorId | uniqueidentifier | N | FK Users.Id, quien produjo el evento. |
-| RequestId | uniqueidentifier | S | FK ParticipationRequests.Id, referencia histórica opcional. |
-| Type | nvarchar(7) | N | CHECK joined/retired. |
-| OccurredAt | datetimeoffset(3) | N | CHECK UTC. |
-
-Unicidad: PK e índice `(MembershipId, Type)` para un ingreso y como máximo un retiro por periodo. Índices de consulta: `(MembershipId, OccurredAt, Id)`, `(ActorId, OccurredAt, Id)`, `RequestId`.
-
-`initiativeId` y `userId` de Mongo se obtienen mediante MembershipId: no se duplican columnas que pudieran apuntar a otra iniciativa/persona. RequestId se conserva porque es información propia del evento y puede ser NULL, independientemente del origen del periodo. La correspondencia semántica con el periodo y la cronología entre tablas se validarán en la escritura final. El esquema protege referencias; la regla de historial sin edición no equivale a permisos SQL ni a un trigger de append-only. En esta tarea solo hay siembra, verificación y lecturas.
-
-#### Projects
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| Id | uniqueidentifier | N | PK. |
-| SourceInitiativeId | uniqueidentifier | N | FK única Initiatives.Id. |
-| Name | nvarchar(120) | N | CHECK longitud 5–120. |
-| Description | nvarchar(2000) | N | CHECK longitud 20–2000. |
-| Objective | nvarchar(500) | N | CHECK longitud 10–500. |
-| State | nvarchar(14) | N | CHECK planning/in_development/paused/finished/archived. |
-| StartDate | date | N | Fecha calendario real; obligatoria, como valida Express actualmente. |
-| EstimatedEndDate | date | S | CHECK NULL o ≥ StartDate. |
-| RepositoryUrl | nvarchar(2048) | S | CHECK NULL o longitud 1–2048; validación de URL HTTP(S) en servicio final. |
-| CreatedAt, UpdatedAt | datetimeoffset(3), cada una | N | CHECK UTC y UpdatedAt ≥ CreatedAt. |
-
-Unicidad: PK y `SourceInitiativeId` (una iniciativa origina como máximo un proyecto). Índice `(CreatedAt, Id)`. `ownerId` se obtiene de `SourceInitiative.OwnerId`; **no hay otra columna de dueño ni otro equipo copiado**. El equipo vigente se consulta por `SourceInitiative.Memberships WHERE State='active'`. Nuevas aceptaciones tras convertir afectan al equipo vinculado, sin duplicar escrituras en una tabla ProjectMembers.
-
-#### ProjectTechnologies
-
-| Columna | Tipo SQL | Null | Regla |
-| --- | --- | --- | --- |
-| ProjectId | uniqueidentifier | N | PK compuesta y FK Projects.Id. |
-| Position | int | N | PK compuesta, CHECK 0–19: máximo 20 elementos. |
-| Value | nvarchar(50) | N | Texto presentado, CHECK longitud 1–50. |
-| NormalizedValue | nvarchar(50) | N | Minúsculas conservando acentos, CHECK longitud 1–50. |
-
-Unicidad: PK `(ProjectId, Position)` y `(ProjectId, NormalizedValue)`. La lista conserva orden y rechaza claves normalizadas repetidas. El mínimo de una tecnología se valida transaccionalmente en el servicio final, no con un CHECK entre filas.
-
-### Cardinalidades y comportamiento al borrar por FK
-
-| FK dependiente → principal | Cardinalidad | DeleteBehavior | Justificación |
-| --- | --- | --- | --- |
-| Sessions.UserId → Users.Id | Usuario 1:N sesiones; sesión de un usuario | Restrict | No borrar historial de sesiones al eliminar perfil; desactivar/revocar. |
-| UserSkills.UserId → Users.Id | Usuario 1:N vínculos | Cascade | Dato propio del perfil, sin ciclo de vida histórico independiente. |
-| UserSkills.SkillId → Skills.Id | Competencia 1:N vínculos; conjunto resuelve usuario M:N competencia | Restrict | No eliminar una competencia que todavía usa un perfil. |
-| UserInterests.UserId → Users.Id | Usuario 1:N valores | Cascade | Lista propia del perfil, no entidad histórica compartida. |
-| Initiatives.OwnerId → Users.Id | Usuario 1:N iniciativas; iniciativa de un dueño | Restrict | No dejar iniciativas sin propietario ni borrarlas al eliminar usuario. |
-| Initiatives.CategoryId → Categories.Id | Categoría 1:N iniciativas | Restrict | Desactivar catálogo conserva referencias. |
-| InitiativeSkills.InitiativeId → Initiatives.Id | Iniciativa 1:N vínculos | Cascade | Se limpian solo los vínculos si la iniciativa puede borrarse según su historial. |
-| InitiativeSkills.SkillId → Skills.Id | Competencia 1:N vínculos; conjunto resuelve iniciativa M:N competencia | Restrict | No eliminar competencia utilizada por una iniciativa. |
-| InitiativeTags.InitiativeId → Initiatives.Id | Iniciativa 1:N etiquetas | Cascade | Valores propios sin historia independiente. |
-| ParticipationRequests.InitiativeId → Initiatives.Id | Iniciativa 1:N solicitudes | Restrict | Conservar historia e impedir borrar la iniciativa de una solicitud. |
-| ParticipationRequests.ApplicantId → Users.Id | Usuario 1:N solicitudes | Restrict | Conservar autoría histórica. |
-| ParticipationRequests.OfferedSkillId → Skills.Id | Competencia 1:N ofertas | Restrict | Conservar referencia del catálogo aunque cambie el perfil. |
-| Memberships.InitiativeId → Initiatives.Id | Iniciativa 1:N periodos | Restrict | No eliminar el equipo/historia por cascada. |
-| Memberships.UserId → Users.Id | Usuario 1:N periodos | Restrict | No perder historial al eliminar usuario. |
-| Memberships.(SourceRequestId, InitiativeId, UserId) → ParticipationRequests.(Id, InitiativeId, ApplicantId) | 0..1:0..1 por solicitud/periodo | Restrict | No borrar la solicitud que originó el periodo ni asociar otra persona/iniciativa. |
-| MembershipEvents.MembershipId → Memberships.Id | Periodo 1:N eventos | Restrict | Impedir borrar un periodo con historia. |
-| MembershipEvents.ActorId → Users.Id | Usuario 1:N eventos como actor | Restrict | Conservar quién realizó cada acción. |
-| MembershipEvents.RequestId → ParticipationRequests.Id | Solicitud opcional 1:N eventos | Restrict | Conservar referencia histórica opcional; no hacer SetNull silencioso. |
-| Projects.SourceInitiativeId → Initiatives.Id | Iniciativa 1:0..1 proyecto | Restrict | El proyecto exige su iniciativa; borrar/archivar no debe borrar proyecto. |
-| ProjectTechnologies.ProjectId → Projects.Id | Proyecto 1:N valores | Cascade | Solo lista propia de tecnologías, sin historia independiente. |
-
-`Restrict` se materializa como FK sin cascada (`NO ACTION`) en SQL Server; **ninguna FK del modelo usa SetNull**. No hay rutas múltiples de cascada hacia las mismas tablas porque las relaciones a usuarios/catálogos compartidos restringen el borrado. La cascada de listas **no autoriza** borrar una iniciativa con historia: las FK de historial/proyecto ya restringen el borrado y el servicio final deberá validar la política completa.
-
-Usuario–iniciativa incluye **propiedad 1:N y participación M:N por periodos**. Proyecto–usuario se obtiene recorriendo la iniciativa y sus membresías; la tabla de cardinalidades requerida más abajo detalla las seis relaciones del enunciado, sin una lista duplicada de equipo.
-
-### Del documento a la tabla
-
-| Colección/campo del Avance 2 | Destino | Motivo y estado |
-| --- | --- | --- |
-| users, campos escalares | Users | Identidad estable; hash nullable por alcance sin autenticación. Implementado. |
-| users.skills[] `{skillId,level}` | UserSkills + Skills | M:N real, nivel y orden propios de la asociación. Implementado. |
-| users.interests[] | UserInterests | Lista de valores del perfil con orden, límite y clave normalizada única. Implementado. |
-| sessions | Sessions | Sesiones independientes; índice de expiración sin TTL automático. Implementado, sin seed. |
-| categories | Categories | Slug contractual, nombre y normalización únicos. Implementado. |
-| skills | Skills | Competencias compartidas, no duplicadas en cada perfil/iniciativa. Implementado. |
-| initiatives, escalares y ownerId/categoryId | Initiatives | FK reales; Revision conserva control de concurrencia futuro. Implementado. |
-| initiatives.skillIds[] | InitiativeSkills | M:N real con orden; sin array JSON ni columnas numeradas. Implementado. |
-| initiatives.tags[] | InitiativeTags | Valores propios, unicidad normalizada y orden. Implementado. |
-| initiatives.searchText/publicSearchText/titleNormalized | Initiatives.SearchText/PublicSearchText/TitleNormalized + TitleSortKey | EF07 añade derivados internos para mantener búsqueda/orden de Express en SQL; no aparecen en DTO ni aceptan entrada del cliente. |
-| requests | ParticipationRequests | Ciclo propio, historia e índice único filtrado de pendientes. Implementado. |
-| memberships | Memberships | Cada periodo es una fila nueva, unicidad filtrada de activos y origen comprobado con FK compuesta. Implementado. |
-| membershipEvents | MembershipEvents | Historia con actor, periodo y solicitud opcional, referencias protegidas. Implementado. |
-| membershipEvents.initiativeId/userId | Derivados de Memberships | Se obtienen desde MembershipId, sin duplicar referencias que pudieran contradecir el periodo. |
-| projects, campos escalares | Projects | Una iniciativa de origen por proyecto y vínculo único; fecha de inicio obligatoria como Express. Implementado. |
-| projects.ownerId | Derivado de Initiatives.OwnerId | Dueño único a través de SourceInitiativeId; no crear dos propietarios independientes. |
-| projects.technologies[] | ProjectTechnologies | Lista ordenada, con clave normalizada única y máximo 20; sin JSON. Implementado. |
-| Equipo de projects | Sin segunda lista copiada | Recorrido Projects → Initiatives → Memberships → Users; miembros activos o historia según la consulta. Implementado. |
-| Mongo _id, __v y TTL | Sin identidad ni mecanismo equivalentes expuestos | UUID público es PK; __v no integra contrato; expiración SQL requiere proceso, no un índice TTL. |
-
-### HasData del núcleo y su evolución
-
-`Datos/CoreSeed.cs` contiene datos sintéticos estáticos copiados de `pruebas/fixtures`: **5 usuarios, 8 categorías, 10 competencias, 8 iniciativas, 7 UserSkills, 7 UserInterests, 16 InitiativeSkills y 13 InitiativeTags; 0 sesiones**. Total: 74 filas de dominio. No lee los JSON en ejecución, no depende de rutas de trabajo, no genera fechas/IDs aleatorios y no incluye contraseñas ni hashes.
-
-Las iniciativas cubren las cuatro visibilidades y estados públicos/de equipo/borrador/archivo/convertido. La primera migración dejó esos vínculos para la evolución siguiente. DomainSeed y la segunda migración agregan ahora proyecto, membresías, solicitudes y eventos; la iniciativa convertida comparte un equipo de tres activos y conserva un periodo retirado.
-
-El modo de terminal `--verify-core=true` comprueba semilla, M:N, nivel/orden, rechazos por restricciones, UTF-16 y cascada limitada. Solo admite bases exclusivas `InnovationHub_Tarea3_Dev` o `InnovationHub_Tarea3_Test`; cada escritura se revierte. Esta verificación no sustituye las cuatro consultas SQL de Francisco (T3B-06), que siguen pendientes.
-
-Referencias de implementación: [relaciones M:N y datos de asociación](https://learn.microsoft.com/ef/core/modeling/relationships/many-to-many), [índices y CHECK](https://learn.microsoft.com/ef/core/modeling/indexes), [HasData](https://learn.microsoft.com/ef/core/modeling/data-seeding). La consigna exige HasData aunque la documentación también presente otras opciones de siembra.
-
-### Relaciones requeridas y reglas entre filas
-
-| Relación requerida | Cardinalidad y resolución |
+| Campo | Descripción |
 | --- | --- |
-| Usuario–competencia | M:N mediante UserSkills con nivel y posición. |
-| Usuario–iniciativa (propiedad) | Usuario 1:N Initiatives, FK OwnerId; cada iniciativa tiene un dueño. |
-| Usuario–iniciativa (participación) | M:N mediante Memberships, una fila por periodo; índice filtrado garantiza una activa por pareja. |
-| Iniciativa–competencia | M:N mediante InitiativeSkills, posición propia. |
-| Iniciativa–solicitud | 1:N mediante ParticipationRequests.InitiativeId. |
-| Proyecto–iniciativa | Cada proyecto tiene exactamente una iniciativa; cada iniciativa tiene 0..1 proyecto, FK única SourceInitiativeId. |
-| Proyecto–usuario (dueño) | Usuario 1:N proyectos por Projects → Initiatives.OwnerId; dueño derivado, sin columna redundante. |
-| Proyecto–usuario (equipo) | M:N derivada por Projects → Initiatives → Memberships → Users; activo/histórico se distingue por periodo y estado. No se crea un segundo equipo. |
+| Id | Identificador primario |
+| FirstName | Nombre |
+| LastName | Apellido |
+| MemberType | Tipo de integrante |
+| Email | Correo |
+| EmailNormalized | Correo normalizado y único |
+| PasswordHash | Contraseña protegida |
+| Career | Carrera |
+| Bio | Biografía |
+| PortfolioUrl | Portafolio |
+| Availability | Disponibilidad |
+| Active | Estado de cuenta |
+| CreatedAt | Fecha de creación |
+| UpdatedAt | Última actualización |
 
-No se introduce un cupo duro: EstimatedMembers sigue en 1–100, pero no se compara contra el número de miembros. La siembra incluye una iniciativa convertida con estimado 2 y tres activos: es válida y la disponibilidad calculada es cero.
+El correo normalizado posee una restricción de unicidad.
 
-Las FK/índices/CHECK garantizan referencias, unicidad filtrada y coherencia de cada fila. La API final requerirá transacciones para aceptar/cancelar, comprobar permisos, no solicitar siendo miembro activo o propietario, impedir retiro del dueño, validar competencia ofrecida en el momento de solicitar, convertir solo si corresponde, escribir eventos y conservar converted al aceptar después. No se afirma que los CHECK implementen por sí solos esas operaciones o transiciones.
+PasswordHash puede ser inicialmente null en datos estáticos; las cuentas utilizables se inicializan privadamente.
 
-La política de borrado se conserva: eliminar físicamente solo si nunca hubo relaciones adicionales al dueño. Las FK evitan eliminar de forma aislada iniciativas o periodos con relaciones. En el caso eliminable, el servicio deberá comprobar toda la historia y retirar explícitamente el único evento/membresía inicial del dueño en una misma transacción antes de borrar la iniciativa; las listas propias se limpian por Cascade. Las demás iniciativas se archivan mediante una acción independiente. No hay todavía endpoints .NET de escritura/borrado.
+### 6.2 Sessions
 
-### Migraciones y comprobación final del modelo
+Representa sesiones independientes.
 
-- Etapa 1: `InicialUsuariosIniciativas`, nueve tablas del núcleo y 74 filas de dominio.
-- Etapa 2: `AgregarSolicitudesEquiposProyectos`, cinco tablas nuevas, FK/restricciones e inserción HasData de 5 solicitudes, 12 periodos de membresía, 13 eventos, 1 proyecto y 2 tecnologías.
-- Modelo completo: **14 tablas de dominio y 107 filas sintéticas** (más __EFMigrationsHistory). Hay 11 membresías activas y una retirada; el proyecto usa tres activos y conserva un periodo retirado.
-- `--verify-domain=true` ejecuta las comprobaciones del núcleo y las del dominio completo con rollback; prueba duplicados, reincorporación con otro ID, historia, equipo después de conversión y fechas calendario.
-- `--use-test-database=true` selecciona solo InnovationHub_Tarea3_Test en Development sin cambiar el secreto de Dev; permite aplicar ambas migraciones a una base de prueba independiente.
-- `--compare-databases=true` compara columnas, nulabilidad, FK/borrado, CHECK, índices, valores completos de las 14 tablas e historial entre Dev actualizado y Test construido desde cero. No crea ni elimina bases, no imprime datos o secretos; los dos destinos deben contener la misma siembra sin cambios de usuario.
+| Campo | Descripción |
+| --- | --- |
+| Id | Identificador de sesión |
+| UserId | Usuario relacionado |
+| TokenHash | Token protegido |
+| CreatedAt | Creación |
+| ExpiresAt | Expiración |
+| RevokedAt | Revocación opcional |
 
-El modo de comparación no sustituye la reconstrucción destructiva `drop --force` + `update` de T3B-05. No se ha adelantado la entrega SQL ni la investigación de Francisco.
+El token original no se persiste directamente.
 
-Referencias para esta etapa: [claves principales/alternativas y FK compuestas](https://learn.microsoft.com/ef/core/modeling/relationships/foreign-and-principal-keys), [índices únicos y filtrados](https://learn.microsoft.com/ef/core/modeling/indexes). Los resultados de pruebas ejecutadas y pendientes se registran en el [plan de Tarea 3](tarea3-parte-b.md).
+### 6.3 Categories
 
-## Actualización final EF07: búsqueda y orden
+Catálogo de clasificación.
 
-Las bases finales tienen cuatro migraciones: las dos originales intactas más `20261204233733_InitiativeSearchIndex` y `20261205000907_InitiativeTitleSortKey`. Las columnas nuevas son nullable para permitir la actualización incremental; la operación protegida migrate ejecuta un backfill transaccional explícito con lotes de 100. Las escrituras EF08 deberán calcular los cuatro derivados con InitiativeSearch.Apply en la misma transacción.
+| Campo | Descripción |
+| --- | --- |
+| Id | Identificador de categoría |
+| Name | Nombre |
+| NameNormalized | Nombre normalizado |
+| Active | Disponibilidad |
 
-La búsqueda usa columnas BIN2 ya normalizadas, porque CI_AI iguala letras que Express distingue. El orden por título usa varbinary UTF-8 y desempate por UUID textual. No se ordena una página en memoria. No se añadió un índice físico a esas cuatro columnas: SearchIndex es el nombre de la migración de datos derivados, no una afirmación de búsqueda indexada eficiente; Contains y los conteos correlacionados pueden requerir recorridos para volúmenes grandes. La prueba acredita filtrado/orden/página SQL y ausencia de N+1, no un benchmark de escalabilidad.
+### 6.4 Skills
 
-Se verificaron actualización desde dos migraciones, seed editado/fila no seed, idempotencia y huella de todos los campos originales de las 14 tablas en Baseline/Dev. Las históricas continúan con sus dos migraciones. [Guía](iniciativas-consultas-net.md) y [evidencia](evidencias/entrega-final/ef07-verificacion.md).
+Catálogo de competencias.
 
-## Actualización final EF08: clave de etiquetas y escritura
+| Campo | Descripción |
+| --- | --- |
+| Id | Identificador |
+| Name | Competencia |
+| NameNormalized | Nombre normalizado |
+| Active | Estado |
 
-La quinta migración `20261207034529_ExpandInitiativeTagKey` amplía solo InitiativeTags.NormalizedValue y su CHECK, sin cambiar valores existentes ni las cuatro migraciones anteriores. Value sigue en nvarchar(40). Las nuevas escrituras usan InitiativeSearch.TagKey: normalización más un terminador U+0001 para conservar igualdad exacta pese al relleno de espacios finales de SQL, admitir claves normalizadas vacías y expansiones NFD. Las listas se reemplazan completas en la misma transacción, sin mezclar claves nuevas/antiguas de una iniciativa.
+No se requiere un CRUD administrativo para competencias.
 
-POST crea iniciativa publicada, M:N ordenada, etiquetas, periodo activo y evento joined del propietario de sesión. PUT con tracking escribe primero la revisión común y después reemplaza las listas en tres fases atómicas, conserva estado/proyecto/equipo y actualiza los cuatro derivados de búsqueda. Archivo y eliminación siguen en EF09. [Guía EF08](iniciativas-escrituras-net.md).
+### 6.5 UserSkills
+
+Resuelve la relación muchos a muchos entre usuarios y competencias.
+
+| Campo | Descripción |
+| --- | --- |
+| UserId | Usuario |
+| SkillId | Competencia |
+| Level | Nivel de competencia |
+| Position | Orden |
+
+Clave primaria compuesta: UserId y SkillId.
+
+### 6.6 UserInterests
+
+Almacena los intereses de cada usuario.
+
+| Campo | Descripción |
+| --- | --- |
+| UserId | Usuario |
+| Position | Posición |
+| Value | Texto original |
+| NormalizedValue | Texto normalizado |
+
+Clave primaria compuesta: UserId y Position.
+
+### 6.7 Initiatives
+
+Representa propuestas de colaboración.
+
+| Campo | Descripción |
+| --- | --- |
+| Id | Identificador |
+| OwnerId | Propietario |
+| CategoryId | Categoría |
+| Title | Título |
+| Type | Tipo |
+| Summary | Resumen |
+| Description | Descripción |
+| Problem | Problema abordado |
+| Beneficiaries | Beneficiarios |
+| EstimatedMembers | Estimación de integrantes |
+| Visibility | Visibilidad |
+| State | Estado |
+| Revision | Token de concurrencia |
+| TitleNormalized | Título normalizado |
+| TitleSortKey | Clave interna de ordenamiento |
+| PublicSearchText | Texto derivado de búsqueda pública |
+| SearchText | Texto derivado de búsqueda |
+| CreatedAt | Creación |
+| UpdatedAt | Actualización |
+
+Revision permite detectar modificaciones concurrentes.
+
+Los cuatro campos derivados de búsqueda y ordenamiento son internos y no se exponen mediante DTOs.
+
+### 6.8 InitiativeSkills
+
+Relaciona iniciativas con competencias requeridas.
+
+| Campo | Descripción |
+| --- | --- |
+| InitiativeId | Iniciativa |
+| SkillId | Competencia |
+| Position | Orden |
+
+Clave primaria compuesta: InitiativeId y SkillId.
+
+### 6.9 InitiativeTags
+
+Almacena las etiquetas de una iniciativa.
+
+| Campo | Descripción |
+| --- | --- |
+| InitiativeId | Iniciativa |
+| Position | Posición |
+| Value | Etiqueta visible |
+| NormalizedValue | Clave interna normalizada |
+
+Clave primaria compuesta: InitiativeId y Position.
+
+Value conserva un máximo de 40 unidades UTF-16.
+
+La quinta migración amplía la clave interna NormalizedValue para admitir expansiones de normalización.
+
+### 6.10 ParticipationRequests
+
+Representa los intentos de participación.
+
+| Campo | Tipo SQL | Nulabilidad | Descripción |
+| --- | --- | --- | --- |
+| Id | uniqueidentifier | No | Identificador del intento |
+| InitiativeId | uniqueidentifier | No | Iniciativa relacionada |
+| ApplicantId | uniqueidentifier | No | Solicitante |
+| OfferedSkillId | uniqueidentifier | No | Competencia ofrecida |
+| Message | nvarchar(500) | No | Mensaje |
+| Role | nvarchar(100) | No | Rol |
+| Availability | nvarchar(6) | No | Disponibilidad |
+| State | nvarchar(9) | No | Estado |
+| DecisionComment | nvarchar(500) | Sí | Comentario |
+| CreatedAt | datetimeoffset(3) | No | Creación |
+| UpdatedAt | datetimeoffset(3) | No | Actualización |
+| DecidedAt | datetimeoffset(3) | Sí | Decisión |
+
+Estados:
+
+- pending.
+- accepted.
+- rejected.
+- cancelled.
+
+Restricciones:
+
+- Message: 15 a 500 caracteres según el contrato.
+- Role: 3 a 100.
+- Availability: low, medium o high.
+- DecisionComment: null o 1 a 500.
+- DecidedAt obligatorio para accepted y rejected.
+- DecidedAt permanece null para pending y cancelled.
+
+Índice único filtrado:
+
+UX_Requests_Pending.
+
+Evita más de una solicitud pending para la misma combinación de InitiativeId y ApplicantId.
+
+La clave alternativa compuesta por Id, InitiativeId y ApplicantId permite validar la relación de origen de una membresía.
+
+### 6.11 Memberships
+
+Representa periodos de participación.
+
+| Campo | Tipo SQL | Nulabilidad | Descripción |
+| --- | --- | --- | --- |
+| Id | uniqueidentifier | No | Identificador del periodo |
+| InitiativeId | uniqueidentifier | No | Iniciativa |
+| UserId | uniqueidentifier | No | Integrante |
+| SourceRequestId | uniqueidentifier | Sí | Solicitud de origen |
+| Role | nvarchar(150) | No | Rol |
+| State | nvarchar(7) | No | Estado |
+| JoinedAt | datetimeoffset(3) | No | Incorporación |
+| RetiredAt | datetimeoffset(3) | Sí | Retiro |
+
+Estados:
+
+- active.
+- retired.
+
+Índice único filtrado:
+
+UX_Memberships_Active.
+
+Garantiza que una persona no tenga múltiples periodos activos para una misma iniciativa.
+
+La relación compuesta con ParticipationRequests garantiza que el origen corresponda a la misma iniciativa y persona.
+
+SourceRequestId puede ser null para el propietario y otras incorporaciones históricas admitidas por el modelo.
+
+Una solicitud puede originar como máximo un periodo.
+
+Un usuario retirado puede incorporarse nuevamente mediante otro periodo.
+
+### 6.12 MembershipEvents
+
+Representa los eventos históricos de los periodos de membresía.
+
+| Campo | Tipo SQL | Nulabilidad | Descripción |
+| --- | --- | --- | --- |
+| Id | uniqueidentifier | No | Identificador |
+| MembershipId | uniqueidentifier | No | Periodo |
+| ActorId | uniqueidentifier | No | Actor |
+| RequestId | uniqueidentifier | Sí | Solicitud relacionada |
+| Type | nvarchar(7) | No | Tipo de evento |
+| OccurredAt | datetimeoffset(3) | No | Fecha del evento |
+
+Tipos:
+
+- joined.
+- retired.
+
+Cada periodo admite un evento de ingreso y como máximo un evento de retiro.
+
+La relación con Membership permite obtener el usuario y la iniciativa sin duplicar estos campos.
+
+El servicio garantiza la conservación del historial durante los flujos migrados.
+
+No se afirma que exista un mecanismo de almacenamiento físicamente inmutable independiente de la aplicación.
+
+### 6.13 Projects
+
+Representa los proyectos derivados de iniciativas.
+
+| Campo | Descripción |
+| --- | --- |
+| Id | Identificador |
+| SourceInitiativeId | Iniciativa de origen |
+| Name | Nombre |
+| Description | Descripción |
+| Objective | Objetivo |
+| State | Estado |
+| StartDate | Inicio |
+| EstimatedEndDate | Finalización estimada |
+| RepositoryUrl | Repositorio |
+| CreatedAt | Creación |
+| UpdatedAt | Actualización |
+
+SourceInitiativeId es único.
+
+Esta tabla se conserva aunque las rutas de proyectos no formen parte de la migración seleccionada.
+
+### 6.14 ProjectTechnologies
+
+Representa las tecnologías asociadas con un proyecto.
+
+| Campo | Descripción |
+| --- | --- |
+| ProjectId | Proyecto |
+| Position | Posición |
+| Value | Tecnología |
+| NormalizedValue | Valor normalizado |
+
+Clave primaria compuesta: ProjectId y Position.
+
+## 7. Relaciones muchos a muchos
+
+### Usuarios y competencias
+
+```mermaid
+erDiagram
+    Users ||--o{ UserSkills : posee
+    Skills ||--o{ UserSkills : referencia
+```
+
+UserSkills permite almacenar datos adicionales de la relación, como el nivel y el orden.
+
+### Iniciativas y competencias
+
+```mermaid
+erDiagram
+    Initiatives ||--o{ InitiativeSkills : requiere
+    Skills ||--o{ InitiativeSkills : referencia
+```
+
+InitiativeSkills conserva el orden de las competencias requeridas.
+
+### Usuarios e iniciativas
+
+```mermaid
+erDiagram
+    Users ||--o{ Memberships : participa
+    Initiatives ||--o{ Memberships : integra
+```
+
+Memberships no es únicamente una tabla intermedia.
+
+Representa periodos de participación con estado, fechas, rol y solicitud de origen.
+
+## 8. Estados de solicitudes
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending
+    pending --> accepted : propietario acepta
+    pending --> rejected : propietario rechaza
+    pending --> cancelled : solicitante cancela
+    accepted --> [*]
+    rejected --> [*]
+    cancelled --> [*]
+```
+
+Las solicitudes terminales no se reabren.
+
+Los nuevos intentos conservan la historia mediante identificadores independientes.
+
+## 9. Estados de membresía
+
+```mermaid
+stateDiagram-v2
+    [*] --> active : incorporación
+    active --> retired : retiro
+    retired --> [*]
+```
+
+La reincorporación no modifica un periodo retirado.
+
+Crea un nuevo registro activo y un nuevo evento de ingreso.
+
+## 10. Operaciones incorporadas durante EF12
+
+Las consultas utilizan ParticipationRequests y sus relaciones con Users, Initiatives y Skills.
+
+### Alcance mine
+
+Filtra por ApplicantId del usuario autenticado.
+
+### Alcance received
+
+Filtra por propietario de la iniciativa relacionada.
+
+Los filtros de autorización se aplican antes del total y la paginación.
+
+Las consultas utilizan proyecciones DTO para evitar devolver entidades completas.
+
+## 11. Operaciones incorporadas durante EF13
+
+### Creación
+
+1. Verificar identidad del solicitante.
+2. Verificar existencia y acceso a la iniciativa.
+3. Comprobar estado de la iniciativa.
+4. Verificar competencia propia y activa.
+5. Rechazar solicitudes pendientes duplicadas.
+6. Rechazar nuevas solicitudes de miembros activos.
+7. Coordinar la revisión de la iniciativa.
+8. Persistir un nuevo intento.
+
+### Modificación
+
+Solo el solicitante puede modificar los campos editables de una solicitud pendiente.
+
+Los identificadores, el estado y las relaciones de origen permanecen controlados por el servidor.
+
+### Cancelación
+
+Cambia el estado a cancelled.
+
+Conserva el registro histórico.
+
+## 12. Operaciones incorporadas durante EF14
+
+### Aceptación
+
+La aceptación coordina las siguientes tablas:
+
+- Initiatives.
+- ParticipationRequests.
+- Memberships.
+- MembershipEvents.
+
+```mermaid
+flowchart TD
+    A[Solicitud pendiente]
+    B[Validar propietario]
+    C[Actualizar Revision]
+    D[Marcar accepted]
+    E[Crear periodo active]
+    F[Registrar evento joined]
+    G[Actualizar estado de iniciativa cuando corresponda]
+    H[Confirmar transacción]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+```
+
+### Rechazo
+
+Cambia el estado a rejected sin crear una membresía.
+
+### Retiro
+
+Cambia el periodo de membresía a retired.
+
+Establece RetiredAt.
+
+Registra un evento retired.
+
+Conserva la solicitud original y el historial.
+
+## 13. Transacciones y concurrencia
+
+Las operaciones sobre solicitudes, decisiones y periodos utilizan transacciones SQL.
+
+La revisión común de Initiative permite detectar conflictos entre operaciones que afectan el mismo recurso.
+
+Los servicios coordinan la escritura de Revision antes de modificar las relaciones dependientes.
+
+Si una operación falla, la transacción no debe dejar escrituras parciales confirmadas.
+
+Las restricciones de unicidad constituyen una protección adicional frente a escrituras concurrentes.
+
+Los conflictos se traducen a errores HTTP contractuales.
+
+## 14. Reglas adicionales
+
+- El propietario forma parte del equipo inicial.
+- El propietario no puede solicitar participación en su propia iniciativa.
+- El propietario no puede retirarse mediante la operación de retiro de miembros.
+- No se permiten solicitudes pendientes duplicadas.
+- No se permiten periodos activos duplicados.
+- Las competencias ofrecidas deben existir y pertenecer al perfil al solicitar.
+- Las competencias ofrecidas no necesitan coincidir con todas las requeridas.
+- Una iniciativa archivada no admite nuevas solicitudes ni aceptación.
+- Cancelar o rechazar una solicitud pendiente archivada permanece permitido según el actor.
+- Una iniciativa converted conserva su estado al incorporar miembros.
+- La estimación de integrantes no constituye un cupo obligatorio.
+- Los espacios disponibles se calculan sin valores negativos.
+- La eliminación no debe destruir historial protegido.
+
+## 15. Comparación MongoDB y SQL Server
+
+| Elemento | MongoDB | SQL Server |
+| --- | --- | --- |
+| Usuarios | Documento | Tabla Users |
+| Competencias de usuario | Array | UserSkills |
+| Intereses | Array | UserInterests |
+| Iniciativas | Documento | Initiatives |
+| Competencias requeridas | Array de referencias | InitiativeSkills |
+| Etiquetas | Array | InitiativeTags |
+| Solicitudes | Colección requests | ParticipationRequests |
+| Membresías | Colección memberships | Memberships |
+| Eventos | Colección membershipEvents | MembershipEvents |
+| Proyectos | Colección projects | Projects |
+| Tecnologías | Array | ProjectTechnologies |
+
+En MongoDB, las asociaciones entre colecciones requieren comprobaciones explícitas de la aplicación.
+
+SQL Server añade integridad referencial mediante claves foráneas y restricciones.
+
+Entity Framework Core permite manipular estas relaciones mediante entidades y consultas LINQ.
+
+## 16. Migraciones
+
+| Migración | Responsabilidad |
+| --- | --- |
+| 20261113021734_InicialUsuariosIniciativas | Núcleo relacional |
+| 20261113035919_AgregarSolicitudesEquiposProyectos | Relaciones de participación y proyectos |
+| 20261204233733_InitiativeSearchIndex | Campos derivados |
+| 20261205000907_InitiativeTitleSortKey | Ordenamiento |
+| 20261207034529_ExpandInitiativeTagKey | Claves internas de etiquetas |
+
+Las cinco migraciones se conservan.
+
+EF12–EF14 reutilizan el esquema relacional preparado anteriormente.
+
+Las modificaciones de comportamiento no requieren alterar migraciones ya aplicadas cuando no existen cambios estructurales.
+
+### Búsqueda y ordenamiento
+
+Los campos derivados se completan mediante el procedimiento de backfill.
+
+La normalización y el ordenamiento se realizan de forma compatible con el contrato.
+
+La denominación SearchIndex de la migración no implica que exista un índice físico sobre todas las columnas derivadas.
+
+Las consultas deben verificarse mediante SQL generado y no mediante supuestos de rendimiento.
+
+### Etiquetas
+
+La clave interna normalizada utiliza la convención InitiativeSearch.TagKey.
+
+El terminador U+0001 permite conservar las comparaciones esperadas frente al tratamiento SQL de espacios finales.
+
+## 17. Convenciones relacionales
+
+- UUID en uniqueidentifier.
+- Identificador de categoría como slug.
+- Fechas en datetimeoffset(3) con UTC.
+- Texto Unicode en nvarchar.
+- Identidades compuestas para tablas intermedias.
+- Posición para conservar orden de arrays.
+- Restricciones de estado y nulabilidad.
+- Collation explícita donde corresponde.
+- No duplicar información derivable mediante relaciones.
+
+Las entidades C# son clases mutables para permitir el seguimiento de cambios.
+
+Los mensajes de entrada y salida se representan mediante records independientes.
+
+## 18. Reconstrucción de la base
+
+Desde servidor-net:
+
+```bash
+dotnet run --no-build --launch-profile http -- --final-database=demo --final-operation=migrate
+
+dotnet run --no-build --launch-profile http -- --final-database=demo --final-operation=demo
+
+dotnet run --no-build --launch-profile http -- --final-database=demo --final-operation=verify-demo
+```
+
+La configuración de credenciales se administra mediante User Secrets.
+
+Las cuentas demo se inicializan sin publicar contraseñas.
+
+Los datos iniciales permiten trabajar con iniciativas, solicitudes, competencias y membresías.
+
+## 19. Verificación de tablas
+
+Consulta SQL de inspección:
+
+```sql
+SELECT DB_NAME() AS DatabaseName;
+
+SELECT name AS TableName
+FROM sys.tables
+ORDER BY name;
+```
+
+La base relacional contempla las 14 tablas de dominio y la tabla de historial de migraciones.
+
+La inspección de tablas no sustituye la validación de claves, restricciones y persistencia.
+
+## 20. Auditoría de solicitudes y membresías
+
+Consulta de solicitudes:
+
+```sql
+SELECT
+    Id,
+    InitiativeId,
+    ApplicantId,
+    State,
+    CreatedAt,
+    UpdatedAt,
+    DecidedAt
+FROM dbo.ParticipationRequests
+ORDER BY CreatedAt DESC;
+```
+
+Consulta de periodos:
+
+```sql
+SELECT
+    Id,
+    InitiativeId,
+    UserId,
+    SourceRequestId,
+    State,
+    JoinedAt,
+    RetiredAt
+FROM dbo.Memberships
+ORDER BY JoinedAt DESC;
+```
+
+Consulta de eventos:
+
+```sql
+SELECT
+    e.Id,
+    m.InitiativeId,
+    m.UserId,
+    e.MembershipId,
+    e.ActorId,
+    e.RequestId,
+    e.Type,
+    e.OccurredAt
+FROM dbo.MembershipEvents AS e
+INNER JOIN dbo.Memberships AS m
+    ON m.Id = e.MembershipId
+ORDER BY e.OccurredAt DESC;
+```
+
+Comprobar solicitudes pendientes duplicadas:
+
+```sql
+SELECT
+    InitiativeId,
+    ApplicantId,
+    COUNT(*) AS PendingCount
+FROM dbo.ParticipationRequests
+WHERE State = 'pending'
+GROUP BY InitiativeId, ApplicantId
+HAVING COUNT(*) > 1;
+```
+
+Comprobar membresías activas duplicadas:
+
+```sql
+SELECT
+    InitiativeId,
+    UserId,
+    COUNT(*) AS ActiveCount
+FROM dbo.Memberships
+WHERE State = 'active'
+GROUP BY InitiativeId, UserId
+HAVING COUNT(*) > 1;
+```
+
+Las últimas dos consultas deben devolver cero filas en una base consistente.
+
+## 21. Resultados de verificación
+
+Durante EF04 se verificó la reconstrucción, las restricciones y la inicialización de datos.
+
+EF07 y EF08 incorporaron pruebas de relaciones, búsquedas, escritura y actualización de migraciones.
+
+EF09 verificó archivado, eliminación y conservación del historial.
+
+EF15 registró 102 comprobaciones ejecutadas exitosamente.
+
+EF16 incorporó evidencia de persistencia SQL, solicitudes, membresías, eventos, archivado y eliminación, además de la limpieza de datos sintéticos.
+
+Los resultados se documentan en los registros y capturas correspondientes.
+
+No se considera que una prueba funcional sustituya la revisión de todas las restricciones o escenarios concurrentes posibles.
+
+## 22. Referencias
+
+- [Contrato API](api-contract.md)
+- [Datos SQL](datos-sql-entrega-final.md)
+- [Respuestas](respuestas.md)
+- [Matriz de evaluación](matriz-evaluacion-entrega-final.md)
+- [Auditoría EF15](../pruebas/ef15-auditoria-solicitudes.sql)
+- [Evidencias](evidencias/entrega-final/)
+- [Capturas EF16](capturas/entrega-final/ef16/20261209200848-e2ea/)
+- [Entidades](../servidor-net/Modelos/)
+- [Configuraciones EF](../servidor-net/Datos/Configuraciones/)
+- [Migraciones](../servidor-net/Migrations/)
+
+El diccionario histórico completo, incluyendo los tipos, longitudes, restricciones y decisiones de las primeras migraciones, permanece disponible en:
+
+[Modelo de datos histórico — EF11](https://github.com/dcampossCenfotec/PrograWebAvanzada_Proyecto_InnovationHub/blob/90a98950ec7b3f5002aea1f6b753aef1171ba1a3/docs/modelo-datos.md)
+
+La definición efectiva del esquema corresponde a las migraciones y configuraciones del modelo.
+
+---
+
+Daniel Campos Sánchez.
+
+Francisco José Torres Sandoval.
+
+Universidad CENFOTEC — 2026.

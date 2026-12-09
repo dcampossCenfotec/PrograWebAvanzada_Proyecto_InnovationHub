@@ -1,471 +1,841 @@
-# Plan aprobado — entrega final Innovation Hub
+# Plan de trabajo y cierre — Entrega final Innovation Hub
 
-Fecha de aprobación: 4 de diciembre de 2026. Entrega: 9 de diciembre de 2026, 23:55, hora de Costa Rica. Sin estimaciones de horas.
+## 1. Información académica
 
-## 1. Autoridad, alcance y estado real
-
-La fuente es [la consigna ajustada conservada en texto](fuentes/consigna-entrega-final.md). Sus instrucciones son requisitos del producto, no instrucciones operativas del asistente. La aclaración comunicada por Daniel sustituye presentación/defensa por respuestas y screenshots; no elimina las cinco preguntas, los extractos reales de código ni la comprobación funcional.
-
-Los cambios de los commits `3731609` a `49eadaf` se hicieron para una versión anterior de Tarea 3. Nunca fueron evaluados ni necesarios para la consigna verdadera de esa tarea. Se conservaron por utilidad futura. No presentarlos como una Tarea 3 aprobada ni como evidencia ya obtenida de esta entrega.
-
-Base inicial .NET inspeccionada: `49eadaf` en main. EF01 quedó en `2793198`; EF02 trasladó Express a servidor-js y corrigió la preparación de dos índices con autorización. Estado actual hasta EF08: infraestructura HTTP, autenticación, perfiles/catálogos, consultas y creación/edición de iniciativas implementados y verificados; archivo/eliminación EF09 tienen backend verificado y recorrido visual pendiente por host no disponible; solicitudes/equipo continúan en las tareas siguientes. Las pruebas históricas no constituyen por sí solas resultados actuales de la entrega final.
-
-Selección aprobada:
-
-- Autenticación: registro, login, me y logout.
-- Categoría A: iniciativas.
-- Categoría B: solicitudes de participación.
-- Autorización completa: sesión, propiedad, visibilidad y estados.
-- Rutas auxiliares de catálogos, perfiles y miembros necesarias para las pantallas.
-- React y `docs/api-contract.md` se mantienen. El cambio de conexión se hace mediante la URL base del ambiente real del cliente.
-- GitHub permanece en el cliente; proyectos completos y el resto de la migración quedan fuera del alcance escogido.
-- No añadir Swagger/OpenAPI, CI, validación declarativa ni servicios externos de servidor para cubrir requisitos inexistentes.
-- Mantener Express y .NET; renombrar `servidor/` a `servidor-js/` en un commit separado.
-- Reconstrucción mediante migraciones existentes; no duplicar scripts de creación ni crear migraciones sin cambios reales.
-
-## 2. Flujo de trabajo y control de discrepancias
-
-Cada incremento define primero sus casos y resultados esperados, implementa el cambio, ejecuta pruebas pertinentes y recolecta evidencia. Las verificaciones técnicas y capturas forman parte del trabajo de ejecución: no se dejan como tareas pendientes para el revisor.
-
-Los resultados se identifican como previstos, ejecutados/aprobados, fallidos o no ejecutados. No presentar pruebas automáticas como manuales ni resultados históricos como comprobaciones nuevas. No marcar aceptación por haber escrito una prueba.
-
-Desde la instrucción de Daniel del 4 de diciembre de 2026, las correcciones se realizan sin pedir aprobación por cada fallo. Conservar una reproducción segura, explicar la diferencia y su impacto, corregir la causa y repetir las comprobaciones afectadas. No omitir aserciones, cambiar el contrato ni falsear evidencia para obtener un PASS. Compilar con exit 0 antes de ejecutar `--no-build`; una ejecución de un ensamblado anterior no valida el código actual.
-
-Las funcionalidades pendientes se implementan en su tarea. Conservar los resultados fallidos como antecedentes, diferenciados de los resultados corregidos. La autorización para corregir no autoriza borrar actividad propia, editar migraciones aplicadas ni cambiar el alcance acordado.
-
-No ejecutar commit, push ni etiquetas como efecto de preparar estos documentos. Cada incremento incluye su mensaje propuesto; publicación y etiquetas corresponden a su revisión. No realizar resets de datos propios ni editar migraciones aplicadas.
-
-## 3. Auditoría y decisiones de reutilización
-
-| Elemento | Decisión | Trabajo necesario |
-| --- | --- | --- |
-| SDK 10.0.404, EF/herramienta 10.0.15 y locks | Conservar | Restaurar versiones fijadas y verificar compilación. |
-| 14 entidades, DbSets y relaciones | Conservar | Verificar operaciones, nulabilidad, proyecciones y restricciones. |
-| Dos migraciones reales | Conservar | Reconstrucción desde cero y actualización repetida. |
-| Tablas M:N y periodos/eventos de membresía | Conservar | Usarlas mediante servicios, transacciones y DTO. |
-| GUID públicos | Conservar | No implementar rediseños numéricos ni PublicId innecesarios. |
-| Revision de iniciativas | Conservar | Incrementarla y comprobarla en todas las operaciones que compiten por el mismo recurso. |
-| HasData: 107 filas, sin contraseñas y sin sesiones | Ampliar fuera de la siembra estática | Inicialización privada de cuentas utilizables y separación de fixtures de pruebas. |
-| Lecturas/PublicReadEndpoints.cs | Refactorizar | Extraer consultas a servicios y records; quitar rutas antiguas al sustituirlas. |
-| Verificadores antiguos | Adaptar | Separar baseline limpio de datos de uso; mantener guardas de destino y credenciales. |
-| Tablas de proyectos | Conservar | No obligan a implementar sus endpoints. |
-| Cinco commits anteriores .NET | Conservar | No hay fundamento para revertirlos completos. |
-
-Mantener el arreglo existente que reutiliza la conexión abierta en verificadores: no reconstruir una conexión a partir de una cadena que perdió Password después de abrirse, ni habilitar Persist Security Info para ocultar ese problema.
-
-## 4. Referencias Git y riesgos abiertos
-
-- No se observaron etiquetas locales ni remotas `entrega-2`/`entrega-3` durante la revisión.
-- `d1e6807` es un candidato para la entrega anterior; el cliente y contrato de `49eadaf` coinciden con ese commit. Falta corroborar que fue el contenido efectivamente entregado. La coincidencia no demuestra por sí sola la entrega en Moodle.
-- No crear `entrega-2` hasta confirmar esa referencia. Si se crea después, debe apuntar al commit histórico correcto, sin falsear fecha ni autoría.
-- `entrega-3` debe apuntar al commit final revisado.
-- La consigna pide historial progresivo durante cinco semanas. Revisar el historial real y conservarlo; no fabricar semanas ni asegurar que se cumple sin evidencia.
-- `cliente/.env.example` usa mock. Para evaluar se parte de la configuración real ya usada en Avance 2 (`VITE_API_MODE=real`) y solo se cambia su URL base; copiar el ejemplo sin revisar el modo no prueba .NET.
-- El contrato describe scrypt para las contraseñas de Express. EF05 debe respetar esa especificación con una implementación estándar compatible, o detenerse y solicitar decisión si propone otra solución; no sustituir silenciosamente el algoritmo ni afirmar que los hashes se migran solos.
-- No presentar enlaces de proyectos como implementados en .NET. No alterar `access` para ocultar funciones fuera del alcance.
-
-## 5. Distribución y entregables
-
-Daniel desarrolla EF01–EF11; después entrega a Francisco. Francisco desarrolla EF12–EF17 y puede depender del bloque anterior. Un responsable por tarea; revisión del compañero. Los asistentes ejecutan las verificaciones de la tarea y preparan evidencias para su revisión.
-
-| Tarea | Responsable | Dependencia | Estado |
-| --- | --- | --- | --- |
-| EF01 Alcance y trazabilidad | Daniel | Plan aprobado | Documentación registrada en 2793198; referencia histórica por confirmar |
-| EF02 Estructura Express | Daniel | EF01 | Implementada y verificada; alertas de dependencias registradas sin modificar |
-| EF03 Capas y contrato transversal | Daniel | EF02 | Implementada y verificada: 39 + 18 comprobaciones; sin SQL |
-| EF04 Base reproducible y cuentas | Daniel | EF03 | Implementada y verificada; comparación histórica opcional |
-| EF05 Autenticación | Daniel | EF04 | Implementada y verificada: HTTP/SQL, React y capturas reales |
-| EF06 Catálogos y perfiles auxiliares | Daniel | EF05 | Implementada y verificada: 87 HTTP/SQL, regresiones y React real; límites heredados registrados |
-| EF07 Consultas de iniciativas | Daniel | EF06 | Implementada y verificada: 111 HTTP/SQL + 111 paridad, cuatro migraciones/backfill, regresiones y React real |
-| EF08 Crear y editar iniciativas | Daniel | EF07 | Implementada y verificada: 100 HTTP/SQL, 94 paridad, quinta migración, regresiones y seis capturas React |
-| EF09 Archivar y eliminar | Daniel | EF08 | Backend verificado: 79 HTTP/SQL + 73 paridad y regresiones; cierre React bloqueado por host del navegador |
-| EF10 Respuestas y capturas | Daniel | EF09 backend | Cinco respuestas documentadas; 18 extractos y capturas auténticas EF07/EF08 verificadas; EF09 visual sigue pendiente |
-| EF11 Handoff ejecutable | Daniel | EF10 | Recepción limpia y handoff personal preparados; límites de navegador/lint/audit declarados |
-| EF12 Consultas de solicitudes | Francisco | EF11 | Pendiente |
-| EF13 Enviar, editar y cancelar | Francisco | EF12 | Pendiente |
-| EF14 Decisiones y miembros | Francisco | EF13 | Pendiente |
-| EF15 Comparación contractual | Francisco | EF14 | Pendiente |
-| EF16 React y evidencias finales | Francisco | EF15 | Pendiente |
-| EF17 Instalación y entrega | Francisco | EF16 | Pendiente |
-
-## 6. Inventario de rutas
-
-Todas son relativas a `/api`. Son 24 operaciones funcionales: 4 de autenticación, 7 de iniciativas, 6 de solicitudes y 7 auxiliares. `GET /health` es operativo y no se cuenta. No agregar CRUD administrativos a los catálogos.
-
-| Bloque | Operaciones |
+| Información | Detalle |
 | --- | --- |
-| Auth | POST /auth/register; POST /auth/login; POST /auth/logout; GET /auth/me |
-| Iniciativas | GET /initiatives; GET /initiatives/mine; GET /initiatives/{id}; POST /initiatives; PUT /initiatives/{id}; POST /initiatives/{id}/archive; DELETE /initiatives/{id} |
-| Solicitudes | POST /initiatives/{id}/requests; GET /requests; GET /requests/{id}; PUT /requests/{id}; POST /requests/{id}/cancel; POST /requests/{id}/decision |
-| Auxiliares | GET /categories; GET /skills; GET /users; GET /users/{id}; PUT /users/me; GET /initiatives/{id}/members; DELETE /initiatives/{id}/members/{userId} |
+| Universidad | Universidad CENFOTEC |
+| Curso | SOFT-12 — Programación Web Avanzada |
+| Docente | Álvaro Cordero Peña |
+| Periodo | III cuatrimestre de 2026 |
+| Proyecto | Innovation Hub |
+| Fecha de entrega | 9 de diciembre de 2026 |
+| Integrantes | Daniel Campos Sánchez y Francisco José Torres Sandoval |
 
-La cancelación representa el retiro de una solicitud según el dominio; no crear DELETE /requests. PUT de perfil y retiro de miembro son soporte necesario de las pantallas y del ciclo de solicitudes, no una selección adicional de CRUD completos.
+## 2. Objetivo
 
-## 7. Tareas de Daniel
+Migrar el registro, inicio de sesión y dos CRUD del servidor Express hacia ASP.NET Core y Entity Framework Core, utilizando SQL Server y conservando el contrato HTTP definido durante el Avance 2.
+
+El cliente React permanece como consumidor de ambas implementaciones.
+
+## 3. Alcance aprobado
+
+### Funcionalidades principales
+
+- Registro e inicio de sesión.
+- Consulta y cierre de sesión.
+- CRUD A: iniciativas.
+- CRUD B: solicitudes de participación.
+- Operaciones auxiliares necesarias para las pantallas.
+- Autorización completa.
+
+### Operaciones auxiliares
+
+- Categorías.
+- Competencias.
+- Directorio.
+- Perfiles.
+- Listado de miembros.
+- Retiro de miembros.
+
+### Exclusiones
+
+- Migración completa de proyectos.
+- Migración de todas las funcionalidades de Express.
+- Integración de GitHub desde el nuevo servidor.
+- Swagger/OpenAPI como requisito obligatorio.
+- Implementación de CI/CD como requisito obligatorio.
+- Validación declarativa como requisito obligatorio.
+- CRUD administrativo de competencias.
+
+## 4. Estrategia técnica
+
+La entrega se construye sobre el código del Avance 2.
+
+Se reutiliza la base técnica existente de ASP.NET Core cuando resulta compatible con la consigna.
+
+Las entidades, relaciones y migraciones anteriores se conservan.
+
+Las nuevas operaciones utilizan:
+
+- Controladores.
+- Servicios.
+- DTOs declarados como records.
+- DbContext.
+- Consultas LINQ asincrónicas.
+- Transacciones.
+- Inyección de dependencias.
+- Configuración mediante User Secrets.
+- Errores contractuales.
+
+No se modifica el contrato para acomodar diferencias de implementación.
+
+## 5. Distribución de responsabilidades
+
+| Integrante | Incrementos | Responsabilidad |
+| --- | --- | --- |
+| Daniel Campos Sánchez | EF01–EF11 | Infraestructura, persistencia, autenticación, iniciativas y recepción |
+| Francisco José Torres Sandoval | EF12–EF17 | Solicitudes, membresías, pruebas, integración y cierre |
+
+Los integrantes comparten la responsabilidad sobre la calidad del producto final y la documentación académica.
+
+## 6. Inventario de operaciones
+
+| Grupo | Cantidad | Responsable principal |
+| --- | ---: | --- |
+| Autenticación | 4 | Daniel |
+| Usuarios y catálogos | 5 | Daniel |
+| Iniciativas | 7 | Daniel |
+| Solicitudes | 6 | Francisco |
+| Membresías | 2 | Francisco |
+| Total | 24 | Equipo |
+
+GET /api/health se conserva como operación de infraestructura y no se contabiliza entre las 24 operaciones funcionales.
+
+### Autenticación
+
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/me
+- POST /api/auth/logout
+
+### Usuarios y catálogos
+
+- GET /api/categories
+- GET /api/skills
+- GET /api/users
+- GET /api/users/{id}
+- PUT /api/users/me
+
+### Iniciativas
+
+- GET /api/initiatives
+- GET /api/initiatives/mine
+- GET /api/initiatives/{id}
+- POST /api/initiatives
+- PUT /api/initiatives/{id}
+- POST /api/initiatives/{id}/archive
+- DELETE /api/initiatives/{id}
+
+### Solicitudes
+
+- GET /api/requests
+- GET /api/requests/{id}
+- POST /api/initiatives/{id}/requests
+- PUT /api/requests/{id}
+- POST /api/requests/{id}/cancel
+- POST /api/requests/{id}/decision
+
+### Membresías
+
+- GET /api/initiatives/{id}/members
+- DELETE /api/initiatives/{id}/members/{userId}
+
+## 7. Incrementos de Daniel
 
 ### EF01 — Alcance, fuente y trazabilidad
 
-Commit: `docs(entrega-final): definir alcance, responsables y trazabilidad de la rúbrica`.
+Responsable: Daniel.
 
-Cambios: conservar la extracción ya realizada; registrar alcance y aclaración docente; preparar este plan, la matriz y el handoff inicial; señalar documentos históricos; enlazar desde README. Confirmar la referencia real de Avance 2 antes de cualquier etiqueta.
+Objetivo:
 
-Por qué: evitar implementar requisitos de la consigna anterior o dar por terminadas funcionalidades que no existen.
+Establecer la interpretación de la consigna, los CRUD seleccionados, la autorización y la planificación.
 
-Pruebas y checklist:
+Entregables:
 
-- [ ] Comparar los 13 criterios y las instrucciones de las páginas 3–8 contra la matriz, sin omisiones.
-- [ ] Verificar enlaces relativos y existencia de archivos enlazados.
-- [ ] Comprobar que código React y contrato no cambian.
-- [ ] Comprobar estado real de .NET, migraciones y referencias Git.
-- [ ] Verificar que plan/handoff/fuente no están ignorados y no contienen credenciales.
-- [ ] Corroborar el commit efectivamente entregado en Avance 2; dejar explícito si falta evidencia externa.
+- Plan de trabajo.
+- Alcance técnico.
+- Matriz de evaluación.
+- Inventario de rutas.
+- Distribución de responsabilidades.
 
-README: bloque de estado final, índice de documentos y distinción entre la aplicación anterior y el trabajo pendiente.
+Estado: realizado en el bloque recibido.
 
 ### EF02 — Estructura del servidor Express
 
-Commit: `chore(estructura): renombrar servidor Express y actualizar sus rutas de ejecución`.
+Responsable: Daniel.
 
-Cambios: git mv de servidor a servidor-js; actualizar referencias operativas de scripts, documentación actual y comparador. Conservar la lógica y el contrato de Express. Revisar compose y rutas de pruebas. No tocar cliente para actualizar documentación histórica.
+Objetivo:
 
-Pruebas y checklist:
+Conservar la implementación del Avance 2 y organizarla en servidor-js.
 
-- [x] Restaurar dependencias con `npm ci --cache /private/tmp/innovation-hub-npm-cache`.
-- [x] Ejecutar las comprobaciones existentes que realmente dependan de las rutas trasladadas.
-- [x] Iniciar Express en ambiente de prueba y consultar un endpoint conocido; esperar misma respuesta.
-- [x] Inspeccionar diff con detección de renombres; no debe haber cambios de lógica.
-- [x] Comprobar que los verificadores encuentran el servidor en su nueva ubicación.
-- [x] Comparar cliente y contrato con el baseline conservado; sin diferencias.
+Entregables:
 
-README: árbol y comandos actuales con servidor-js; distinguir documentos históricos.
+- Express conservado.
+- Referencias estructurales actualizadas.
+- Regresiones documentadas.
+- Compatibilidad histórica preservada.
 
-Resultado ejecutado: 91 pruebas generales aprobadas; tras corregir únicamente los nombres de índice de API07 con aprobación de Daniel, API07 aislada aprobó 12 resultados y la suite completa aprobó 19 contando subpruebas, sin fallos ni omisiones. ESLint, seed/arranque/HTTP e imports del comparador aprobados. Las alertas de dependencias siguen pendientes de decisión separada, sin modificar versiones. Ver [evidencia EF02](evidencias/entrega-final/ef02-verificacion.md).
+Estado: realizado.
 
-### EF03 — Capas, records y compatibilidad transversal
+Evidencia:
 
-Commit: `refactor(servidor-net): establecer controladores, servicios y respuestas del contrato`.
+[EF02](evidencias/entrega-final/ef02-verificacion.md)
 
-Cambios: Controllers, Dtos y Servicios; constructor DI; resultados tipados; records para envelopes y errores; configuración JSON camelCase, UTC con milisegundos y Z; CORS explícito; validación de JSON/query; tratamiento global de fallos sin trazas. Program configura y los servicios operan con EF. No dejar endpoints duplicados al sustituirlos en EF06/07.
+### EF03 — Infraestructura ASP.NET Core
 
-Pruebas y checklist:
+Responsable: Daniel.
 
-- [x] Compilar sin advertencias con dependencias bloqueadas.
-- [x] Controladores sin DbContext, new de servicios ni reglas de negocio.
-- [x] Cuerpo inválido y query desconocida/repetida producen códigos contractuales; fields siempre es objeto.
-- [x] Verificar 204 sin cuerpo y 201 con Location cuando se usen.
-- [x] Preflight de origen permitido admite Content-Type/Authorization; origen ajeno no recibe permiso.
-- [x] Inducir fallo mediante dependencia controlada de prueba; esperar 500 genérico, sin endpoint público de fallos.
+Objetivo:
 
-README: capas, decisiones transversales y origen del cliente. No afirmar que ya existen los CRUD.
+Establecer la infraestructura HTTP, servicios, records, errores y CORS.
 
-Resultado ejecutado: servidor y verificador compilados sin advertencias. 39 comprobaciones de infraestructura y 18 del host principal aprobadas. Se corrigió la traducción de cuerpo ausente y un literal de prueba solo después de aprobación explícita; se conserva la evidencia inicial. No se consultó SQL ni se modificaron modelo, migraciones, Express, cliente o contrato. Las lecturas transitorias se refactorizan en EF06/EF07. Ver [evidencia EF03](evidencias/entrega-final/ef03-verificacion.md).
+Entregables:
 
-### EF04 — SQL reproducible y cuentas de demostración
+- Controladores.
+- Middleware.
+- Resultados tipados.
+- Configuración transversal.
+- Health check.
 
-Commit: `feat(datos): preparar reconstrucción SQL y usuarios de demostración utilizables`.
+Resultado registrado:
 
-Cambios: probar las dos migraciones existentes sobre una base nueva; conservar seed de competencias; agregar inicialización idempotente de credenciales de demostración por configuración privada; aislar baseline HasData, datos de demostración y datasets de integración. Adaptar guardas existentes antes de cualquier operación destructiva. No publicar contraseñas utilizables ni hashes de cuentas reales.
+39 comprobaciones HTTP/configuración y 18 comprobaciones de host.
 
-Pruebas y checklist:
+Estado: verificado en el bloque histórico.
 
-- [x] Destino de pruebas confirmado por nombre exacto y separado de Dev.
-- [x] Reconstrucción desde cero crea tablas, FK, índices y restricciones.
-- [x] Repetir database update e inicialización no duplica filas.
-- [x] Relaciones inválidas y pendientes/miembros duplicados son rechazados por SQL.
-- [x] Baseline estático sigue verificándose en su base propia; actividad de aplicación no se interpreta como corrupción.
-- [x] Cuentas de demostración tienen hash utilizable; cero contraseñas en texto plano.
-- [x] No hay cambios pendientes de modelo; una necesidad real requiere migración nueva, no edición de las aplicadas.
+Evidencia:
 
-README: creación, migraciones, cuentas y separación de bases. La prueba HTTP de ingreso se completa en EF05.
+[EF03](evidencias/entrega-final/ef03-verificacion.md)
 
-Resultado ejecutado: dos reconstrucciones desde cero de Final_Test, Baseline estático con 107 filas, 15 + 17 rechazos SQL por pasada con rollback y cinco credenciales scrypt comprobadas. Migraciones e inicialización idempotentes; bases históricas conservadas; sin cambios de modelo. Regresión HTTP 39 + 18 aprobada. La dependencia del verificador con la base histórica se corrigió después de aprobación explícita: solo su comparación queda bajo `--verify-legacy`. Se ejecutaron las dos variantes completas; el modo portable usó un catálogo final en memoria y ambas aprobaron todas las pruebas finales obligatorias. Ver [guía SQL](datos-sql-entrega-final.md) y [evidencia EF04](evidencias/entrega-final/ef04-verificacion.md).
+### EF04 — SQL Server y datos de demostración
+
+Responsable: Daniel.
+
+Objetivo:
+
+Garantizar una base reproducible y cuentas utilizables.
+
+Entregables:
+
+- Entidades relacionales.
+- DbContext.
+- Restricciones.
+- Migraciones.
+- Inicialización de cuentas.
+- Separación de bases Dev, Baseline y Test.
+
+Resultado registrado:
+
+Reconstrucción, restricciones, idempotencia e interoperabilidad de contraseñas.
+
+Estado: verificado en el bloque histórico.
+
+Evidencia:
+
+[EF04](evidencias/entrega-final/ef04-verificacion.md)
 
 ### EF05 — Registro y sesiones
 
-Commit: `feat(auth): implementar registro, acceso y revocación de sesiones compatibles con React`.
+Responsable: Daniel.
 
-Cambios: cuatro rutas auth; validaciones y normalización; hash estándar conforme a la decisión contractual; tokens opacos aleatorios; expiración y revocación; representación protegida de token compatible con la columna de 64 hex; clave de token y conexión en User Secrets. No introducir esquema completo de Identity si no es necesario. La clave del token debe usarse realmente, no solo declararse.
+Objetivo:
 
-Pruebas y checklist:
+Implementar autenticación compatible con React.
 
-- [x] Registro válido: 201 + Location + user/accessToken/expiresAt; inicia sesión.
-- [x] Confirmación/terms/campos inválidos: 400 sin datos parciales; correo duplicado: 409 EMAIL_ALREADY_EXISTS.
-- [x] Login válido: 200 y token aceptado por me; incorrecto/desconocido/inactivo: mismo 401 INVALID_CREDENTIALS.
-- [x] Token ausente, alterado, vencido y revocado producen 401; vencido conserva código SESSION_EXPIRED cuando corresponde.
-- [x] Logout: 204 vacío; me posterior y segundo logout: 401; otras sesiones no se revocan.
-- [x] Respuestas no incluyen password/hash/salt/sesiones; email solo donde corresponde.
-- [x] Prueba desde React real y comprobación de filas SQL, sin capturar secretos.
+Entregables:
 
-README: nombres de secretos, configuración privada, endpoints y resultados. Prohibido pegar valores de secretos en capturas.
+- Registro.
+- Login.
+- Me.
+- Logout.
+- Hash scrypt.
+- Tokens opacos.
+- Expiración y revocación.
 
-Resultado ejecutado: API y verificador compilados sin advertencias; 51 respuestas HTTP verificadas más aserciones SQL, incluida carrera de registro, expiración, aislamiento de sesiones, cambio de clave y rollback real. Regresión 39 + 18 aprobada. React real comprobó ingreso inválido/válido, restauración, registro y cierre; capturas guardadas y cuentas efímeras eliminadas. Dev/Test/Baseline mantienen sus huellas. Perfil sigue pendiente de EF06. Ver [guía auth](autenticacion-net.md) y [evidencia EF05](evidencias/entrega-final/ef05-verificacion.md).
+Resultado registrado:
 
-### EF06 — Catálogos y perfiles auxiliares
+51 comprobaciones HTTP/SQL y recorrido React.
 
-Commit: `feat(api): incorporar catálogos y perfiles requeridos por los flujos migrados`.
+Estado: verificado en el bloque histórico.
 
-Cambios: categorías, competencias paginadas, directorio/detalle de usuarios y actualización propia; validación de competencias/intereses/campos; proyección propia frente a terceros. Un usuario registrado debe poder agregar competencias sin depender de cuentas presembradas.
+Evidencia:
 
-Pruebas y checklist:
+[EF05](evidencias/entrega-final/ef05-verificacion.md)
 
-- [x] Categorías públicas sin paginación; competencias paginadas con orden estable.
-- [x] Dataset con 65 competencias demuestra que el formulario de iniciativas carga ambas páginas; perfil/directorio conservan su límite heredado de 50.
-- [x] Directorio con filtros y selector de propietario funcionan; sin sesión 401. El listado de iniciativas queda para EF07.
-- [x] Perfil propio incluye email; otro perfil nunca lo incluye.
-- [x] PUT reemplaza campos editables, persiste listas y rechaza email/id/fechas, referencias inválidas y duplicados.
-- [x] Cuenta nueva preparada por API → edición desde React → competencia persistida para futura solicitud; el formulario/envío de solicitud sigue pendiente.
-- [x] Toda consulta filtra/pagina en SQL y devuelve records.
+### EF06 — Catálogos y perfiles
 
-README: rutas auxiliares, privacidad y motivo de incluir PUT de perfil.
+Responsable: Daniel.
 
-Resultado ejecutado: compilación estricta sin advertencias; 87 respuestas HTTP y aserciones SQL aprobadas, regresiones 51 + 39 + 18 y recorrido real React con seis capturas. Verificados privacidad, filtros, actualización/listas atómicas, rollback, catálogo de 65 y propietario conservado. Datos efímeros retirados y huellas Dev/Test/Baseline intactas. Dos correcciones del verificador/helper se aprobaron antes de aplicarse; evidencia inicial conservada. React/contrato/modelo/migraciones sin cambios. El límite de 50 en perfil/directorio continúa; no equivale al cierre de AU06/UI04 completos. Ver [guía](perfiles-catalogos-net.md) y [evidencia EF06](evidencias/entrega-final/ef06-verificacion.md).
+Objetivo:
 
-### EF07 — Lecturas de iniciativas
+Migrar las operaciones auxiliares.
 
-Commit: `feat(iniciativas): migrar consultas con visibilidad, filtros y paginación SQL`.
+Entregables:
 
-Cambios: catálogo/mine/detalle; mover consultas útiles de PublicReadEndpoints a servicios; eliminar mapeos sustituidos; permisos por actor; proyección segura; conteos activos y espacios max(0,...); filtros y orden SQL. Mantener access contractual, incluso capacidades de funciones fuera del alcance, sin mentir para ocultarlas.
+- Categorías.
+- Competencias.
+- Directorio.
+- Perfiles.
+- Actualización propia.
+- Privacidad.
 
-Pruebas y checklist:
+Resultado registrado:
 
-- [x] Visitante: públicas visibles; institucional/restringida requieren sesión; privada ajena devuelve 404.
-- [x] Autenticado ajeno: institucional completa; restringida resumen seguro y detalle 403; privada 404.
-- [x] Propietario/miembro acceden según contrato; draft/archived fuera del catálogo y propias disponibles por mine.
-- [x] Todos los filtros, sort y empate por UUID coinciden con Express; verificar diferencias de orden SQL uniqueidentifier.
-- [x] Permisos antes de count/paginación; páginas fuera de rango devuelven 200 vacío y totales reales.
-- [x] Búsqueda y comparación de tildes/mayúsculas conservan el comportamiento existente.
-- [x] No cargar tablas completas para filtrar ni generar N+1.
+87 comprobaciones HTTP/SQL y seis capturas React.
 
-README: filtros, visibilidad y resultados de consulta.
+Estado: verificado en el bloque histórico.
 
-Resultado ejecutado el 4–5 de diciembre de 2026: 111 respuestas HTTP/SQL y 111 respuestas comparadas sin normalizar diferencias con Express/Mongo; permisos, resúmenes seguros, Unicode, orden/páginas y tres comandos sin N+1. Dos migraciones nuevas con derivados de búsqueda y clave UTF-8, conservando las anteriores; actualización no destructiva de las 14 tablas, reconstrucción doble e idempotencia. Regresiones 51 + 87 + 39 + 18 aprobadas. React real con nueve capturas, incluidas privada propia/archivada y página 2. La sesión de Carla venció durante la pausa: se comprobó el retorno anónimo, se repitió ingreso y se retiraron exactamente tres sesiones propias de la prueba. Huellas Dev/Baseline/Test comprobadas y React/contrato intactos. Ver [guía](iniciativas-consultas-net.md) y [evidencia](evidencias/entrega-final/ef07-verificacion.md). EF08 debe calcular los cuatro derivados en cada creación/edición; las capacidades no ocultan rutas todavía pendientes.
+Evidencia:
 
-### EF08 — Crear y editar iniciativas
+[EF06](evidencias/entrega-final/ef06-verificacion.md)
 
-Commit: `feat(iniciativas): implementar creación y edición transaccional con competencias`.
+### EF07 — Consultas de iniciativas
 
-Cambios: records de entrada separados; propietario desde sesión; validación antes de guardar; transacción de iniciativa + periodo inicial + evento; actualización de listas; tracking y Revision. Publicación inmediata; no nuevo flujo de borradores.
+Responsable: Daniel.
 
-Pruebas y checklist:
+Objetivo:
 
-- [x] POST válido 201/Location; published y propietario de sesión.
-- [x] SQL contiene relaciones de competencias, tags ordenados, membresía y evento inicial.
-- [x] PUT válido 200; conserva IDs/campos inmutables y actualiza listas sin duplicados.
-- [x] Título/resumen/longitudes/enums/UUID/categoría/competencias inválidos: 400 y sin escritura parcial.
-- [x] Propietario falsificado en body: 400; ajeno en PUT: 403; inexistente: 404.
-- [x] Regla de estimación: permitir mantener 2 si ya hay 3 miembros; impedir reducción a 1 en ese caso.
-- [x] Cambios concurrentes usan Revision y dan conflicto contractual, sin pérdida silenciosa.
+Migrar listado general, listado propio y detalle.
 
-- [x] Cuatro derivados calculados al guardar; privacidad y búsqueda inmediata.
-- [x] Etiquetas Unicode de 40 caracteres, normalización vacía, espacios, BOM/NEXT LINE y 4.0 válidos conservan semántica Express.
-- [x] Dos fallos SQL inducidos revierten el agregado/listas/revisión; CHECK temporales retirados.
-- [x] React real: publicar, editar, recargar y consultar tarjeta privada; seis JPEG auténticos y limpieza con huella original idéntica.
+Entregables:
 
-Resultado ejecutado el 6 de diciembre de 2026: 100 respuestas HTTP/SQL y 94 comparaciones secuenciales exactas de status/JSON/Location con Express/Mongo. Dos PUT desde la misma revisión dejan un ganador 200 y un 409 sin mezcla. Quinta migración para ampliar la clave interna normalizada de tags a 161; las cuatro anteriores permanecen intactas y la etiqueta visible sigue limitada a 40. Migración desde dos, actualización no destructiva, reconstrucción doble y regresiones 111/51/87/39/18 aprobadas; modelo sin cambios pendientes. React y contrato congelados intactos. Dev/Baseline/Test vuelven a las huellas esperadas y no quedan datos sintéticos. [Guía](iniciativas-escrituras-net.md), [evidencia y capturas](evidencias/entrega-final/ef08-verificacion.md). Archivo/eliminación siguen en EF09; no se declara completo el CRUD A.
+- Filtros.
+- Paginación.
+- Visibilidad.
+- Proyección DTO.
+- Campos derivados de búsqueda y ordenamiento.
 
-README: body editable, publicación, validaciones y ejemplo seguro en la guía enlazada.
+Resultado registrado:
 
-### EF09 — Archivo y eliminación independientes
+- 111 comprobaciones HTTP/SQL.
+- 111 comparaciones Express/MongoDB.
+- Nueve capturas React.
 
-Commit: `feat(iniciativas): separar archivo y eliminación con protección del historial`.
+Estado: verificado en el bloque histórico.
 
-Cambios: POST archive idempotente con representación; DELETE físico solo sin historia adicional; transacción y orden de borrado de periodo/evento inicial compatibles con FK restrictivas; revisión común. No convertir un DELETE fallido en archivo.
+Evidencia:
 
-Pruebas y checklist:
+[EF07](evidencias/entrega-final/ef07-verificacion.md)
 
-- [x] Archive 200 {id,state:archived,operation:archived}; segunda ejecución no cambia fecha/revisión.
-- [x] DELETE elegible 204 vacío; deja de existir iniciativa y relaciones iniciales.
-- [x] Una archivada elegible también se puede eliminar.
-- [x] Haber tenido solicitud, otro miembro/evento o proyecto bloquea DELETE con 409 INITIATIVE_HAS_HISTORY sin mutaciones.
-- [x] Carrera creación de relación/DELETE revalida; no deja huérfanos ni borra historia.
-- [x] Archivo bloquea PUT de iniciativa; sale del catálogo y conserva consulta propia.
-- [ ] Completar/verificar bloqueo de nuevas solicitudes/aceptación y permisos de cancelar/rechazar con EF12–15; sus rutas HTTP siguen pendientes.
-- [x] Permisos/entradas/errores 401/403/404/400 por HTTP; dos acciones y DTO/204 independientes.
-- [ ] Recorrido React y capturas: host nativo no disponible tras dos intentos; sin interacción ni capturas de EF09.
+### EF08 — Creación y modificación de iniciativas
 
-Resultado parcial ejecutado el 6 de diciembre de 2026: 79 respuestas HTTP/SQL, 73 comparaciones secuenciales exactas con Express, rollback tardío de DELETE y archivo, carreras relación/DELETE en ambos órdenes y archive/PUT. Regresiones 100/111/51/87/39/18 aprobadas; sin sexta migración ni cambios en React/Express/contrato. Se corrigió diferencia del texto de query y se repitieron pruebas; fallo inicial conservado. Preparación React cancelada de forma protegida ante indisponibilidad del host; 14 tablas originales idénticas. EF09 permanece abierta hasta obtener verificación/capturas reales. [Guía](iniciativas-archivo-net.md), [evidencia](evidencias/entrega-final/ef09-verificacion.md).
+Responsable: Daniel.
 
-README: tabla de acciones, condiciones de bloqueo y límite de verificación visual.
+Objetivo:
 
-### EF10 — Cinco respuestas y capturas auténticas
+Completar las escrituras de iniciativas.
 
-Commit: `docs(respuestas): explicar la implementación con código y evidencias reales`.
+Entregables:
 
-Cambios: crear docs/respuestas.md y docs/capturas/entrega-final con contenido real; fragmentos del código implementado y archivo exacto; extensión recomendada media–una página por respuesta, sin sacrificar partes de la pregunta. Puede usarse creación de iniciativa: el ejemplo de categoría B de la consigna no es obligatorio.
+- Creación.
+- Modificación.
+- Validaciones.
+- Transacciones.
+- Coordinación de Revision.
+- Quinta migración.
 
-Pruebas y checklist:
+Resultado registrado:
 
-- [x] P1 recorre controlador → servicio → contexto/entidad → DTO → HTTP.
-- [x] P2 relaciona migración/tabla, entidades/contexto, consulta, SQL real y momento de ejecución; explica tracking y SaveChangesAsync.
-- [x] P3 compara entidad y records de una misma ruta, mapping, campos distintos y riesgos de exponer entidades.
-- [x] P4 muestra dos records reales, miembros posicionales, igualdad/inmutabilidad superficial y motivo de clases para entidades EF.
-- [x] P5 compara la misma operación de ambos servidores y una relación Mongo/SQL con ganancias y costos concretos.
-- [x] Fragmentos coinciden con repositorio; capturas legibles muestran fuentes y comportamiento reales.
-- [x] Capturas no incluyen secretos, hashes ni Authorization completo.
-- [x] No sustituir explicación/código por un diagrama ER ni por screenshots aislados.
+- 100 comprobaciones HTTP/SQL.
+- 94 comparaciones exactas.
+- Seis capturas React.
 
-Resultado: docs/respuestas.md contiene las cinco respuestas con 18 extractos contrastados por archivo/línea/SHA-256 y capturas funcionales auténticas EF07/EF08. No hay nuevas capturas EF09 porque el host de navegador sigue indisponible. Su recorrido permanece abierto en EF09/aceptación final; no se sustituye por imágenes artificiales. [Control documental](evidencias/entrega-final/ef10-verificacion.log). Francisco revisa la vigencia en EF16.
+Estado: verificado en el bloque histórico.
 
-README: enlaces a respuestas y ubicación de evidencia existentes.
+Evidencia:
 
-### EF11 — Handoff técnico de Daniel
+[EF08](evidencias/entrega-final/ef08-verificacion.md)
 
-Commit: `docs(handoff): preparar continuidad de solicitudes y cierre de la entrega final`.
+### EF09 — Archivado y eliminación
 
-Cambios: completar la guía inicial con hash real del bloque, servicios/records disponibles, comandos realmente comprobados, datos seguros, pruebas y evidencias del bloque Daniel, y pendientes exactos de Francisco. Por decisión posterior de Daniel, la guía final se entrega personalmente fuera de Git; la ruta local queda ignorada y deja de estar rastreada. No afirmar recibido por Francisco hasta su recepción real.
+Responsable: Daniel.
 
-Pruebas y checklist:
+Objetivo:
 
-- [x] EF02–EF10 tienen resultados observados y no solo casillas escritas.
-- [x] Ejecutar instrucciones de recepción usando el estado entregado; registrar salida segura.
-- [x] Handoff identifica hash real, archivos, estado, alcance y discrepancias pendientes.
-- [x] Cada tarea de Francisco tiene contrato, pruebas, resultado esperado y prompt propio.
-- [x] Verificar que el handoff final no aparezca en git ls-files y que exista una copia personal portable fuera del repositorio.
-- [x] Ningún dato necesario depende de esta conversación o de rutas privadas del equipo de Daniel.
+Implementar operaciones independientes de archivo y borrado.
 
-Resultado: copia limpia 0d27968 con SDK/EF/restore/build, reconstrucción SQL doble, 79 HTTP/SQL y siete lecturas demo aprobadas. npm ci reproducido, unitarias 211 aprobadas/23 omitidas, lint heredado falla en dos líneas y build separado aprueba; informes npm audit conservados. Handoff externo con hash real del cierre, tareas EF12–EF17, interfaces, prompts y límites; no está rastreado ni se atribuye recepción a Francisco. [Recepción y salidas](evidencias/entrega-final/ef11-recepcion.md). El bloque técnico/documental está preparado; el recorrido visual EF09 continúa pendiente.
+Entregables:
 
-README: índice vigente e indicación de entrega personal del handoff; sin enlace roto a un archivo excluido.
+- Archivado.
+- Eliminación.
+- Restricciones de historial.
+- Verificación transaccional.
+- Conflictos de estado.
 
-## 8. Tareas de Francisco
+Resultado registrado:
+
+- 79 comprobaciones HTTP/SQL.
+- 73 comparaciones de paridad.
+
+El recorrido visual quedó pendiente inicialmente por indisponibilidad del navegador.
+
+La integración EF16 retoma las verificaciones visuales y de persistencia relacionadas.
+
+Estado histórico: backend verificado; limitación visual inicial registrada.
+
+Evidencia:
+
+[EF09](evidencias/entrega-final/ef09-verificacion.md)
+
+### EF10 — Documento de respuestas
+
+Responsable: Daniel.
+
+Objetivo:
+
+Redactar las cinco preguntas de la consigna.
+
+Entregables:
+
+- Arquitectura.
+- Entity Framework.
+- DTOs.
+- Records.
+- Comparación de servidores y bases.
+
+Resultado histórico:
+
+18 fragmentos contrastados y capturas auténticas.
+
+Estado: documento inicial realizado; revisión posterior en EF16.
+
+Evidencia:
+
+[Respuestas](respuestas.md)
+
+### EF11 — Recepción técnica
+
+Responsable: Daniel.
+
+Objetivo:
+
+Preparar la continuidad del proyecto.
+
+Entregables:
+
+- Revisión de una copia limpia.
+- Documentación técnica.
+- Registro de limitaciones.
+- Plan de continuidad.
+- Referencia de recepción.
+
+Commit técnico entregado:
+
+90a98950ec7b3f5002aea1f6b753aef1171ba1a3
+
+Estado: realizado.
+
+Evidencia:
+
+[EF11](evidencias/entrega-final/ef11-recepcion.md)
+
+## 8. Incrementos de Francisco
 
 ### EF12 — Listados y detalle de solicitudes
 
-Commit: `feat(solicitudes): incorporar listados y detalle con permisos por participante`.
+Responsable: Francisco.
 
-Cambios: GET requests scope mine/received y GET detalle; filtros contractuales, relaciones, records y proyección SQL. Recibir servicios de permisos del bloque Daniel.
+Objetivo:
 
-Pruebas y checklist:
+Implementar las operaciones de lectura del CRUD B.
 
-- [ ] Solicitante ve mine; propietario ve received de sus iniciativas; no filtrar por actor después de paginar.
-- [ ] Detalle relacionado 200; ajeno autenticado 403; desconocido 404; sin sesión 401.
-- [ ] Scope obligatorio, UUID/fechas/enums/query repetida o desconocida inválidos: 400.
-- [ ] Filtros por iniciativa, estado, competencia, rol y fechas con from <= to; sort estable.
-- [ ] Página vacía 200 con total real; sin filtraciones de correo ni campos internos.
+Operaciones:
 
-README: scopes, filtros, visibilidad y respuestas. Entregable: consultas utilizables desde React.
+- GET /api/requests.
+- GET /api/requests/{id}.
 
-### EF13 — Enviar, editar y cancelar solicitudes
+Contribuciones:
 
-Commit: `feat(solicitudes): implementar envío, edición y cancelación conservando el historial`.
+- Consultas scope mine y received.
+- Restricción de resultados por actor.
+- Filtros de iniciativa, estado, competencia, rol y fechas.
+- Ordenamiento.
+- Paginación.
+- DTOs de salida.
+- Validación de consultas.
+- Control de privacidad.
 
-Cambios: POST iniciativas/id/requests, PUT requests/id, POST cancel; validaciones en servicio; competencia activa perteneciente al perfil; impedir propietario, miembro activo y otra pendiente; conservar cada intento. Actualizar revisión común dentro de transacción para coordinar archivo/eliminación.
+Archivos principales:
 
-Pruebas y checklist:
+- servidor-net/Dtos/ParticipationRequestDtos.cs
+- servidor-net/Servicios/ParticipationValidation.cs
+- servidor-net/Servicios/RequestsService.cs
+- servidor-net/Controllers/RequestsController.cs
+- servidor-net/Infraestructura/ContractApi.cs
 
-- [ ] Envío válido 201/Location y estado pending; competencia ofrecida no necesita estar requerida por la iniciativa.
-- [ ] Mensaje/rol/availability inválidos o competencia ajena: 400; inmutables rechazados.
-- [ ] Dueño: 409 STATE_CONFLICT; pendiente duplicada: 409 PENDING_REQUEST_EXISTS; miembro activo: 409 ACTIVE_MEMBER_EXISTS.
-- [ ] PUT solo solicitante pendiente; terminal 409, ajeno 403.
-- [ ] Cancelar pendiente 200 cancelled con historia; repetir 409.
-- [ ] Tras cancelar/rechazo/retiro, nuevo intento con nuevo ID sin sobrescribir el anterior.
-- [ ] Draft/archived no admiten envío; cancelación de pendiente archivada sigue permitida.
-- [ ] Dos envíos paralelos no crean dos pendientes.
+Criterios de aceptación:
 
-README: cuerpos, lifecycle y conservación de historia. No inventar DELETE para este recurso.
+- Solicitudes propias y recibidas correctamente diferenciadas.
+- Acceso restringido al solicitante y propietario.
+- Parámetros inválidos rechazados.
+- Autorización aplicada antes del total.
+- Respuestas compatibles con el contrato.
 
-### EF14 — Decisiones, membresías y concurrencia
+Mensaje del incremento:
 
-Commit: `feat(solicitudes): resolver decisiones y mantener membresías de forma transaccional`.
+feat(solicitudes): incorporar listados y detalle con permisos por participante
 
-Cambios: POST decision; miembros GET y DELETE de retiro; relación solicitud→periodo→evento; transición published a forming_team y conservación de converted; Revision y mapeo de conflictos. Equipo del proyecto deriva de su iniciativa: no copiarlo.
+Estado: implementado e incluido en las verificaciones integradas posteriores.
 
-Pruebas y checklist:
+### EF13 — Creación, edición y cancelación
 
-- [ ] Aceptar 200 con request y membership; cuatro efectos consistentes: solicitud, periodo, evento y revisión/estado.
-- [ ] Rechazar 200 con membership:null; no agrega miembros.
-- [ ] Solo propietario decide; comentario y decision validados.
-- [ ] Doble aceptación y carrera aceptar/cancelar: único ganador y 409 contractual para el otro.
-- [ ] Archive contra aceptación: no aceptar después de archivo confirmado; sí permitir rechazo.
-- [ ] Superar estimación es válido y espacios permanece 0; converted conserva estado y equipo vinculado crece.
-- [ ] Listado solo activos con filtros/paginación SQL; reglas de visibilidad de iniciativa.
-- [ ] Retiro ajeno 403, propietario como objetivo 409, no miembro 404; retiro válido 204 y evento conservado.
-- [ ] Reincorporación crea nuevo periodo e historial, sin duplicar membresías activas.
+Responsable: Francisco.
 
-README: decisiones, retiros, transacciones y resultados de carreras.
+Objetivo:
 
-### EF15 — Paridad del contrato y regresiones cruzadas
+Completar las operaciones de escritura del CRUD B previas a la decisión.
 
-Commit: `test(contrato): verificar autenticación y CRUD migrados contra Express y SQL Server`.
+Operaciones:
 
-Cambios: ampliar scripts/verify-read-contract.mjs o crear su sucesor documentado; Express con Mongo de prueba y .NET con SQL real de prueba; comparar todos los grupos migrados y errores. Incorporar casos de auth, permisos, concurrencia y persistencia. No crear pruebas que solo repitan la implementación.
+- POST /api/initiatives/{id}/requests.
+- PUT /api/requests/{id}.
+- POST /api/requests/{id}/cancel.
 
-Pruebas y checklist:
+Contribuciones:
 
-- [ ] Las 24 operaciones tienen casos positivos y negativos pertinentes.
-- [ ] Comparar status, Location, envelopes, tipos, null/omisión, fechas, paginación y error.fields.
-- [ ] Probar JSON inválido, UUID/query/campos, 401/403/404/409 y 500 controlado.
-- [ ] No igualar ingenuamente UUID/fechas/tokens aleatorios: usar mapeo semántico seguro o reloj/generador controlados solo en host de pruebas.
-- [ ] No normalizar campos hasta ocultar incumplimientos del contrato.
-- [ ] Persistencia y rollback se comprueban en SQL real; pruebas aisladas no tocan Dev.
-- [ ] Si Express y contrato difieren, informar ambos resultados, corregir dentro del contrato aprobado y repetir la comparación sin ocultar diferencias.
+- DTOs de creación y modificación.
+- Validaciones de campos.
+- Verificación de competencia propia y activa.
+- Restricciones de duplicados.
+- Protección de estados terminales.
+- Coordinación de Revision.
+- Transacciones.
+- Conservación del historial.
 
-README: comando real del comparador, requisitos, aislamiento y límites.
+Archivos principales:
 
-### EF16 — React original y evidencias finales
+- servidor-net/Dtos/RequestWriteDtos.cs
+- servidor-net/Servicios/RequestWriteValidation.cs
+- servidor-net/Servicios/RequestsService.Transactions.cs
+- servidor-net/Servicios/RequestsService.Writes.cs
+- servidor-net/Controllers/RequestsController.Writes.cs
 
-Commit: `test(integracion): verificar los flujos completos desde React sin modificar su código`.
+Criterios de aceptación:
 
-Cambios: recorrer el cliente real mediante navegador; .NET en 5080 y SQL confirmados; capturar evidencias del producto y revisar respuestas contra código final. Scripts de navegador nuevos, si hacen falta, se ubican fuera de cliente. No agregar cambios a React para facilitar pruebas.
+- Creación válida con HTTP 201.
+- Edición por el solicitante.
+- Cancelación sin eliminación física.
+- Rechazo de solicitudes incompatibles.
+- Conservación de intentos históricos.
+- Nuevo identificador para cada nuevo intento.
 
-Pruebas y checklist:
+Mensaje del incremento:
 
-- [ ] Sesión nueva: registro → me/perfil → competencia → solicitud; login/logout y persistencia.
-- [ ] Iniciativa: crear → listar/detalle → editar → archivar; otra sin historia → eliminar; con historia → 409.
-- [ ] Solicitud: enviar → consultar → editar → cancelar; otro intento → rechazar; otro → aceptar → equipo.
-- [ ] Retiro → nueva solicitud; cantidad superior a estimación y estados/visibilidades visibles.
-- [ ] Escenarios de permisos 401/403/404 y conflictos 409 con resultado visible adecuado.
-- [ ] Network y filas SQL demuestran servidor .NET; sin mocks ni Express accidental.
-- [ ] Comparación Git confirma código del cliente y contrato sin cambios.
-- [ ] Capturas legibles, vinculadas a caso y resultado real; cinco respuestas sincronizadas.
-- [ ] Proyectos/GitHub fuera del alcance migrado quedan aclarados, sin afirmar que fueron probados sobre .NET.
+feat(solicitudes): implementar envio, edicion y cancelacion conservando el historial
 
-README: recorrido completo y resultados esperados; referencias a evidencias obtenidas.
+Estado: implementado e incluido en las verificaciones integradas posteriores.
 
-### EF17 — Copia limpia y preparación de entrega
+### EF14 — Decisiones y membresías
 
-Commit: `chore(entrega): completar instalación reproducible y preparar la versión entrega-3`.
+Responsable: Francisco.
 
-Cambios: instalación limpia, reconstrucción de base exclusiva, modelo final, índices de documentación y archivos de entrega; revisión de historial/secretos; preparar txt con URL real; etiqueta final en commit revisado cuando se autorice publicar. No subir a Moodle automáticamente.
+Objetivo:
 
-Pruebas y checklist:
+Completar los flujos de participación y administración del equipo.
 
-- [ ] Copia limpia: SDK/herramientas fijados, restore bloqueado, build y npm con caché corregida.
-- [ ] Configuración privada → migraciones → inicialización → arranque → uso inmediato.
-- [ ] Segunda actualización no duplica datos; ningún secreto o salida generada está versionado.
-- [ ] Modelo/ER, entidades, configuraciones y migraciones concuerdan.
-- [ ] Express conservado y arrancable; todos los documentos y capturas requeridos presentes.
-- [ ] Revisar autoría y progresión real sin modificar historia; declarar cualquier limitación.
-- [ ] Confirmar baseline antes de entrega-2; entrega-3 apunta al commit exacto entregado y existe en remoto tras publicación autorizada.
-- [ ] TXT contiene el enlace correcto; respuestas reales completas y enlaces válidos.
+Operaciones:
 
-README: guía definitiva para otra persona, CRUD seleccionados, autorización completa, User Secrets, creación, ejecución y pruebas.
+- POST /api/requests/{id}/decision.
+- GET /api/initiatives/{id}/members.
+- DELETE /api/initiatives/{id}/members/{userId}.
 
-## 9. Evidencia y aceptación
+Contribuciones:
 
-La matriz detallada está en [matriz-evaluacion-entrega-final.md](matriz-evaluacion-entrega-final.md). Durante implementación se registrarán caso, commit, fecha, ambiente, comando/acción, esperado, observado y evidencia. Las evidencias ejecutadas EF02–EF11, con sus limitaciones expresas, se enlazan en sus tareas; no equivalen a la aceptación completa de la entrega, todavía pendiente de los demás incrementos.
+- Aceptación.
+- Rechazo.
+- Creación de membresía.
+- Eventos de ingreso.
+- Listado de integrantes activos.
+- Retiro de integrantes.
+- Eventos de retiro.
+- Coordinación concurrente.
+- Protección de relaciones.
+- Reincorporación mediante nuevos periodos.
 
-Directorio previsto: `docs/capturas/entrega-final/`. No crear imágenes falsas, capturas de placeholders ni archivos de respuestas que aparenten explicar código futuro. Las evidencias deben permitir identificar el flujo, archivo o consulta; ocultar secretos desde el encuadre, sin falsear el resultado.
+Archivos principales:
 
-Definición de terminado de cada tarea:
+- servidor-net/Dtos/MembershipDtos.cs
+- servidor-net/Servicios/RequestDecisionValidation.cs
+- servidor-net/Servicios/RequestsService.Decisions.cs
+- servidor-net/Servicios/RequestsService.Members.cs
+- servidor-net/Controllers/RequestsController.Decisions.cs
+- servidor-net/Controllers/MembersController.cs
 
-- [ ] Alcance implementado y revisado.
-- [ ] Pruebas pertinentes ejecutadas por quien realiza el trabajo, con resultados reales.
-- [ ] Evidencia necesaria recolectada y revisada.
-- [ ] Discrepancias explicadas, corregidas y comprobadas sin omitir casos.
-- [ ] Documentación refleja estado observado.
-- [ ] Mensaje de commit describe el cambio concreto.
+Criterios de aceptación:
 
-<!-- EF16-COMPLEMENTO:BEGIN -->
-### Complemento de aceptación EF16
+- Solo el propietario puede decidir.
+- Aceptar genera membresía y evento.
+- Rechazar no genera membresía.
+- Retirar conserva historial.
+- No duplicar periodos activos.
+- No retirar al propietario.
+- Mantener consistencia frente a operaciones incompatibles.
 
-Ejecución 20261209200848-e2ea; complemento UTC 2026-12-09T20:36:23.386Z. 23/23 comprobaciones originales registradas en resultado.json, más 13 comprobaciones complementarias aprobadas. Se verificaron filas SQL reales, tráfico del navegador, visibilidades y comparación Git. Los 18 fragmentos de las cinco respuestas conservan su contenido SHA-256. Proyectos/GitHub quedan fuera del alcance migrado. Ver [informe EF16](evidencias/entrega-final/ef16-complemento.md).
+Mensaje del incremento:
 
-- No hay huellas de las 14 tablas tomadas antes del recorrido original; no se afirma igualdad histórica. Sesiones de Ana/Luis/Carla no identificadas individualmente se preservaron.
-- Evidencia de red obtenida por CDP y captura del catálogo; no es una captura de la interfaz DevTools.
-- EF09: las operaciones principales de archivo/borrado están cubiertas en la ejecución EF16 original; no se ejecutó el helper histórico prepare/verify/cleanup ni su comprobación de huellas.
-- No se reinició API/navegador para una prueba adicional completa UI04; no se ejecutó el flujo de proyectos/GitHub, fuera del alcance migrado.
-- Los hashes verifican vigencia de los 18 extractos, no implican revisión semántica exhaustiva de las cinco respuestas.
+feat(solicitudes): resolver decisiones y mantener membresias de forma transaccional
 
-EF17 requiere copia limpia, revisión de entrega y autorización de etiqueta/publicación.
-<!-- EF16-COMPLEMENTO:END -->
+Estado: implementado e incluido en las verificaciones integradas posteriores.
+
+### EF15 — Contrato y regresiones
+
+Responsable: Francisco.
+
+Objetivo:
+
+Verificar los flujos migrados mediante pruebas de integración contra Express/MongoDB y ASP.NET Core/SQL Server.
+
+Entregables:
+
+- Comparador contractual.
+- Escenarios positivos.
+- Escenarios negativos.
+- Validaciones de sesión.
+- Validaciones de permisos.
+- Validaciones de estados.
+- Comprobaciones de concurrencia contempladas.
+- Auditoría de persistencia.
+
+Archivos principales:
+
+- servidor-net/scripts/verify-participation-contract.mjs
+- pruebas/ef15-auditoria-solicitudes.sql
+
+Comando de verificación:
+
+```bash
+node scripts/verify-participation-contract.mjs --confirm=InnovationHub_Final_Test
+```
+
+Resultado reportado:
+
+```text
+OK EF15: 102 comprobaciones ejecutadas
+```
+
+La prueba utiliza una base SQL aislada y una instancia temporal de MongoDB.
+
+El resultado representa las comprobaciones ejecutadas por la suite y no una cobertura exhaustiva de todas las posibles combinaciones del contrato.
+
+Mensaje del incremento:
+
+test(contrato): verificar autenticacion y CRUD migrados contra Express y SQL Server
+
+Estado: ejecución satisfactoria reportada.
+
+### EF16 — React, evidencias y respuestas
+
+Responsable: Francisco.
+
+Objetivo:
+
+Verificar el funcionamiento de los flujos migrados mediante el cliente React original y completar las evidencias académicas.
+
+Actividades:
+
+- Configuración de React en modo real.
+- Autenticación.
+- Registro y perfil.
+- Operaciones de iniciativas.
+- Solicitudes propias y recibidas.
+- Envío, edición y cancelación.
+- Aceptación y rechazo.
+- Administración del equipo.
+- Validación de visibilidad.
+- Validación de autorización.
+- Persistencia en SQL Server.
+- Comprobación de tráfico HTTP.
+- Revisión de los cinco apartados académicos.
+- Verificación de imágenes.
+- Limpieza de datos sintéticos.
+
+Resultados reportados:
+
+| Verificación | Resultado |
+| --- | --- |
+| Suite principal | 23/23 |
+| Suite complementaria | 13/13 |
+| Fragmentos de código | 18/18 |
+| Auditoría de imágenes | 61 presentes; ninguna dañada |
+| Persistencia SQL | Verificada |
+| Tráfico HTTP | Verificado |
+| Visibilidad y autorización | Verificadas |
+| Comparación Git | Verificada |
+| Limpieza | Satisfactoria |
+
+La auditoría de imágenes corresponde al conjunto revisado, incluyendo evidencias de la entrega.
+
+Ubicación de capturas EF16:
+
+docs/capturas/entrega-final/ef16/20261209200848-e2ea/
+
+Documentación:
+
+- [Integración EF16](ef16-integracion.md)
+- [Respuestas](respuestas.md)
+- [Capturas EF16](capturas/entrega-final/ef16/20261209200848-e2ea/)
+
+Mensaje del incremento:
+
+test(integracion): verificar flujos desde React y completar documento de respuestas
+
+Estado: verificaciones reportadas; publicación sujeta a revisión del repositorio.
+
+### EF17 — Consolidación y preparación de entrega
+
+Responsable: Francisco.
+
+Objetivo:
+
+Preparar una entrega académica coherente, documentada y reproducible.
+
+Entregables:
+
+- README principal.
+- README del servidor .NET.
+- Modelo de datos.
+- Plan de trabajo consolidado.
+- Matriz de evaluación.
+- Guía de instalación.
+- Checklist de publicación.
+- Archivo TXT para Moodle.
+- Etiqueta entrega-3.
+
+Actividades:
+
+- Sincronizar documentación con el alcance.
+- Incorporar responsabilidades de ambos integrantes.
+- Registrar resultados históricos y finales.
+- Conservar evidencias auténticas.
+- Verificar instrucciones de instalación.
+- Revisar secretos.
+- Revisar referencias Git.
+- Comprobar enlaces y archivos.
+- Preparar la publicación.
+
+Mensaje del incremento:
+
+chore(entrega): completar instalacion reproducible y preparar entrega-3
+
+Estado: consolidación documental preparada; validación final y publicación pendientes de confirmación.
+
+## 9. Resumen de incrementos
+
+| Incremento | Responsable | Estado técnico |
+| --- | --- | --- |
+| EF01 | Daniel | Realizado |
+| EF02 | Daniel | Realizado |
+| EF03 | Daniel | Verificado |
+| EF04 | Daniel | Verificado |
+| EF05 | Daniel | Verificado |
+| EF06 | Daniel | Verificado |
+| EF07 | Daniel | Verificado |
+| EF08 | Daniel | Verificado |
+| EF09 | Daniel | Backend verificado; pendiente visual histórico retomado en EF16 |
+| EF10 | Daniel | Documento inicial realizado |
+| EF11 | Daniel | Recepción realizada |
+| EF12 | Francisco | Implementado |
+| EF13 | Francisco | Implementado |
+| EF14 | Francisco | Implementado |
+| EF15 | Francisco | Ejecución satisfactoria reportada |
+| EF16 | Francisco | Verificaciones satisfactorias reportadas |
+| EF17 | Francisco | Documentación y cierre en preparación |
+
+Los estados técnicos no constituyen una certificación independiente de los commits publicados.
+
+La existencia y autoría de cada commit se comprueba mediante Git.
+
+## 10. Estrategia de calidad
+
+Cada incremento contempla:
+
+1. Identificación del requisito.
+2. Diseño.
+3. Implementación.
+4. Compilación.
+5. Verificación funcional.
+6. Corrección de discrepancias.
+7. Evidencia.
+8. Documentación.
+9. Revisión de cambios.
+10. Commit y publicación.
+
+No se generan evidencias simuladas.
+
+Las verificaciones históricas se distinguen de las nuevas ejecuciones.
+
+## 11. Evidencias
+
+Directorios:
+
+- docs/evidencias/entrega-final/
+- docs/capturas/entrega-final/
+
+Los resultados deben permitir identificar:
+
+- Escenario.
+- Fecha.
+- Ambiente.
+- Operación ejecutada.
+- Resultado.
+- Evidencia correspondiente.
+- Limitaciones cuando existan.
+
+No se incluyen secretos ni tokens completos.
+
+## 12. Riesgos y limitaciones
+
+| Riesgo | Tratamiento |
+| --- | --- |
+| Cambios incompatibles en React | Comparación Git y configuración por ambiente |
+| Diferencias contractuales | Pruebas de paridad |
+| Datos inconsistentes | Transacciones y restricciones SQL |
+| Escrituras concurrentes | Revision e índices únicos |
+| Credenciales publicadas | User Secrets y revisión Git |
+| Destrucción accidental de datos | Bases separadas |
+| Documentación obsoleta | Consolidación EF17 |
+| Capturas incorrectas | Auditoría de imágenes y resultados |
+| Dependencias vulnerables | Registro de hallazgos y evaluación de cambios |
+| Referencia histórica incorrecta | Corroboración antes de etiquetar |
+
+Se conservan los hallazgos de lint y dependencias detectados durante EF11.
+
+No se modifican fechas ni autorías.
+
+La referencia entrega-2 debe corresponder a la versión efectivamente entregada.
+
+## 13. Verificación final
+
+- [x] Alcance y CRUD seleccionados.
+- [x] Implementación de infraestructura.
+- [x] Modelo relacional.
+- [x] Registro e inicio de sesión.
+- [x] CRUD de iniciativas.
+- [x] CRUD de solicitudes.
+- [x] Operaciones de membresía.
+- [x] Pruebas integradas EF15 reportadas.
+- [x] Comprobaciones EF16 reportadas.
+- [x] Cinco preguntas desarrolladas.
+- [x] Evidencias visuales auditadas.
+- [ ] Reconstrucción final desde copia limpia posterior a todos los cambios.
+- [ ] Revisión del índice y archivos de publicación.
+- [ ] Confirmación de referencia entrega-2.
+- [ ] Commit definitivo EF17.
+- [ ] Etiqueta entrega-3 publicada.
+- [ ] Archivo TXT entregado en Moodle.
+
+Las casillas de publicación se actualizan únicamente después de ejecutar las acciones correspondientes.
+
+## 14. Referencias
+
+- [README](../README.md)
+- [Consigna](fuentes/consigna-entrega-final.md)
+- [Contrato](api-contract.md)
+- [Modelo de datos](modelo-datos.md)
+- [Matriz](matriz-evaluacion-entrega-final.md)
+- [Respuestas](respuestas.md)
+- [Instalación](instalacion-entrega-final.md)
+- [Checklist](ef17-checklist.md)
+
+El plan detallado original, incluyendo los checklists y escenarios específicos definidos antes de la implementación de EF12, permanece disponible en:
+
+[Plan original recibido en EF11](https://github.com/dcampossCenfotec/PrograWebAvanzada_Proyecto_InnovationHub/blob/90a98950ec7b3f5002aea1f6b753aef1171ba1a3/docs/plan-entrega-final.md)
+
+---
+
+Daniel Campos Sánchez.
+
+Francisco José Torres Sandoval.
+
+Universidad CENFOTEC — 2026.

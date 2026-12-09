@@ -1,148 +1,829 @@
-# Matriz de evaluación y evidencias — entrega final
+# Matriz de evaluación y evidencias — Innovation Hub
 
-Estado: criterios y casos funcionales de la entrega .NET planificados. EF02 ya tiene [verificaciones estructurales y regresiones de Express ejecutadas](evidencias/entrega-final/ef02-verificacion.md), incluidos el hallazgo inicial de preparación API07, su corrección autorizada y revalidación sin fallos; no equivale a aprobar los flujos finales .NET. Fuente: [consigna ajustada](fuentes/consigna-entrega-final.md). Plan y responsables: [EF01–EF17](plan-entrega-final.md).
+## 1. Información general
 
-EF03 verifica la infraestructura con [39 + 18 comprobaciones sin SQL](evidencias/entrega-final/ef03-verificacion.md). Esto cubre la base de capas, DTO y errores; no marca completos los criterios de autenticación, CRUD, persistencia o respuestas escritas.
+Universidad CENFOTEC.
 
-## 1. Rúbrica completa
+Curso: SOFT-12 — Programación Web Avanzada.
 
-Cada criterio vale hasta 4 puntos. Producto: criterios 1–8, máximo 32 puntos y 80 %. Documento: criterios 9–13, máximo 20 puntos y 20 %. No sumar los 52 puntos con un mismo peso.
+Docente: Álvaro Cordero Peña.
 
-| Criterio | Meta excelente y verificación | Tareas | Casos/evidencia prevista |
-| --- | --- | --- | --- |
-| 1 Contrato | React de Avance 2 funciona cambiando solo URL base; rutas/formatos/códigos iguales | EF01/03/07/15/16 | CT01–CT06; diff cliente/contrato; navegador .NET real |
-| 2 Funcionalidad | Registro/login, A iniciativas y B solicitudes completos desde React | EF05–09/12–14/16 | AU01–AU06, IN01–IN08, SO01–SO09, UI01–UI04 |
-| 3 Capas | Controllers/Modelos/Datos/Dtos/Servicios; constructor DI; controlador solo traduce resultados | EF03 y features | AR01–AR02; código real y recorrido P1 |
-| 4 Modelo relacional | Reconstrucción, PK/FK/CHECK, M:N y datos inmediatamente utilizables | EF04/17 | DB01–DB05; reconstrucción real y diagrama/SQL |
-| 5 EF | Entidades/DbSets/navegaciones; async; filtros SQL y Select; tracking correcto | EF06–09/12–15 | DB03/DB05, CT05; SQL generado y actualización P2 |
-| 6 DTO/records | Entrada/actualización/salida records; cero entidades/hashes expuestos | EF03/05–09/12–14 | DT01–DT02; P3/P4 y JSON real |
-| 7 Reglas/estados/autorización | Todas las reglas, códigos y errores; nivel completo | EF05/07–09/12–15 | CT02–CT06, IN01–IN08, SO01–SO09 |
-| 8 Auth/secretos | Hash, token esperado, rutas protegidas, conexión y clave en User Secrets | EF04/05/15 | AU01–AU06; configuración sin valores; inspección SQL privada |
-| 9 Documento arquitectura | Petición completa con controlador, servicio, contexto/entidad y DTO | EF10/16 | P1; código y petición real |
-| 10 Documento EF | Relación y consulta; SQL/momento; tracking y SaveChangesAsync | EF10/16 | P2; migración, contexto, SQL y cambio persistido |
-| 11 Documento DTO | Entidad/entrada/salida de misma ruta, campos, mapping y riesgo | EF10/16 | P3; fuentes y respuesta real |
-| 12 Documento records | Dos records, elección, inmutabilidad, miembros generados y entidades clase | EF10/16 | P4; dos declaraciones reales |
-| 13 Comparación | Misma operación, responsabilidades de frameworks y relación Mongo/SQL con costos/ganancias | EF02/10/16 | P5; código de ambos servidores y persistencia |
+Entrega final: 9 de diciembre de 2026.
 
-## 2. Instrucciones adicionales de la consigna
+Integrantes:
 
-| Instrucción | Resolución | Tareas |
+- Daniel Campos Sánchez.
+- Francisco José Torres Sandoval.
+
+## 2. Objetivo
+
+Relacionar los requisitos de la consigna con la implementación, las pruebas funcionales, las evidencias y el documento de respuestas de Innovation Hub.
+
+La matriz constituye un instrumento de verificación interna del equipo.
+
+La calificación definitiva corresponde al docente.
+
+## 3. Distribución de la evaluación
+
+| Componente | Criterios | Puntaje máximo | Peso |
+| --- | --- | ---: | ---: |
+| Producto funcional | 1 al 8 | 32 | 80 % |
+| Documento de respuestas | 9 al 13 | 20 | 20 % |
+| Total | 13 criterios | 52 | 100 % |
+
+Cada criterio se evalúa sobre un máximo de cuatro puntos.
+
+Los criterios del producto representan individualmente un 10 % de la nota base cien.
+
+Los criterios del documento representan individualmente un 4 %.
+
+## 4. Matriz de criterios
+
+| ID | Criterio | Implementación | Evidencia relacionada | Estado interno |
+| --- | --- | --- | --- | --- |
+| C01 | Cumplimiento del contrato | Rutas migradas, JSON, códigos HTTP y React conservado | EF07–09, EF15, EF16 | Verificación reportada |
+| C02 | Funcionalidad | Autenticación, iniciativas y solicitudes | EF05–09, EF12–16 | Verificación reportada |
+| C03 | Estructura por capas | Controllers, Servicios, Datos, Dtos y Modelos | EF03, EF12–14 | Implementado |
+| C04 | Modelo relacional | 14 tablas, restricciones, relaciones y migraciones | EF04, EF07–08, EF15–16 | Verificado históricamente; reconstrucción final por confirmar |
+| C05 | Entidades, DbContext y EF | Consultas async, proyecciones y persistencia | EF06–09, EF12–15 | Implementado y probado |
+| C06 | DTOs y records | Separación de entidades, entrada y salida | EF03, EF05–09, EF12–14 | Implementado |
+| C07 | Reglas de negocio y autorización | Propiedad, visibilidad, estados y conflictos | EF05, EF07–09, EF12–16 | Verificación reportada |
+| C08 | Autenticación y secretos | Scrypt, tokens opacos, revocación y User Secrets | EF04–05, EF15–16 | Verificación reportada |
+| C09 | Documento: arquitectura | Recorrido completo de petición | EF10, EF16 | Respuesta desarrollada |
+| C10 | Documento: Entity Framework | Relaciones, consultas y tracking | EF10, EF16 | Respuesta desarrollada |
+| C11 | Documento: DTO | Comparación de entidad, entrada y salida | EF10, EF16 | Respuesta desarrollada |
+| C12 | Documento: records | Records posicionales, inmutabilidad y entidades | EF10, EF16 | Respuesta desarrollada |
+| C13 | Documento: comparación | Express/MongoDB y ASP.NET Core/SQL Server | EF10, EF15–16 | Respuesta desarrollada |
+
+## 5. C01 — Cumplimiento del contrato
+
+### Meta de evaluación
+
+Conservar el comportamiento definido en el contrato del Avance 2 y utilizar React sin modificaciones de código para las operaciones migradas.
+
+### Implementación
+
+- Prefijo /api.
+- Rutas compatibles.
+- Verbos HTTP.
+- Formato JSON.
+- Respuestas paginadas.
+- Errores contractuales.
+- Tokens compatibles.
+- Configuración de URL mediante variables de ambiente.
+
+### Evidencias
+
+- Comparaciones históricas EF07, EF08 y EF09.
+- Suite EF15 con 102 comprobaciones reportadas.
+- Integración EF16.
+- Comparación Git del cliente y contrato.
+- Comprobación de tráfico HTTP.
+
+### Archivos
+
+- [Contrato API](api-contract.md)
+- [Comparador EF15](../servidor-net/scripts/verify-participation-contract.mjs)
+- [Integración EF16](ef16-integracion.md)
+
+### Estado
+
+Verificación funcional reportada.
+
+La identificación factual de la referencia académica entrega-2 debe corroborarse antes del cierre definitivo.
+
+## 6. C02 — Funcionalidad
+
+### Meta de evaluación
+
+Registro e inicio de sesión y los dos CRUD seleccionados funcionando desde React.
+
+### Autenticación
+
+- Registro.
+- Login.
+- Me.
+- Logout.
+
+### CRUD A
+
+- Crear iniciativa.
+- Listar iniciativas.
+- Consultar detalle.
+- Editar.
+- Archivar.
+- Eliminar conforme al dominio.
+
+### CRUD B
+
+- Enviar solicitud.
+- Listar propias y recibidas.
+- Consultar detalle.
+- Editar.
+- Cancelar.
+- Aceptar.
+- Rechazar.
+
+### Funciones auxiliares
+
+- Catálogos.
+- Perfiles.
+- Listado de integrantes.
+- Retiro de integrantes.
+
+### Evidencias
+
+- EF05–EF09.
+- EF12–EF14.
+- EF15.
+- EF16.
+
+### Estado
+
+Implementación y verificaciones de integración reportadas.
+
+## 7. C03 — Arquitectura por capas
+
+### Meta de evaluación
+
+Separar las responsabilidades de cada componente.
+
+| Capa | Responsabilidad |
+| --- | --- |
+| Controllers | Recepción y traducción HTTP |
+| Servicios | Validación y reglas de negocio |
+| Datos | Contexto y configuración |
+| Modelos | Entidades |
+| Dtos | Entrada y salida |
+| Infraestructura | Configuración transversal |
+
+Los controladores reciben servicios mediante inyección de dependencias.
+
+No deben ejecutar consultas SQL directamente.
+
+### Evidencias
+
+- Código fuente del servidor.
+- Pregunta 1.
+- Infraestructura EF03.
+- Controladores y servicios EF12–EF14.
+
+### Estado
+
+Implementado.
+
+## 8. C04 — Modelo relacional
+
+### Meta de evaluación
+
+Representar el dominio mediante tablas, claves, restricciones y una base reproducible.
+
+### Implementación
+
+- 14 tablas de dominio.
+- Claves primarias.
+- Claves foráneas.
+- Relaciones uno a muchos.
+- Relaciones muchos a muchos.
+- Claves compuestas.
+- Restricciones CHECK.
+- Índices únicos filtrados.
+- Cinco migraciones.
+- Datos de demostración.
+- Bases separadas para desarrollo y pruebas.
+
+### Evidencias
+
+- [Modelo de datos](modelo-datos.md)
+- [Migraciones](../servidor-net/Migrations/)
+- [Configuraciones](../servidor-net/Datos/Configuraciones/)
+- [Verificación EF04](evidencias/entrega-final/ef04-verificacion.md)
+- [Auditoría SQL](../pruebas/ef15-auditoria-solicitudes.sql)
+
+### Estado
+
+Reconstrucción y restricciones verificadas en el bloque histórico.
+
+Persistencia final reportada durante EF15 y EF16.
+
+Reconstrucción de una copia limpia posterior a todos los cambios: comprobación de cierre EF17.
+
+## 9. C05 — Entity Framework Core
+
+### Meta de evaluación
+
+Utilizar correctamente entidades, navegaciones, DbContext, consultas y seguimiento de cambios.
+
+### Implementación
+
+- DbSet por entidad.
+- Relaciones configuradas.
+- Consultas asincrónicas.
+- AsNoTracking.
+- Select a DTO.
+- Where.
+- LongCountAsync.
+- Skip.
+- Take.
+- ToListAsync.
+- FindAsync.
+- SaveChangesAsync.
+- Transacciones.
+- Token de concurrencia Revision.
+
+### Evidencias
+
+- Consultas EF07.
+- Escrituras EF08.
+- Archivado y eliminación EF09.
+- Consultas EF12.
+- Escrituras EF13.
+- Decisiones y membresías EF14.
+- Pregunta 2.
+- Persistencia EF15 y EF16.
+
+### Estado
+
+Implementado y probado dentro de los escenarios reportados.
+
+## 10. C06 — DTOs y records
+
+### Meta de evaluación
+
+No exponer entidades directamente y utilizar records para los mensajes del contrato.
+
+### Implementación
+
+- DTOs de creación.
+- DTOs de actualización.
+- DTOs de salida.
+- DTOs de solicitudes.
+- DTOs de decisiones.
+- DTOs de membresías.
+- Proyecciones mediante Select.
+
+### Protección
+
+No exponer directamente:
+
+- PasswordHash.
+- TokenHash.
+- Revision.
+- Campos derivados internos.
+- Relaciones completas no autorizadas.
+
+### Evidencias
+
+- [DTOs](../servidor-net/Dtos/)
+- Pregunta 3.
+- Pregunta 4.
+- Respuestas HTTP verificadas.
+
+### Estado
+
+Implementado.
+
+## 11. C07 — Reglas de negocio y autorización
+
+### Meta de evaluación
+
+Aplicar validaciones y permisos mediante los servicios y conservar los códigos del contrato.
+
+### Autorización seleccionada
+
+Nivel completo.
+
+### Reglas contempladas
+
+- Identidad de sesión.
+- Propiedad de iniciativas.
+- Visibilidad.
+- Privacidad de solicitudes.
+- Competencia ofrecida válida.
+- Solicitudes pendientes únicas.
+- Membresías activas únicas.
+- Estados terminales.
+- Transacciones.
+- Retiro con historial.
+- Archivado independiente de eliminación.
+- Protección de historial.
+- Concurrencia.
+
+### Códigos
+
+| Código | Aplicación |
+| --- | --- |
+| 400 | Validación |
+| 401 | Autenticación |
+| 403 | Autorización |
+| 404 | Recurso inexistente o no revelable |
+| 409 | Estado, duplicados o concurrencia |
+
+### Evidencias
+
+- EF07–EF09.
+- EF12–EF15.
+- EF16.
+- Auditoría SQL.
+
+### Estado
+
+Implementación y verificaciones reportadas.
+
+Las pruebas no representan cobertura exhaustiva de todas las combinaciones concurrentes posibles.
+
+## 12. C08 — Autenticación y secretos
+
+### Meta de evaluación
+
+Proteger las contraseñas, utilizar sesiones compatibles y mantener los secretos fuera del repositorio.
+
+### Implementación
+
+- Hash scrypt.
+- Tokens opacos.
+- Protección HMAC-SHA-256 del token almacenado.
+- Expiración.
+- Revocación.
+- Rutas protegidas.
+- User Secrets.
+- CORS explícito.
+
+### Evidencias
+
+- [Autenticación](autenticacion-net.md)
+- [EF05](evidencias/entrega-final/ef05-verificacion.md)
+- EF15.
+- EF16.
+- Instrucciones de instalación.
+
+### Estado
+
+Verificación funcional reportada.
+
+La revisión final de secretos versionados corresponde a EF17.
+
+## 13. C09 — Documento de arquitectura
+
+### Requisito
+
+Explicar una petición real utilizando el controlador, servicio, contexto o entidad y DTO.
+
+### Evidencia
+
+Pregunta 1 de respuestas.md.
+
+El documento explica el recorrido de la petición desde React hasta SQL Server y el retorno de la respuesta.
+
+### Estado
+
+Respuesta desarrollada y sometida a control de fragmentos.
+
+## 14. C10 — Documento de Entity Framework
+
+### Requisito
+
+Explicar una relación relacional, consulta, generación de SQL, ejecución y persistencia de cambios.
+
+### Evidencia
+
+Pregunta 2 de respuestas.md.
+
+Incluye relaciones, consultas LINQ, seguimiento de entidades, SaveChangesAsync y concurrencia mediante Revision.
+
+### Estado
+
+Respuesta desarrollada.
+
+Las consultas SQL estimadas deben distinguirse de las capturadas durante una ejecución real.
+
+## 15. C11 — Documento de DTO
+
+### Requisito
+
+Comparar una entidad con los DTOs de entrada y salida de una operación.
+
+### Evidencia
+
+Pregunta 3 de respuestas.md.
+
+Explica los campos controlados por el servidor, la proyección y los riesgos de exponer entidades.
+
+### Estado
+
+Respuesta desarrollada.
+
+## 16. C12 — Documento de records
+
+### Requisito
+
+Mostrar al menos dos records reales y explicar su utilización.
+
+### Evidencia
+
+Pregunta 4 de respuestas.md.
+
+Explica:
+
+- Record frente a class.
+- Constructor posicional.
+- Propiedades init.
+- Igualdad por valor.
+- Deconstruct.
+- Expresión with.
+- Inmutabilidad superficial.
+- Separación de entidades y DTOs.
+
+### Estado
+
+Respuesta desarrollada.
+
+## 17. C13 — Comparación de servidores y bases
+
+### Requisito
+
+Comparar una misma operación en ambas implementaciones.
+
+### Evidencia
+
+Pregunta 5 de respuestas.md.
+
+Se contrastan:
+
+- Express.
+- ASP.NET Core.
+- MongoDB.
+- SQL Server.
+- Mongoose.
+- Entity Framework Core.
+- Relaciones documentales y relacionales.
+- Responsabilidades de los frameworks.
+- Ventajas y costos.
+
+### Estado
+
+Respuesta desarrollada.
+
+## 18. Catálogo de casos de aceptación
+
+Los identificadores se conservan del plan original.
+
+Las siguientes tablas describen resultados esperados y sirven para consultar las evidencias.
+
+No deben interpretarse como afirmación de que cada combinación fue ejecutada individualmente.
+
+### 18.1 Contrato
+
+| ID | Escenario | Resultado esperado |
 | --- | --- | --- |
-| ASP.NET Core + EF + SQL Server | Reutilizar base .NET, completar capas y probar SQL real | EF03–EF17 |
-| Un A y un B declarados | Iniciativas y solicitudes, autorización completa | EF01/17 |
-| Cliente y contrato conservados | Sin cambios de código; configuración real y URL .NET | EF01/15/16 |
-| Otros GET necesarios | Catálogos/perfiles y miembros; PUT perfil/retiro como soporte justificado | EF06/14 |
-| Program configura conexión, servicios, CORS y token | Sin lógica de negocio ni SQL en controladores | EF03/05 |
-| Patrón Add/Select/FindAsync/cambiar/SaveChangesAsync | Aplicarlo en servicios; Remove/archivo según dominio | EF05–09/12–14 |
-| Filtrar/paginar en base | Autorización antes de total; Skip/Take antes de ToListAsync | EF06/07/12/14/15 |
-| Catálogo competencias sembrado | Conservar seed; no CRUD administrativo | EF04/06 |
-| Secretos de conexión y token | User Secrets, clave realmente utilizada | EF05/17 |
-| Migrations o sql | Dos originales intactas, dos de derivados internos EF07 y una de claves de etiquetas EF08; cinco vigentes | EF04/17 |
-| Datos de uso inmediato | Cuentas con hash y escenarios utilizables | EF04/05 |
-| Ambas implementaciones | Preservar Express; renombrar servidor-js sin cambiar lógica | EF02 |
-| GitHub permanece en cliente | Sin integración nueva en servidor | EF01/16 |
-| Respuestas con extractos y archivo | docs/respuestas.md, cinco respuestas, código real | EF10/16 |
-| Media–una página por respuesta | Recomendación de extensión, sin omitir preguntas | EF10 |
-| Presentación | Aclaración de Daniel: sustituida por respuestas y screenshots | EF01/10/16 |
-| README completo | Base, secretos, ejecución, selección, autorización y límites | Todos/EF17 |
-| Estructura docs y servidores | Plan, modelo, respuestas y ambos servidores | EF02/10/17 |
-| entrega-2 y entrega-3 | Confirmar baseline real; etiqueta final al commit entregado | EF01/17 |
-| Historial cinco semanas | Revisar historia genuina; no simular fechas o autoría | EF01/17 |
-| Moodle txt/URL | Preparar enlace real; no enviar automáticamente | EF17 |
-| Responsabilidad del código | Explicaciones específicas y comprobaciones reales | EF10/16/17 |
-| Exclusiones expresas | Sin OpenAPI/CI/validación declarativa/servicios externos obligatorios | EF01 |
+| CT01 | Comparación de cliente y contrato | Sin cambios incompatibles |
+| CT02 | JSON, UUID, query y campos inválidos | HTTP 400 contractual |
+| CT03 | Sesión y permisos inválidos | 401, 403 o 404 |
+| CT04 | Creación, eliminación y errores | 201/Location, 204 vacío y errores contractuales |
+| CT05 | Filtros, ordenamiento y paginación | Resultados y totales correctos |
+| CT06 | Comparación de ambos servidores | Compatibilidad semántica |
 
-## 3. Catálogo de casos
+### 18.2 Arquitectura
 
-Estado EF04: DB01/DB03/DB04 y la idempotencia/verificación de hashes de DB02 se ejecutaron contra SQL real; ver [evidencia EF04](evidencias/entrega-final/ef04-verificacion.md). EF05 completó login de DB02 y AU01–AU06 con HTTP/SQL reales y recorrido React; ver [evidencia EF05](evidencias/entrega-final/ef05-verificacion.md). La corrección de portabilidad fue aprobada y verificada en ambos modos; solo la comparación histórica es opcional. Los demás casos permanecen pendientes de ejecución final. Ejecutar los pertinentes en su tarea; no repetir la suite completa sin cambio, fallo o riesgo que lo justifique.
-
-| ID | Preparación/acción | Resultado esperado |
+| ID | Escenario | Resultado esperado |
 | --- | --- | --- |
-| CT01 | Comparar cliente y contrato con baseline confirmado | Sin cambios de código/contrato; URL solo en ambiente local real |
-| CT02 | JSON roto, UUID malformado, query desconocida/repetida, campos inmutables | 400 contractual; fields objeto, sin ProblemDetails ni HTML |
-| CT03 | Sin token/inválido; ajeno conocido; privado oculto | 401/403/404 según actor/recurso, sin filtraciones |
-| CT04 | POST/DELETE/logout y errores | 201 con Location; 204 sin cuerpo; 409 con código específico; 500 sin SQL/trazas |
-| CT05 | Filtros combinados, tamaño 1/50, 0/51 inválidos, página posterior y empates | Filtros/orden/página SQL; totales autorizados; 200 vacío o 400 según caso |
-| CT06 | Comparar mismo caso Express/Mongo y .NET/SQL | Mismos status/estructura/semántica; no ocultar diferencias con normalización |
-| AR01 | Inspeccionar controladores y DI | Sin DbContext, reglas ni new de servicios; responsabilidades separadas |
-| AR02 | Seguir POST real con fuentes | Orden controlador→servicio→EF→DTO→respuesta demostrado |
-| DB01 | Base exclusiva vacía + migraciones | Tablas/relaciones/constraints y competencias creadas; sin EnsureCreated |
-| DB02 | Repetir migraciones e inicialización | Sin duplicación; usuarios demo utilizables |
-| DB03 | FK/duplicados/CHECK inválidos y rollback | SQL rechaza sin dejar contaminación; casos válidos conservados |
-| DB04 | Guardas sobre destino distinto y sobre Test | Destino ajeno rechazado antes de borrar/escribir; Test confirmado |
-| DB05 | Capturar SELECT paginado y UPDATE por tracking | SQL hace filtro/página; SaveChanges guarda cambios previstos |
-| DT01 | Inspeccionar cuerpos y DTO | Records separados; sin entidades, hashes, sales, Revision o sesiones |
-| DT02 | Perfil propio y tercero | Email propio donde corresponde; nunca email de tercero |
-| AU01 | Registro válido y entradas inválidas | 201/Location/sesión; 400 de validación; 409 correo repetido |
-| AU02 | Login correcto/incorrecto/desconocido/inactivo | 200/token utilizable o mismo 401 sin revelar existencia |
-| AU03 | Me con token correcto, vencido, alterado y ausente | Propio 200; 401 con códigos contractuales en los demás |
-| AU04 | Logout y reutilizar token; otra sesión | 204 vacío; token revocado rechazado; otra sesión sigue válida |
-| AU05 | Revisar almacenamiento sin publicar valores | Contraseña protegida; token original no persistido; clave/conexión fuera Git |
-| AU06 | Registro nuevo→perfil con skill→formulario solicitud | Sin depender de usuarios presembrados ni cambiar React |
-| IN01 | Crear y editar iniciativa válida | 201/200; published; propietario sesión; listas/periodo/evento correctos |
-| IN02 | Campos inválidos y ownerId falsificado | 400 y cero escrituras parciales |
-| IN03 | Matriz de cuatro visibilidades y actores | Catálogo/detalle/mine respetan proyección y ocultamiento |
-| IN04 | Draft/archived en catálogo y consulta propia | No catálogo; propietario sí accede por rutas autorizadas |
-| IN05 | Archive dos veces y operar después | 200 idempotente; conservar historia; bloquear edición/envío/aceptación |
-| IN06 | DELETE solo dueño inicial; archivada elegible | 204 y sin huérfanos; inexistente posterior 404 |
-| IN07 | DELETE con cualquier historia adicional | 409 INITIATIVE_HAS_HISTORY; sin borrar, archivar ni cambiar fechas |
-| IN08 | Estimación superada, reducción inválida y carreras | Espacios max0; mantener estimación permitido; reducción prohibida según contrato; conflicto seguro |
-| SO01 | Listar mine/received y detalle por actores | Solo relacionados; 401/403/404 correctos y totales seguros |
-| SO02 | Envío con competencia propia activa no requerida por iniciativa | 201 pending + Location |
-| SO03 | Dueño, miembro activo, otra pendiente, competencia ajena | 409 específico o 400; sin duplicados |
-| SO04 | Editar pendiente, terminal y ajena | 200 / 409 / 403 respectivamente |
-| SO05 | Cancelar, repetir y volver a solicitar | 200 cancelled; repetición 409; nuevo ID/historia intacta |
-| SO06 | Aceptar/rechazar y comentarios inválidos | 200; aceptación con membership; rechazo membership:null; validación 400 |
-| SO07 | Doble aceptación; aceptar/cancelar; aceptar/archivar | Un ganador; 409/estado contractual; sin membresías/eventos parciales |
-| SO08 | Listar activos y retirar participante/propietario/ausente | Listado correcto; 204 / 409 / 404; ajeno 403; nuevo periodo tras reincorporación |
-| SO09 | Convertida y archivada con pendientes | Convertida sigue creciendo sin cambiar estado; archivada permite cancelar/rechazar, no aceptar |
-| UI01 | Registro/login/logout usando navegador y Network | API .NET real, feedback correcto y sesión protegida |
-| UI02 | Flujo completo A y rutas auxiliares | Crear/listar/detalle/editar/archivar/eliminar y bloqueo visibles |
-| UI03 | Flujo completo B y equipo | Enviar/editar/cancelar/decidir/retirar visibles y persistidos |
-| UI04 | Competencias >50 y propietario; reiniciar navegador/API | Rutas auxiliares completas y datos persistidos SQL |
+| AR01 | Inspección de capas y DI | Responsabilidades separadas |
+| AR02 | Recorrido de una petición | Controlador, servicio, EF y DTO |
 
-Estado EF06: DB05 (SELECT SQL paginado y actualización/rollback) y DT02 (privacidad propia/tercero) verificados con [87 HTTP/SQL y React real](evidencias/entrega-final/ef06-verificacion.md). AU06 parcial hasta formulario/envío de solicitud; UI04 parcial hasta completar iniciativas/reinicio final. Catálogo de 65 comprobado en formulario de iniciativas y selector de propietario verificado por separado. Perfil/directorio conservan el límite heredado de 50; no se alteró React. Los demás criterios siguen su estado anterior.
+### 18.3 Base de datos
 
-Estado EF07: IN03/IN04 y CT02/03/05/06 pertinentes a lecturas ejecutados con 111 HTTP/SQL + 111 comparaciones Express/Mongo. DB05 amplía la evidencia de SELECT paginado/orden SQL sin N+1; DTO de iniciativas sin campos internos. Actualización/backfill preserva campos originales de las 14 tablas; reconstrucción final repetida e idempotente. UI02 parcial: catálogo, detalle, mine, filtros y páginas desde React, con nueve capturas. Crear/editar/archivar/eliminar y el flujo B siguen pendientes. [Evidencia EF07](evidencias/entrega-final/ef07-verificacion.md).
-
-Estado EF08: IN01/IN02 ejecutados; IN08 verificado para estimación superada/reducción y dos PUT concurrentes (200/409), sin extender ese resultado a carreras de solicitudes todavía pendientes. DB05 demuestra tracking, UPDATE con Revision y rollback de listas; DT01 comprueba records separados y respuestas sin entidades/campos internos. CT02/03/04/06 pertinentes a POST/PUT: 100 HTTP/SQL y 94 comparaciones secuenciales exactas con Express/Mongo. Quinta migración, actualización no destructiva y reconstrucción doble aprobadas; regresiones 111/51/87/39/18. UI02 amplía el recorrido con creación/edición/recarga y tarjeta privada en seis capturas auténticas; archivo/eliminación siguen pendientes. No se declara completo el criterio 2 ni el CRUD A. [Evidencia EF08](evidencias/entrega-final/ef08-verificacion.md).
-
-Estado EF09 parcial: IN05 para archivo idempotente/bloqueo de PUT/ocultamiento, IN06/IN07 y parte relacional de IN08 ejecutados con 79 HTTP/SQL. Dos fallos SQL prueban rollback completo; DB03/DB05 y DTO de archivo/204 verificados. CT06 amplía 73 comparaciones secuenciales exactas con Express; regresiones 100/111/51/87/39/18. UI02 de archivo/eliminación sigue pendiente: acceso nativo y host del navegador no disponibles, cero capturas. Bloqueos de solicitudes/aceptación y cancelación/rechazo se verificarán con EF12–15, no se dan por cumplidos. No declarar completo el criterio 2 ni el cierre de EF09. [Evidencia EF09](evidencias/entrega-final/ef09-verificacion.md).
-
-Estado EF10: las cinco respuestas y los 18 extractos están en [respuestas.md](respuestas.md), con fuente/línea y metadatos SHA-256. Criterios 9–13 desarrollados sobre creación de iniciativas, relación M:N, consulta/UPDATE SQL real y comparación Express/.NET. Capturas auténticas EF07/EF08 incrustadas/enlazadas; control de correspondencia y enlaces aprobado. No se simula la captura pendiente de EF09 ni se declara completa la aceptación funcional. [Verificación](evidencias/entrega-final/ef10-verificacion.log).
-
-Estado EF11: recepción en copia limpia con mismo código 0d27968 y configuración privada ya existente. .NET/SQL/HTTP, reconstrucción y build cliente comprobados. npm test no aprueba: 211 unitarias/23 omitidas y dos errores de lint heredados; informes de dependencias críticos preservados. Handoff externo preparado; recepción de Francisco aún no realizada. UI02 y aceptación integral siguen pendientes. [Resultados y límites](evidencias/entrega-final/ef11-recepcion.md).
-
-## 4. Cinco respuestas y capturas
-
-| Evidencia | Qué incluir | Validación |
+| ID | Escenario | Resultado esperado |
 | --- | --- | --- |
-| P1 Arquitectura | POST iniciativa, controlador, servicio, contexto/entidad, DTO, HTTP | Fragmentos reales y recorrido completo |
-| P2 EF | FK o M:N en migración/ER, entidades/contexto, LINQ, SQL y modificación | Momento de ejecución y tracking explicados; no solo diagrama |
-| P3 DTO | Entidad + entrada + salida de misma ruta y mapping | Justificar campos y riesgos, contrastar JSON |
-| P4 Records | Dos records posicionales reales | init/inmutabilidad superficial, miembros generados, igualdad y entidades clase |
-| P5 Comparación | Misma creación de iniciativa en Express y .NET; relación Mongo/SQL | Ganancias/costos concretos; no afirmaciones universales de superioridad |
+| DB01 | Reconstrucción | Esquema y restricciones creados |
+| DB02 | Inicialización repetida | Sin duplicación |
+| DB03 | Datos inválidos y rollback | Integridad conservada |
+| DB04 | Guardas de destino | Protección de otras bases |
+| DB05 | Consultas y actualización EF | Filtrado SQL y persistencia |
 
-Capturas auténticas previstas en `docs/capturas/entrega-final/`; nombres descriptivos como `p1-arquitectura.png` y `ui-solicitud-aceptada.png`. No afirmar que existen antes de obtenerlas. Comprobar legibilidad y encuadre; no capturar secretos ni Authorization completo. Identificar código/consulta/API real. Actualizar extractos después de cambios de Francisco si corresponde.
+### 18.4 DTOs
 
-## 5. Registro de ejecución y protocolo de fallos
+| ID | Escenario | Resultado esperado |
+| --- | --- | --- |
+| DT01 | Respuestas y records | Sin entidades o secretos expuestos |
+| DT02 | Perfil propio y ajeno | Privacidad respetada |
 
-Por cada caso ejecutado, registrar: ID, tarea/commit, fecha, versiones/ambiente, comando o acciones, esperado, observado, estado y ruta de evidencia. Para capturas incluir contexto y resultado; no añadir credenciales al registro.
+### 18.5 Autenticación
 
-Si algo no concuerda, informar el caso, requisito y archivo, reproducción, esperado/observado, alcance e hipótesis/propuesta. Por indicación de Daniel del 4 de diciembre de 2026, corregir sin pedir confirmación y repetir las comprobaciones afectadas. Un fallo no se convierte en PASS debilitando una aserción, ocultando diferencias o cambiando datos para evitar el caso. Compilar con exit 0 antes de ejecutar --no-build.
+| ID | Escenario | Resultado esperado |
+| --- | --- | --- |
+| AU01 | Registro válido e inválido | 201, 400 o 409 |
+| AU02 | Login y cuenta inactiva | 200 o 401 |
+| AU03 | Consulta de sesión | 200 o 401 |
+| AU04 | Logout | 204 y revocación |
+| AU05 | Almacenamiento protegido | Hash y secretos privados |
+| AU06 | Registro, perfil y solicitud | Flujo integrado funcional |
 
-Comprobaciones documentales del incremento EF01 se reportan en la conversación; no implican haber ejecutado los casos funcionales de este catálogo.
+### 18.6 Iniciativas
 
-<!-- EF16-COMPLEMENTO:BEGIN -->
-### Estado observado EF16
+| ID | Escenario | Resultado esperado |
+| --- | --- | --- |
+| IN01 | Crear y editar | Persistencia correcta |
+| IN02 | Datos inválidos | 400 sin cambios parciales |
+| IN03 | Visibilidad | Acceso según actor |
+| IN04 | Draft y archived | Restricciones contractuales |
+| IN05 | Archivo | Historia conservada |
+| IN06 | Eliminación permitida | 204 sin huérfanos |
+| IN07 | Eliminación con historia | 409 sin eliminar |
+| IN08 | Estimación y concurrencia | Consistencia |
 
-Ejecución 20261209200848-e2ea; complemento UTC 2026-12-09T20:36:23.386Z. 23/23 comprobaciones originales registradas en resultado.json, más 13 comprobaciones complementarias aprobadas. Se verificaron filas SQL reales, tráfico del navegador, visibilidades y comparación Git. Los 18 fragmentos de las cinco respuestas conservan su contenido SHA-256. Proyectos/GitHub quedan fuera del alcance migrado. Ver [informe EF16](evidencias/entrega-final/ef16-complemento.md).
+### 18.7 Solicitudes y membresías
 
-UI01: registro, login/logout y red CDP; UI02: CRUD A y bloqueo/archivo; UI03: ciclo B y equipo, con SQL; UI04: persistencia de perfil y evidencia SQL, **parcial** por reinicio/API y restantes condiciones. No se modifica retrospectivamente EF09.
+| ID | Escenario | Resultado esperado |
+| --- | --- | --- |
+| SO01 | Mine, received y detalle | Privacidad y permisos correctos |
+| SO02 | Envío válido | 201 y estado pending |
+| SO03 | Duplicados y competencia inválida | 400 o 409 |
+| SO04 | Edición propia, ajena y terminal | 200, 403 o 409 |
+| SO05 | Cancelación y nuevo intento | Historia conservada |
+| SO06 | Aceptación y rechazo | Transición y membresía correspondientes |
+| SO07 | Operaciones concurrentes | Un resultado consistente |
+| SO08 | Listado y retiro de integrantes | Periodos e historial conservados |
+| SO09 | Iniciativas archivadas o convertidas | Reglas de estado respetadas |
 
-- No hay huellas de las 14 tablas tomadas antes del recorrido original; no se afirma igualdad histórica. Sesiones de Ana/Luis/Carla no identificadas individualmente se preservaron.
-- Evidencia de red obtenida por CDP y captura del catálogo; no es una captura de la interfaz DevTools.
-- EF09: las operaciones principales de archivo/borrado están cubiertas en la ejecución EF16 original; no se ejecutó el helper histórico prepare/verify/cleanup ni su comprobación de huellas.
-- No se reinició API/navegador para una prueba adicional completa UI04; no se ejecutó el flujo de proyectos/GitHub, fuera del alcance migrado.
-- Los hashes verifican vigencia de los 18 extractos, no implican revisión semántica exhaustiva de las cinco respuestas.
-<!-- EF16-COMPLEMENTO:END -->
+### 18.8 Integración visual
+
+| ID | Escenario | Resultado esperado |
+| --- | --- | --- |
+| UI01 | Registro, login y logout | Sesión funcional |
+| UI02 | CRUD A | Operaciones y estados visibles |
+| UI03 | CRUD B y membresías | Participación y persistencia |
+| UI04 | Rutas auxiliares y persistencia | Datos coherentes tras recarga |
+
+## 19. Resultados históricos de Daniel
+
+| Incremento | Verificación | Resultado registrado |
+| --- | --- | --- |
+| EF03 | Infraestructura | 39 + 18 comprobaciones |
+| EF04 | SQL | Reconstrucción y restricciones |
+| EF05 | Autenticación | 51 HTTP/SQL |
+| EF06 | Perfiles y catálogos | 87 HTTP/SQL |
+| EF07 | Consultas de iniciativas | 111 HTTP/SQL y 111 comparaciones |
+| EF08 | Escrituras | 100 HTTP/SQL y 94 comparaciones |
+| EF09 | Archivado y eliminación | 79 HTTP/SQL y 73 comparaciones |
+| EF10 | Documento | Cinco respuestas y 18 extractos |
+| EF11 | Recepción | Compilación y resultados registrados |
+
+Las pruebas históricas mantienen sus propias limitaciones.
+
+El bloqueo inicial del navegador durante EF09 permanece registrado como antecedente.
+
+## 20. Resultados de Francisco
+
+### EF12
+
+Cobertura implementada:
+
+- SO01.
+- Consultas.
+- Filtros.
+- Paginación.
+- Privacidad.
+
+### EF13
+
+Cobertura implementada:
+
+- SO02.
+- SO03.
+- SO04.
+- SO05.
+- Validaciones.
+- Historial.
+- Transacciones.
+
+### EF14
+
+Cobertura implementada:
+
+- SO06.
+- SO07.
+- SO08.
+- SO09.
+- Decisiones.
+- Membresías.
+- Eventos.
+- Concurrencia.
+
+La cobertura indicada corresponde al alcance técnico de cada incremento.
+
+Los resultados individuales deben consultarse en los registros de ejecución.
+
+### EF15
+
+Resultado reportado:
+
+```text
+OK EF15: 102 comprobaciones ejecutadas
+```
+
+Áreas relacionadas:
+
+- Autenticación.
+- Contrato.
+- Iniciativas.
+- Solicitudes.
+- Membresías.
+- Estados.
+- Permisos.
+- Persistencia.
+- Concurrencia contemplada.
+
+### EF16
+
+| Verificación | Resultado reportado |
+| --- | --- |
+| Ejecución principal | 23/23 |
+| Ejecución complementaria | 13/13 |
+| Control de fragmentos | 18/18 |
+| Auditoría del conjunto de imágenes | 61 imágenes presentes |
+| Imágenes dañadas | 0 |
+| Persistencia SQL | Verificada |
+| Network | Verificado |
+| Visibilidad y autorización | Verificadas |
+| Comparación Git | Verificada |
+| Limpieza | Satisfactoria |
+
+Directorio de capturas:
+
+[capturas/entrega-final/ef16/20261209200848-e2ea/](capturas/entrega-final/ef16/20261209200848-e2ea/)
+
+Registros complementarios reportados:
+
+- resultado.json.
+- resultado-complementario.json.
+- 35-control-fragmentos.json.
+
+Consultar los archivos efectivamente generados y versionados para determinar el resultado individual de cada caso.
+
+### EF17
+
+Cobertura documental:
+
+- README.
+- README del servidor.
+- Modelo de datos.
+- Plan.
+- Matriz.
+- Instalación.
+- Checklist.
+
+La verificación de una copia limpia y la publicación final deben registrarse después de su ejecución.
+
+## 21. Validación de las cinco preguntas
+
+| Pregunta | Evidencia exigida |
+| --- | --- |
+| P1 | Controlador, servicio, contexto o entidad y DTO |
+| P2 | Relación, consulta, SQL y modificación |
+| P3 | Entidad, DTO de entrada, DTO de salida y mapping |
+| P4 | Dos records reales y explicación técnica |
+| P5 | Misma operación en ambas implementaciones |
+
+Archivo entregable:
+
+[respuestas.md](respuestas.md)
+
+Se debe mantener correspondencia entre cada fragmento y el código real del repositorio.
+
+El resultado reportado durante EF16 fue de 18/18 fragmentos contrastados.
+
+## 22. Instrucciones adicionales de la consigna
+
+| Instrucción | Resolución |
+| --- | --- |
+| ASP.NET Core | Implementado |
+| Entity Framework Core | Implementado |
+| SQL Server | Implementado |
+| Un CRUD A | Iniciativas |
+| Un CRUD B | Solicitudes |
+| Autenticación | Implementada |
+| Autorización | Nivel completo |
+| React conservado | Comparación Git y configuración de URL |
+| Express conservado | servidor-js |
+| DTOs records | Implementados |
+| Base reproducible | Cinco migraciones |
+| Datos iniciales | Inicialización privada |
+| Secretos | User Secrets |
+| CORS | Origen explícito |
+| Cinco respuestas | docs/respuestas.md |
+| Evidencias | Capturas y registros |
+| README | Consolidación EF17 |
+| Historial | Revisión de commits reales |
+| entrega-3 | Publicación pendiente de comprobación |
+| Archivo TXT | Preparado para Moodle |
+
+La aclaración sobre la sustitución de la presentación por respuestas y capturas fue comunicada por Daniel.
+
+La consigna original y dicha aclaración deben conservarse diferenciadas.
+
+## 23. Limitaciones
+
+### Cliente
+
+Durante EF11 se registraron 211 pruebas unitarias aprobadas y 23 omitidas.
+
+El comando npm test presentó dos errores de ESLint relacionados con preserve-caught-error.
+
+La compilación independiente fue satisfactoria.
+
+### Dependencias
+
+Se registraron cuatro hallazgos en el cliente y cinco en Express durante EF11, incluidos hallazgos críticos.
+
+No se consideran resueltos sin una auditoría posterior.
+
+### Alcance
+
+Los endpoints de proyectos permanecen fuera de la migración.
+
+### Verificaciones
+
+Las pruebas realizadas no cubren necesariamente todas las combinaciones posibles de estados, filtros y concurrencia.
+
+### Publicación
+
+No se afirma que la etiqueta entrega-3 esté publicada antes de comprobarlo.
+
+La referencia entrega-2 debe identificarse factual y académicamente.
+
+## 24. Checklist de cierre
+
+### Producto
+
+- [x] Autenticación implementada.
+- [x] CRUD A implementado.
+- [x] CRUD B implementado.
+- [x] Membresías implementadas.
+- [x] Consultas auxiliares implementadas.
+- [x] Modelo relacional implementado.
+- [x] DTOs y records.
+- [x] Transacciones y restricciones.
+- [x] Verificación EF15 reportada.
+- [x] Verificación EF16 reportada.
+
+### Documento
+
+- [x] Pregunta 1.
+- [x] Pregunta 2.
+- [x] Pregunta 3.
+- [x] Pregunta 4.
+- [x] Pregunta 5.
+- [x] Control de fragmentos reportado.
+- [x] Auditoría de imágenes reportada.
+
+### Publicación
+
+- [ ] Comprobación final de copia limpia.
+- [ ] Revisión final de archivos.
+- [ ] Revisión de secretos.
+- [ ] Corroboración de entrega-2.
+- [ ] Commit EF17 publicado.
+- [ ] Etiqueta entrega-3 publicada.
+- [ ] TXT entregado en Moodle.
+
+## 25. Protocolo de evidencias
+
+Cada prueba debe identificar:
+
+- Caso.
+- Fecha.
+- Ambiente.
+- Comando o acción.
+- Resultado esperado.
+- Resultado observado.
+- Estado.
+- Archivo de evidencia.
+
+Las pruebas no ejecutadas deben permanecer identificadas como tales.
+
+No se deben modificar resultados históricos ni fabricar capturas.
+
+## 26. Referencias
+
+- [Consigna](fuentes/consigna-entrega-final.md)
+- [Plan](plan-entrega-final.md)
+- [Contrato](api-contract.md)
+- [Modelo de datos](modelo-datos.md)
+- [Respuestas](respuestas.md)
+- [Instalación](instalacion-entrega-final.md)
+- [Integración EF16](ef16-integracion.md)
+- [Evidencias](evidencias/entrega-final/)
+- [Capturas](capturas/entrega-final/)
+- [Checklist](ef17-checklist.md)
+
+El catálogo histórico completo y los resultados detallados anteriores a EF12 permanecen disponibles en:
+
+[Matriz original recibida en EF11](https://github.com/dcampossCenfotec/PrograWebAvanzada_Proyecto_InnovationHub/blob/90a98950ec7b3f5002aea1f6b753aef1171ba1a3/docs/matriz-evaluacion-entrega-final.md)
+
+---
+
+Daniel Campos Sánchez.
+
+Francisco José Torres Sandoval.
+
+Universidad CENFOTEC — 2026.
